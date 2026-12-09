@@ -1,1 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KejaLite — Campus & Hostel Finder</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: #e5e7eb;
+      color: #1f2937;
+      display: flex;
+      justify-content: center;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 520px;
+      background-color: #f9fafb;
+      min-height: 100vh;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.08);
+      padding-bottom: 30px;
+    }
+
+    /* Header */
+    .header {
+      background-color: #0f766e;
+      color: #ffffff;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .brand {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+    }
+
+    .brand span {
+      font-weight: 400;
+      font-size: 13px;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 2px 6px;
+      border-radius: 4px;
+      margin-left: 4px;
+    }
+
+    .post-listing-btn {
+      background-color: #ffffff;
+      color: #0f766e;
+      border: none;
+      padding: 7px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Filter Bar */
+    .filters {
+      background-color: #ffffff;
+      padding: 12px 16px;
+      border-bottom: 1px solid #e5e7eb;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .filter-group.full {
+      grid-column: span 2;
+    }
+
+    label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #4b5563;
+      text-transform: uppercase;
+    }
+
+    select, input {
+      padding: 8px 10px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      font-size: 13px;
+      background-color: #ffffff;
+      outline: none;
+    }
+
+    .results-bar {
+      padding: 10px 16px;
+      font-size: 13px;
+      color: #4b5563;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Property Cards */
+    .listings {
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      background-color: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+
+    .card-banner {
+      height: 140px;
+      background: linear-gradient(135deg, #115e59, #0d9488);
+      color: #ffffff;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .badge-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .badge {
+      background-color: rgba(0, 0, 0, 0.45);
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .badge.verified {
+      background-color: #16a34a;
+      color: #ffffff;
+    }
+
+    .price-tag {
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .price-tag small {
+      font-size: 12px;
+      font-weight: 400;
+    }
+
+    .card-body {
+      padding: 12px 14px;
+    }
+
+    .house-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .distance {
+      font-size: 12px;
+      color: #0f766e;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .amenities {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .amenity-pill {
+      background-color: #f3f4f6;
+      color: #374151;
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 4px;
+    }
+
+    .contact-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      border-top: 1px solid #f3f4f6;
+      padding-top: 10px;
+    }
+
+    .btn-whatsapp {
+      background-color: #16a34a;
+      color: #ffffff;
+      text-decoration: none;
+      text-align: center;
+      padding: 9px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .btn-call {
+      background-color: #f3f4f6;
+      color: #1f2937;
+      text-decoration: none;
+      text-align: center;
+      padding: 9px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    /* Add Room Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: 50;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+    }
+
+    .modal.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      width: 100%;
+      max-width: 440px;
+      border-radius: 10px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      font-size: 20px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="header">
+      <div class="brand">KejaLite <span>Hostels & Rentals</span></div>
+      <button class="post-listing-btn" onclick="toggleModal(true)">+ Post Vacant Room</button>
+    </header>
+
+    <!-- Search & Filter Section -->
+    <section class="filters">
+      <div class="filter-group">
+        <label for="areaFilter">Campus / Area</label>
+        <select id="areaFilter" onchange="filterRooms()">
+          <option value="ALL">All Areas</option>
+          <option value="Kesses / Moi Univ">Kesses / Moi Univ</option>
+          <option value="Chepkoilel / Univ of Eldoret">Chepkoilel / UoE</option>
+          <option value="Eldoret Town / CBD">Eldoret Town / CBD</option>
+          <option value="Langas / Pioneer">Langas / Pioneer</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="typeFilter">Room Type</label>
+        <select id="typeFilter" onchange="filterRooms()">
+          <option value="ALL">All Types</option>
+          <option value="Single Room">Single Room</option>
+          <option value="Bedsitter">Bedsitter</option>
+          <option value="1 Bedroom">1 Bedroom</option>
+          <option value="Shared Hostel">Shared Hostel</option>
+        </select>
+      </div>
+
+      <div class="filter-group full">
+        <label for="maxRent">Max Monthly Rent (KES): <span id="rentLabel">15,000</span></label>
+        <input type="range" id="maxRent" min="2500" max="20000" step="500" value="15000" oninput="updateRentLabel(); filterRooms();">
+      </div>
+    </section>
+
+    <!-- Results Counter -->
+    <div class="results-bar">
+      <span id="resultsCount">Showing 4 vacant rooms</span>
+      <span style="color: #16a34a; font-weight: 600;">✓ Anti-Scam Verified</span>
+    </div>
+
+    <!-- Listings Feed -->
+    <main class="listings" id="listingsContainer"></main>
+  </div>
+
+  <!-- Landlord Post Room Modal -->
+  <div class="modal" id="postModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <span>List a Vacant Room</span>
+        <button class="close-btn" onclick="toggleModal(false)">×</button>
+      </div>
+      <input type="text" id="newTitle" placeholder="Hostel / Apartment Name (e.g., Sunrise Hostels)">
+      <select id="newArea">
+        <option value="Kesses / Moi Univ">Kesses / Moi Univ</option>
+        <option value="Chepkoilel / Univ of Eldoret">Chepkoilel / UoE</option>
+        <option value="Eldoret Town / CBD">Eldoret Town / CBD</option>
+        <option value="Langas / Pioneer">Langas / Pioneer</option>
+      </select>
+      <select id="newType">
+        <option value="Single Room">Single Room</option>
+        <option value="Bedsitter">Bedsitter</option>
+        <option value="1 Bedroom">1 Bedroom</option>
+        <option value="Shared Hostel">Shared Hostel</option>
+      </select>
+      <input type="number" id="newRent" placeholder="Monthly Rent in KES (e.g., 4500)">
+      <input type="text" id="newDistance" placeholder="Distance (e.g., 5 mins walk to Main Gate)">
+      <input type="text" id="newAmenities" placeholder="Amenities (e.g., Free Wi-Fi, Water 24/7, Token)">
+      <input type="tel" id="newPhone" placeholder="Landlord Phone (e.g., 254712345678)">
+      <button class="post-listing-btn" style="background:#0f766e; color:white; padding:10px;" onclick="addRoom()">Publish Room</button>
+    </div>
+  </div>
+
+  <script>
+    const initialRooms = [
+      {
+        id: 1,
+        title: "Baraka Executive Hostels",
+        area: "Kesses / Moi Univ",
+        type: "Bedsitter",
+        rent: 5500,
+        distance: "4 mins walk to Stage / Main Gate",
+        verified: true,
+        vacantCount: 3,
+        amenities: ["Free Wi-Fi", "24/7 Borehole Water", "Prepaid Token", "Security Gate"],
+        phone: "254700111222"
+      },
+      {
+        id: 2,
+        title: "Chepkoilel View Apartments",
+        area: "Chepkoilel / Univ of Eldoret",
+        type: "Single Room",
+        rent: 3500,
+        distance: "6 mins walk to UoE Gate B",
+        verified: true,
+        vacantCount: 5,
+        amenities: ["Tiled Floor", "Water Included", "Caretaker On-Site"],
+        phone: "254700333444"
+      },
+      {
+        id: 3,
+        title: "Kapsoya Heights Flats",
+        area: "Eldoret Town / CBD",
+        type: "1 Bedroom",
+        rent: 11000,
+        distance: "10 mins matatu ride to CBD",
+        verified: true,
+        vacantCount: 1,
+        amenities: ["Hot Shower", "Balcony", "Parking", "CCTVs"],
+        phone: "254700555666"
+      },
+      {
+        id: 4,        title: "Green Valley Student Quarters",
+        area: "Langas / Pioneer",
+        type: "Bedsitter",
+        rent: 4800,
+        distance: "2 mins walk to Highway Stage",
+        verified: false,
+        vacantCount: 2,
+        amenities: ["Wi-Fi Ready", "Token Meter", "Clean Washrooms"],
+        phone: "254700777888"
+      }
+    ];
+
+    let rooms = JSON.parse(localStorage.getItem("kejaLiteRooms")) || initialRooms;
+
+    function updateRentLabel() {
+      const val = Number(document.getElementById("maxRent").value).toLocaleString();
+      document.getElementById("rentLabel").textContent = val;
+    }
+
+    function toggleModal(show) {
+      document.getElementById("postModal").classList.toggle("open", show);
+    }
+
+    function filterRooms() {
+      const area = document.getElementById("areaFilter").value;
+      const type = document.getElementById("typeFilter").value;
+      const maxRent = Number(document.getElementById("maxRent").value);
+
+      const filtered = rooms.filter(room => {
+        const matchArea = area === "ALL" || room.area === area;
+        const matchType = type === "ALL" || room.type === type;
+        const matchRent = room.rent <= maxRent;
+        return matchArea && matchType && matchRent;
+      });
+
+      renderRooms(filtered);
+    }
+
+    function renderRooms(list) {
+      const container = document.getElementById("listingsContainer");
+      const countText = document.getElementById("resultsCount");
+      countText.textContent = `Showing ${list.length} vacant room${list.length === 1 ? "" : "s"}`;
+
+      if (list.length === 0) {
+        container.innerHTML = `<div style="text-align:center; padding:30px; color:#6b7280;">No vacant rooms match your budget or area filter. Try increasing your max rent.</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map(room => {
+        const waMsg = encodeURIComponent(`Hello, I saw "${room.title}" (${room.type} at KES ${room.rent}) on KejaLite. Is it still vacant?`);
+        const amenitiesHTML = room.amenities.map(a => `<span class="amenity-pill">${a}</span>`).join("");
+
+        return `
+          <article class="card">
+            <div class="card-banner">
+              <div class="badge-row">
+                <span class="badge">${room.type} · ${room.vacantCount} Left</span>
+                ${room.verified ? `<span class="badge verified">✓ Verified Caretaker</span>` : `<span class="badge">New Listing</span>`}
+              </div>
+              <div class="price-tag">KES ${room.rent.toLocaleString()} <small>/ month</small></div>
+            </div>
+            <div class="card-body">
+              <h2 class="house-title">${room.title}</h2>
+              <div class="distance">📍 ${room.area} — ${room.distance}</div>
+              <div class="amenities">${amenitiesHTML}</div>
+              <div class="contact-actions">
+                <a class="btn-whatsapp" href="https://wa.me{room.phone}?text=${waMsg}" target="_blank">💬 WhatsApp</a>
+                <a class="btn-call" href="tel:+${room.phone}">📞 Call Landlord</a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function addRoom() {
+      const title = document.getElementById("newTitle").value.trim();
+      const area = document.getElementById("newArea").value;
+      const type = document.getElementById("newType").value;
+      const rent = Number(document.getElementById("newRent").value);
+      const distance = document.getElementById("newDistance").value.trim();
+      const amenitiesInput = document.getElementById("newAmenities").value.trim();
+      const phone = document.getElementById("newPhone").value.trim().replace(/\+/g, "");
+
+      if (!title || !rent || !phone) {
+        alert("Please fill in the hostel name, rent amount, and phone number.");
+        return;
+      }
+
+      const newRoom = {
+        id: Date.now(),
+        title,
+        area,
+        type,
+        rent,
+        distance: distance || "Near main road",
+        verified: false,
+        vacantCount: 1,
+        amenities: amenitiesInput ? amenitiesInput.split(",").map(i => i.trim()) : ["Water Available"],
+        phone
+      };
+
+      rooms.unshift(newRoom);
+      localStorage.setItem("kejaLiteRooms", JSON.stringify(rooms));
+      toggleModal(false);
+      filterRooms();
+    }
+
+    // Initial load
+    filterRooms();
+  </script>
+</body>
+</html>
 
