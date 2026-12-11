@@ -1,1 +1,574 @@
 
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account | KejaLite</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f4f7f8;
+            color: #1f2937;
+            min-height: 100vh;
+        }
+
+        /* HEADER */
+
+        header {
+            background: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: 800;
+            color: #0f766e;
+            text-decoration: none;
+        }
+
+        .back-home {
+            color: #0f766e;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* MAIN CONTAINER */
+
+        .container {
+            min-height: calc(100vh - 80px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 15px;
+        }
+
+        .register-card {
+            background: white;
+            width: 100%;
+            max-width: 500px;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.07);
+        }
+
+        .register-card h1 {
+            text-align: center;
+            font-size: 29px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #718096;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        /* FORM */
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            outline: none;
+            font-size: 14px;
+            background: white;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #0f766e;
+            box-shadow: 0 0 0 3px rgba(15,118,110,0.12);
+        }
+
+        /* PASSWORD */
+
+        .password-wrapper {
+            position: relative;
+        }
+
+        .password-wrapper input {
+            padding-right: 65px;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: none;
+            color: #0f766e;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .password-hint {
+            color: #718096;
+            font-size: 12px;
+            margin-top: 7px;
+            display: block;
+        }
+
+        /* TERMS */
+
+        .terms {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            font-size: 13px;
+            line-height: 1.6;
+            margin: 20px 0;
+        }
+
+        .terms input {
+            margin-top: 4px;
+        }
+
+        .terms a,
+        .login-link a {
+            color: #0f766e;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        /* BUTTON */
+
+        .register-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #115e59, #0d9488);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .register-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(15,118,110,0.2);
+        }
+
+        .register-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        .message {
+            margin-top: 15px;
+            text-align: center;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 14px;
+            color: #718096;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #718096;
+            font-size: 12px;
+        }
+
+        /* MOBILE */
+
+        @media(max-width: 500px) {
+            .register-card {
+                padding: 28px 20px;
+            }
+
+            .register-card h1 {
+                font-size: 24px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+
+        <a href="../index.html" class="logo">
+            KejaLite
+        </a>
+
+        <a href="../index.html" class="back-home">
+            ← Back Home
+        </a>
+
+    </header>
+
+
+    <!-- REGISTRATION SECTION -->
+
+    <main class="container">
+
+        <section class="register-card">
+
+            <h1>Create Your Account</h1>
+
+            <p class="subtitle">
+                Join KejaLite and discover accommodation
+                that matches your lifestyle and budget.
+            </p>
+
+
+            <form id="registerForm">
+
+                <!-- USERNAME -->
+
+                <div class="form-group">
+
+                    <label for="username">Username</label>
+
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        placeholder="Choose a username"
+                        minlength="3"
+                        maxlength="30"
+                        autocomplete="username"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- EMAIL -->
+
+                <div class="form-group">
+
+                    <label for="email">Email Address</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        autocomplete="email"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- ACCOUNT TYPE -->
+
+                <div class="form-group">
+
+                    <label for="accountType">
+                        Select Account Type
+                    </label>
+
+                    <select id="accountType" required>
+
+                        <option value="">
+                            Select your account type
+                        </option>
+
+                        <option value="tenant">
+                            Student / House Seeker
+                        </option>
+
+                        <option value="owner">
+                            Property Owner
+                        </option>
+
+                        <option value="caretaker">
+                            Caretaker / Property Manager
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- PASSWORD -->
+
+                <div class="form-group">
+
+                    <label for="password">
+                        Create Password
+                    </label>
+
+                    <div class="password-wrapper">
+
+                        <input
+                            type="password"
+                            id="password"
+                            placeholder="Create a strong password"
+                            minlength="8"
+                            autocomplete="new-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="toggle-password"
+                            data-target="password"
+                        >
+                            Show
+                        </button>
+
+                    </div>
+
+                    <small class="password-hint">
+                        Use at least 8 characters.
+                    </small>
+
+                </div>
+
+
+                <!-- CONFIRM PASSWORD -->
+
+                <div class="form-group">
+
+                    <label for="confirmPassword">
+                        Confirm Password
+                    </label>
+
+                    <div class="password-wrapper">
+
+                        <input
+                            type="password"
+                            id="confirmPassword"
+                            placeholder="Enter your password again"
+                            minlength="8"
+                            autocomplete="new-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="toggle-password"
+                            data-target="confirmPassword"
+                        >
+                            Show
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- TERMS -->
+
+                <label class="terms">
+
+                    <input type="checkbox" id="terms" required>
+
+                    <span>
+                        I agree to KejaLite's
+                        <a href="terms.html">Terms and Conditions</a>
+                        and
+                        <a href="privacy.html">Privacy Policy</a>.
+                    </span>
+
+                </label>
+
+
+                <!-- SUBMIT -->
+
+                <button
+                    type="submit"
+                    class="register-btn"
+                    id="registerButton"
+                >
+                    Create Account
+                </button>
+
+
+                <p
+                    class="message"
+                    id="registerMessage"
+                    role="status"
+                    aria-live="polite"
+                ></p>
+
+            </form>
+
+
+            <!-- LOGIN LINK -->
+
+            <p class="login-link">
+
+                Already have an account?
+
+                <a href="login.html">
+                    Sign In
+                </a>
+
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        © 2026 KejaLite. Find your space. Find your comfort.
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        // SHOW / HIDE PASSWORD
+
+        document.querySelectorAll(".toggle-password").forEach(button => {
+
+            button.addEventListener("click", () => {
+
+                const input = document.getElementById(
+                    button.dataset.target
+                );
+
+                if (input.type === "password") {
+
+                    input.type = "text";
+                    button.textContent = "Hide";
+
+                } else {
+
+                    input.type = "password";
+                    button.textContent = "Show";
+
+                }
+
+            });
+
+        });
+
+
+        // REGISTRATION VALIDATION
+
+        document.getElementById("registerForm")
+            .addEventListener("submit", function(event) {
+
+                event.preventDefault();
+
+                const username = document.getElementById("username").value.trim();
+
+                const email = document.getElementById("email").value.trim();
+
+                const accountType = document.getElementById("accountType").value;
+
+                const password = document.getElementById("password").value;
+
+                const confirmPassword = document.getElementById("confirmPassword").value;
+
+                const terms = document.getElementById("terms").checked;
+
+                const message = document.getElementById("registerMessage");
+
+                message.style.color = "#dc2626";
+
+
+                if (username.length < 3) {
+
+                    message.textContent =
+                        "Username must contain at least 3 characters.";
+
+                    return;
+
+                }
+
+
+                if (!email || !accountType) {
+
+                    message.textContent =
+                        "Please complete all required fields.";
+
+                    return;
+
+                }
+
+
+                if (password.length < 8) {
+
+                    message.textContent =
+                        "Password must contain at least 8 characters.";
+
+                    return;
+
+                }
+
+
+                if (password !== confirmPassword) {
+
+                    message.textContent =
+                        "Your passwords do not match.";
+
+                    return;
+
+                }
+
+
+                if (!terms) {
+
+                    message.textContent =
+                        "Please accept the Terms and Conditions.";
+
+                    return;
+
+                }
+
+
+                message.style.color = "#0f766e";
+
+                message.textContent =
+                    "Validation successful! Supabase registration is the next integration step.";
+
+            });
+
+    </script>
+
+</body>
+</html>
+
