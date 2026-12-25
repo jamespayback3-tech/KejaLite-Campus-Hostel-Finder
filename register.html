@@ -4,519 +4,376 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Create Account | Keja Lite</title>
-
-    <meta name="description" content="Create your Keja Lite account to discover and list properties in Kenya.">
+    <title>Keja Lite | Create Account</title>
 
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: Arial, Helvetica, sans-serif;
+            font-family: Arial, sans-serif;
         }
 
         body {
             min-height: 100vh;
-            background: #f2f8f4;
             display: flex;
-            justify-content: center;
             align-items: center;
-            padding: 25px;
+            justify-content: center;
+            background: linear-gradient(135deg, #e8f5e9, #ffffff);
+            padding: 20px;
         }
 
-        .register-container {
+        .container {
             width: 100%;
-            max-width: 460px;
+            max-width: 430px;
             background: white;
             padding: 35px;
             border-radius: 18px;
-            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
         }
 
         .logo {
             text-align: center;
-            margin-bottom: 25px;
-        }
-
-        .logo h1 {
-            color: #16803c;
             font-size: 32px;
-            font-weight: 800;
+            font-weight: bold;
+            color: #15803d;
+            margin-bottom: 10px;
         }
 
-        .logo span {
-            color: #222;
-        }
-
-        .logo p {
-            margin-top: 8px;
-            color: #777;
-            font-size: 14px;
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 25px;
         }
 
         h2 {
             text-align: center;
-            margin-bottom: 25px;
+            margin-bottom: 20px;
             color: #222;
-            font-size: 24px;
         }
 
-        .form-group {
-            margin-bottom: 18px;
+        .input-group {
+            margin-bottom: 17px;
         }
 
         label {
             display: block;
-            margin-bottom: 8px;
-            font-size: 14px;
+            margin-bottom: 7px;
             font-weight: 600;
             color: #333;
         }
 
         input {
             width: 100%;
-            padding: 14px;
-            border: 1px solid #d8e2da;
+            padding: 13px;
+            border: 1px solid #ddd;
             border-radius: 9px;
-            font-size: 15px;
             outline: none;
-            transition: 0.3s;
-            background: #fff;
+            font-size: 15px;
         }
 
         input:focus {
-            border-color: #16803c;
-            box-shadow: 0 0 0 3px rgba(22, 128, 60, 0.1);
+            border-color: #16a34a;
+            box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.12);
         }
 
-        .password-wrapper {
-            position: relative;
-        }
-
-        .password-wrapper input {
-            padding-right: 75px;
-        }
-
-        .toggle-password {
-            position: absolute;
-            right: 12px;
-            top: 50%;
-            transform: translateY(-50%);
-            border: none;
-            background: transparent;
-            color: #16803c;
-            font-weight: 600;
-            cursor: pointer;
-        }
-
-        .terms {
-            display: flex;
-            align-items: flex-start;
-            gap: 10px;
-            margin: 20px 0;
-            font-size: 13px;
-            color: #555;
-            line-height: 1.5;
-        }
-
-        .terms input {
-            width: 16px;
-            height: 16px;
-            margin-top: 2px;
-            accent-color: #16803c;
-        }
-
-        .terms a {
-            color: #16803c;
-            text-decoration: none;
-        }
-
-        .register-btn {
+        button {
             width: 100%;
-            padding: 15px;
+            padding: 14px;
+            background: #15803d;
+            color: white;
             border: none;
             border-radius: 9px;
-            background: #16803c;
-            color: white;
             font-size: 16px;
-            font-weight: 700;
+            font-weight: bold;
             cursor: pointer;
-            transition: 0.3s;
+            transition: 0.2s;
         }
 
-        .register-btn:hover {
-            background: #10652e;
-            transform: translateY(-1px);
+        button:hover {
+            background: #166534;
         }
 
-        .register-btn:disabled {
-            background: #91b99d;
+        button:disabled {
+            background: #999;
             cursor: not-allowed;
-            transform: none;
         }
 
-        .message {
-            display: none;
+        #message {
+            margin-top: 18px;
             padding: 12px;
-            margin-bottom: 18px;
             border-radius: 8px;
+            text-align: center;
             font-size: 14px;
-            line-height: 1.5;
+            display: none;
+            overflow-wrap: anywhere;
         }
 
-        .message.success {
-            display: block;
-            background: #e7f7ec;
-            color: #116b31;
-            border: 1px solid #b9e5c6;
+        .success {
+            display: block !important;
+            color: #166534;
+            background: #dcfce7;
         }
 
-        .message.error {
-            display: block;
-            background: #fff0f0;
-            color: #b42318;
-            border: 1px solid #f2c4c4;
+        .error {
+            display: block !important;
+            color: #991b1b;
+            background: #fee2e2;
         }
 
         .login-link {
             text-align: center;
             margin-top: 22px;
-            font-size: 14px;
-            color: #666;
+            color: #555;
         }
 
         .login-link a {
-            color: #16803c;
-            font-weight: 700;
+            color: #15803d;
+            font-weight: bold;
             text-decoration: none;
         }
 
-        .footer {
-            text-align: center;
-            margin-top: 25px;
-            color: #999;
-            font-size: 12px;
+        .login-link a:hover {
+            text-decoration: underline;
         }
 
-        @media (max-width: 480px) {
-            .register-container {
-                padding: 25px 20px;
-            }
-
-            .logo h1 {
-                font-size: 28px;
-            }
+        .note {
+            margin-top: 18px;
+            font-size: 12px;
+            color: #777;
+            text-align: center;
+            line-height: 1.5;
         }
     </style>
 </head>
 
 <body>
 
-    <div class="register-container">
+<div class="container">
 
-        <div class="logo">
-            <h1>Keja <span>Lite</span></h1>
-            <p>Your home, your choice.</p>
-        </div>
+    <div class="logo">Keja Lite</div>
+    <p class="subtitle">Find your next home in Kenya</p>
 
-        <h2>Create Your Account</h2>
+    <h2>Create Your Account</h2>
 
-        <div id="message" class="message" role="status" aria-live="polite"></div>
+    <form id="registerForm">
 
-        <form id="registerForm">
-
-            <div class="form-group">
-                <label for="username">Username</label>
-                <input
-                    type="text"
-                    id="username"
-                    name="username"
-                    placeholder="Choose a username"
-                    minlength="3"
-                    maxlength="30"
-                    pattern="[A-Za-z0-9_]+"
-                    title="Use letters, numbers, and underscores only."
-                    autocomplete="username"
-                    required
-                >
-            </div>
-
-            <div class="form-group">
-                <label for="email">Email Address</label>
-                <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    placeholder="Enter your email address"
-                    autocomplete="email"
-                    required
-                >
-            </div>
-
-            <div class="form-group">
-                <label for="password">Password</label>
-
-                <div class="password-wrapper">
-                    <input
-                        type="password"
-                        id="password"
-                        name="password"
-                        placeholder="Create a password"
-                        minlength="8"
-                        autocomplete="new-password"
-                        required
-                    >
-
-                    <button
-                        type="button"
-                        class="toggle-password"
-                        data-target="password"
-                    >Show</button>
-                </div>
-            </div>
-
-            <div class="form-group">
-                <label for="confirmPassword">Confirm Password</label>
-
-                <div class="password-wrapper">
-                    <input
-                        type="password"
-                        id="confirmPassword"
-                        name="confirmPassword"
-                        placeholder="Confirm your password"
-                        minlength="8"
-                        autocomplete="new-password"
-                        required
-                    >
-
-                    <button
-                        type="button"
-                        class="toggle-password"
-                        data-target="confirmPassword"
-                    >Show</button>
-                </div>
-            </div>
-
-            <div class="terms">
-                <input type="checkbox" id="terms" required>
-
-                <label for="terms">
-                    I agree to the
-                    <a href="#" onclick="return false;">Terms and Conditions</a>
-                    and
-                    <a href="#" onclick="return false;">Privacy Policy</a>.
-                </label>
-            </div>
-
-            <button
-                type="submit"
-                class="register-btn"
-                id="registerButton"
+        <div class="input-group">
+            <label for="username">Username</label>
+            <input
+                type="text"
+                id="username"
+                placeholder="Enter your username"
+                minlength="3"
+                maxlength="30"
+                required
             >
-                Create Account
-            </button>
-
-        </form>
-
-        <div class="login-link">
-            Already have an account?
-            <a href="login.html">Login</a>
         </div>
 
-        <div class="footer">
-            &copy; 2026 Keja Lite.co.ke. All rights reserved.
+        <div class="input-group">
+            <label for="email">Gmail / Email Address</label>
+            <input
+                type="email"
+                id="email"
+                placeholder="Enter your email"
+                required
+            >
         </div>
 
-    </div>
+        <div class="input-group">
+            <label for="password">Password</label>
+            <input
+                type="password"
+                id="password"
+                placeholder="Create a password"
+                minlength="6"
+                required
+            >
+        </div>
 
-    <!-- SUPABASE REGISTRATION JAVASCRIPT -->
-    <script type="module">
+        <div class="input-group">
+            <label for="confirmPassword">Confirm Password</label>
+            <input
+                type="password"
+                id="confirmPassword"
+                placeholder="Confirm your password"
+                minlength="6"
+                required
+            >
+        </div>
 
-        import { createClient } from
-            "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+        <button type="submit" id="registerButton">
+            Create Account
+        </button>
 
-        // =====================================
-        // SUPABASE CONFIGURATION
-        // =====================================
+    </form>
 
-        const SUPABASE_URL =
-            "https://hnziakrklhqargzcrvuy.supabase.co";
+    <div id="message" role="status" aria-live="polite"></div>
 
-        const SUPABASE_PUBLISHABLE_KEY =
-            "sb_publishable_3AGatf3ldXM54WBaQAHVRw_x40nyNoQ";
+    <p class="login-link">
+        Already have an account?
+        <a href="login.html">Login</a>
+    </p>
 
-        const supabase = createClient(
-            SUPABASE_URL,
-            SUPABASE_PUBLISHABLE_KEY
-        );
+    <p class="note">
+        By creating an account, you agree to use Keja Lite responsibly.
+        Check your email to verify your account.
+    </p>
 
-        // =====================================
-        // PASSWORD VISIBILITY
-        // =====================================
+</div>
 
-        document.querySelectorAll(".toggle-password").forEach(button => {
+<script type="module">
 
-            button.addEventListener("click", () => {
+    import { createClient } from
+    "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 
-                const input = document.getElementById(
-                    button.dataset.target
+    // SUPABASE CONFIGURATION
+
+    const SUPABASE_URL =
+        "https://hnziakrklhqargzcrvuy.supabase.co";
+
+    const SUPABASE_ANON_KEY =
+        "sb_publishable_3AGatf3ldXM54WBaQAHVRw_x40nyNoQ";
+
+    // Correct GitHub Pages website URL
+
+    const WEBSITE_URL =
+        "https://jamespayback3-tech.github.io/KejaLite-Campus-Hostel-Finder/";
+
+    const supabase = createClient(
+        SUPABASE_URL,
+        SUPABASE_ANON_KEY
+    );
+
+    // FORM ELEMENTS
+
+    const registerForm =
+        document.getElementById("registerForm");
+
+    const registerButton =
+        document.getElementById("registerButton");
+
+    const message =
+        document.getElementById("message");
+
+    // DISPLAY MESSAGE
+
+    function showMessage(text, type) {
+        message.textContent = text;
+        message.className = type;
+    }
+
+    // REGISTRATION
+
+    registerForm.addEventListener("submit", async function(event) {
+
+        event.preventDefault();
+
+        const username =
+            document.getElementById("username").value.trim();
+
+        const email =
+            document.getElementById("email").value.trim();
+
+        const password =
+            document.getElementById("password").value;
+
+        const confirmPassword =
+            document.getElementById("confirmPassword").value;
+
+        // VALIDATION
+
+        if (username.length < 3) {
+            showMessage(
+                "Username must contain at least 3 characters.",
+                "error"
+            );
+            return;
+        }
+
+        if (password.length < 6) {
+            showMessage(
+                "Password must contain at least 6 characters.",
+                "error"
+            );
+            return;
+        }
+
+        if (password !== confirmPassword) {
+            showMessage(
+                "Passwords do not match.",
+                "error"
+            );
+            return;
+        }
+
+        registerButton.disabled = true;
+        registerButton.textContent = "Creating Account...";
+
+        message.style.display = "none";
+
+        try {
+
+            const { data, error } =
+                await supabase.auth.signUp({
+
+                    email: email,
+
+                    password: password,
+
+                    options: {
+
+                        // Store username in user metadata
+                        data: {
+                            username: username
+                        },
+
+                        // FIX: redirect verification to GitHub Pages
+                        emailRedirectTo: WEBSITE_URL
+
+                    }
+
+                });
+
+            if (error) {
+                throw error;
+            }
+
+            if (data.user && data.user.identities &&
+                data.user.identities.length === 0) {
+
+                showMessage(
+                    "This email may already be registered. Try logging in or requesting a new confirmation email.",
+                    "error"
                 );
 
-                if (input.type === "password") {
-                    input.type = "text";
-                    button.textContent = "Hide";
-                } else {
-                    input.type = "password";
-                    button.textContent = "Show";
-                }
+                return;
+            }
 
-            });
+            showMessage(
+                "Registration successful! Please open your Gmail and click the newest Supabase verification link. After verification, return to Keja Lite.",
+                "success"
+            );
 
-        });
+            registerForm.reset();
 
-        // =====================================
-        // MESSAGE FUNCTION
-        // =====================================
+        } catch (error) {
 
-        const messageBox = document.getElementById("message");
+            showMessage(
+                error.message || "Registration failed. Please try again.",
+                "error"
+            );
 
-        function showMessage(text, type) {
+        } finally {
 
-            messageBox.textContent = text;
-
-            messageBox.className = "message " + type;
+            registerButton.disabled = false;
+            registerButton.textContent = "Create Account";
 
         }
 
-        // =====================================
-        // REGISTRATION
-        // =====================================
+    });
 
-        const registerForm =
-            document.getElementById("registerForm");
-
-        const registerButton =
-            document.getElementById("registerButton");
-
-        registerForm.addEventListener("submit", async (event) => {
-
-            event.preventDefault();
-
-            messageBox.className = "message";
-
-            const username =
-                document.getElementById("username")
-                    .value.trim();
-
-            const email =
-                document.getElementById("email")
-                    .value.trim();
-
-            const password =
-                document.getElementById("password")
-                    .value;
-
-            const confirmPassword =
-                document.getElementById("confirmPassword")
-                    .value;
-
-            // Password validation
-            if (password !== confirmPassword) {
-
-                showMessage(
-                    "Your passwords do not match.",
-                    "error"
-                );
-
-                return;
-            }
-
-            if (password.length < 8) {
-
-                showMessage(
-                    "Your password must contain at least 8 characters.",
-                    "error"
-                );
-
-                return;
-            }
-
-            registerButton.disabled = true;
-            registerButton.textContent = "Creating Account...";
-
-            try {
-
-                const { data, error } =
-                    await supabase.auth.signUp({
-
-                        email: email,
-
-                        password: password,
-
-                        options: {
-
-                            data: {
-                                username: username
-                            },
-
-                            emailRedirectTo:
-                                window.location.origin +
-                                "/login.html"
-
-                        }
-
-                    });
-
-                if (error) {
-                    throw error;
-                }
-
-                if (data.user && !data.session) {
-
-                    showMessage(
-                        "Registration successful! Please check your email and click the verification link before logging in.",
-                        "success"
-                    );
-
-                    registerForm.reset();
-
-                } else if (data.user && data.session) {
-
-                    showMessage(
-                        "Your account has been created successfully!",
-                        "success"
-                    );
-
-                    registerForm.reset();
-
-                } else {
-
-                    showMessage(
-                        "Please check your email for the verification link.",
-                        "success"
-                    );
-
-                }
-
-            } catch (error) {
-
-                showMessage(
-                    error.message || "Registration failed. Please try again.",
-                    "error"
-                );
-
-            } finally {
-
-                registerButton.disabled = false;
-                registerButton.textContent = "Create Account";
-
-            }
-
-        });
-
-    </script>
+</script>
 
 </body>
 </html>
