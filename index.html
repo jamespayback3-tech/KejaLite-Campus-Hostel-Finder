@@ -1,1 +1,204 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keja Lite.co.ke</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<!-- REGISTER PAGE -->
+<section id="authScreen" class="auth">
+    <div class="auth-card">
+        <h1><i class="fa-solid fa-house"></i> Keja Lite.co.ke</h1>
+        <p>Find your next home in Kenya</p>
+
+        <form id="registerForm">
+            <input id="username" placeholder="Create username" required>
+            <input id="email" type="email" placeholder="Add email" required>
+            <input id="password" type="password" placeholder="Create password" minlength="8" required>
+            <input id="confirmPassword" type="password" placeholder="Confirm password" required>
+
+            <button type="submit">Create Account</button>
+        </form>
+
+        <div id="verifyPanel" class="hidden">
+            <h3>Verify your email</h3>
+            <p>Enter the verification code.</p>
+            <input id="verifyCode" maxlength="6" placeholder="6-digit code">
+            <button id="verifyBtn">Verify Email</button>
+            <p id="demoCodeNote"></p>
+        </div>
+    </div>
+</section>
+
+<!-- LOCATION PAGE -->
+<section id="locationScreen" class="auth hidden">
+    <div class="auth-card">
+        <h2>Enable Your Location</h2>
+        <p>Location access is required to use Keja Lite.</p>
+        <button id="enableLocation">Turn On Location</button>
+        <p id="locationStatus"></p>
+    </div>
+</section>
+
+<!-- MAIN WEBSITE -->
+<div id="app" class="hidden">
+
+    <header>
+        <h2><i class="fa-solid fa-house"></i> Keja Lite.co.ke</h2>
+
+        <div class="header-icons">
+            <button id="homeBtn" title="Home">
+                <i class="fa-solid fa-house"></i>
+            </button>
+
+            <button id="notificationBtn" title="Notifications">
+                <i class="fa-solid fa-bell"></i>
+            </button>
+        </div>
+    </header>
+
+    <main id="homePage" class="page">
+
+        <section class="hero">
+            <h1>Find Your Perfect Keja</h1>
+            <p>Discover houses and apartments across Kenya.</p>
+            <button id="openListing">+ List Your Property</button>
+        </section>
+
+        <div class="search">
+            <input id="searchInput" placeholder="Search property location...">
+
+            <select id="filterType">
+                <option value="">All Properties</option>
+                <option>Bedsitter / Studio</option>
+                <option>One bedroom</option>
+                <option>Two bedroom</option>
+                <option>Three bedroom</option>
+                <option>Apartment</option>
+            </select>
+        </div>
+
+        <h2>Available Properties</h2>
+
+        <div id="listingGrid" class="listing-grid"></div>
+
+        <div id="emptyState">
+            <h3>No properties available</h3>
+            <p>Be the first to list a property.</p>
+            <button id="emptyListBtn">List Property</button>
+        </div>
+
+    </main>
+
+    <!-- PROFILE PAGE -->
+    <main id="profilePage" class="page hidden">
+
+        <h2>My Profile</h2>
+
+        <div class="panel">
+
+            <div class="profile-photo">
+                <img id="profilePreview" alt="Profile picture">
+            </div>
+
+            <input type="file" id="profileImage" accept="image/*">
+
+            <h3 id="profileName"></h3>
+
+            <form id="profileForm">
+
+                <label>Bio</label>
+                <textarea id="bio" maxlength="400" placeholder="Tell us about yourself"></textarea>
+
+                <label>Where are you from?</label>
+                <input id="userFrom" placeholder="Your town or county" required>
+
+                <label>WhatsApp Phone Number</label>
+                <div class="whatsapp-field">
+                    <input id="whatsappNumber" type="tel" placeholder="+2547XXXXXXXX">
+                    <button type="button" id="whatsappOpen">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </button>
+                </div>
+
+                <p class="small">Your phone number is hidden from public listings.</p>
+
+                <button type="submit">Save Profile</button>
+
+            </form>
+
+        </div>
+
+        <h2>My Properties</h2>
+
+        <button id="profileListBtn">+ Add Property</button>
+
+        <div id="myListings"></div>
+
+    </main>
+
+    <!-- PROPERTY LISTING PAGE -->
+    <main id="listingPage" class="page hidden">
+
+        <h2>List Your Property</h2>
+
+        <form id="listingForm" class="panel">
+
+            <label>Property Type</label>
+            <select id="propertyType" required>
+                <option value="">Select property</option>
+                <option>Bedsitter / Studio</option>
+                <option>One bedroom</option>
+                <option>Two bedroom</option>
+                <option>Three bedroom</option>
+                <option>Apartment</option>
+            </select>
+
+            <label>Price in Kenyan Shillings (KSH)</label>
+            <input id="price" type="number" min="1" placeholder="e.g. 15000" required>
+
+            <label>Property Location</label>
+            <input id="propertyLocation" placeholder="Town, estate, county" required>
+
+            <label>Description (maximum 50 words)</label>
+            <textarea id="description" rows="4" required></textarea>
+            <p id="wordCount">0 / 50 words</p>
+
+            <label>Upload Property Images (Maximum 15)</label>
+            <input id="propertyImages" type="file" accept="image/*" multiple required>
+
+            <div id="imagePreview"></div>
+
+            <button type="submit">Save Property</button>
+            <button type="button" id="cancelListing">Cancel</button>
+
+        </form>
+
+    </main>
+
+    <!-- NOTIFICATIONS -->
+    <div id="notificationsPanel" class="notifications hidden">
+        <h3>Notifications</h3>
+        <p id="notificationsContent">You are all caught up.</p>
+        <button id="closeNotifications">Close</button>
+    </div>
+
+    <!-- BOTTOM LEFT PROFILE ICON -->
+    <footer>
+        <button id="bottomProfileBtn">
+            <i class="fa-solid fa-user"></i> Profile
+        </button>
+        <span>Keja Lite.co.ke</span>
+    </footer>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
+
