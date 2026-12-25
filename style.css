@@ -1,1 +1,298 @@
 
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --green: #16834a;
+    --dark-green: #0d6035;
+    --light-green: #eaf7ef;
+    --white: #ffffff;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5faf6;
+    color: #17251d;
+}
+
+.hidden {
+    display: none !important;
+}
+
+button {
+    background: var(--green);
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: var(--dark-green);
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border: 1px solid #dce6df;
+    border-radius: 8px;
+    outline: none;
+}
+
+input:focus, textarea:focus, select:focus {
+    border-color: var(--green);
+}
+
+.auth {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.auth-card {
+    background: white;
+    padding: 30px;
+    width: 100%;
+    max-width: 420px;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px #0001;
+    text-align: center;
+}
+
+.auth-card h1 {
+    color: var(--green);
+    margin-bottom: 15px;
+}
+
+.auth-card form {
+    margin-top: 20px;
+}
+
+.auth-card button {
+    width: 100%;
+    margin-top: 10px;
+}
+
+header {
+    background: white;
+    padding: 18px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #ddd;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+header h2 {
+    color: var(--green);
+}
+
+.header-icons {
+    display: flex;
+    gap: 10px;
+}
+
+.header-icons button {
+    background: var(--light-green);
+    color: var(--green);
+}
+
+.page {
+    max-width: 1200px;
+    margin: auto;
+    padding: 25px;
+}
+
+.hero {
+    background: linear-gradient(120deg, #0d6035, #20a05b);
+    color: white;
+    padding: 40px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    margin-bottom: 15px;
+}
+
+.hero button {
+    background: white;
+    color: var(--green);
+    margin-top: 20px;
+}
+
+.search {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.listing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.property-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #ddd;
+}
+
+.property-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.property-info {
+    padding: 15px;
+}
+
+.property-info h3 {
+    margin-bottom: 10px;
+}
+
+.price {
+    color: var(--green);
+    font-size: 20px;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.panel {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    margin: 20px 0;
+    border: 1px solid #ddd;
+}
+
+.panel label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+.profile-photo img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 50%;
+    background: var(--light-green);
+    margin-bottom: 15px;
+}
+
+.whatsapp-field {
+    display: flex;
+    gap: 10px;
+}
+
+.whatsapp-field button {
+    background: #25D366;
+    font-size: 20px;
+}
+
+.small {
+    font-size: 12px;
+    color: #777;
+    margin: 5px 0;
+}
+
+#imagePreview {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 15px 0;
+}
+
+#imagePreview img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+#emptyState {
+    text-align: center;
+    padding: 40px;
+}
+
+.notifications {
+    position: fixed;
+    right: 20px;
+    top: 80px;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 5px 25px #0002;
+    z-index: 20;
+}
+
+footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: white;
+    padding: 15px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #ddd;
+}
+
+footer button {
+    background: var(--light-green);
+    color: var(--green);
+}
+
+footer span {
+    font-weight: bold;
+    color: var(--green);
+}
+
+#app {
+    padding-bottom: 80px;
+}
+
+@media (max-width: 768px) {
+    .listing-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .search {
+        flex-direction: column;
+    }
+
+    .hero {
+        padding: 25px;
+    }
+}
+
+@media (max-width: 500px) {
+    .listing-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .page {
+        padding: 15px;
+    }
+
+    .auth-card {
+        padding: 20px;
+    }
+}
+
