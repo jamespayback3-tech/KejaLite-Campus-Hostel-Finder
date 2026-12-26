@@ -1,17 +1,19 @@
 
 /* =========================================================
    KEJA LITE.CO.KE
-   COMPLETE RESPONSIVE STYLESHEET
+   COMPLETE UPDATED RESPONSIVE STYLESHEET
+   Includes PWA Install Button
 ========================================================= */
 
 /* =========================================================
-   1. GLOBAL RESET
+   1. GLOBAL RESET & VARIABLES
 ========================================================= */
 
 :root {
     --primary: #15803d;
     --primary-dark: #166534;
     --primary-light: #dcfce7;
+    --primary-hover: #16a34a;
 
     --text-dark: #111827;
     --text-medium: #475569;
@@ -19,18 +21,17 @@
 
     --background: #f8fafc;
     --white: #ffffff;
-
     --border: #e2e8f0;
 
-    --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.04);
-    --shadow-md: 0 8px 25px rgba(0, 0, 0, 0.07);
-    --shadow-lg: 0 15px 40px rgba(0, 0, 0, 0.10);
+    --shadow-sm: 0 2px 10px rgba(0,0,0,.04);
+    --shadow-md: 0 8px 25px rgba(0,0,0,.07);
+    --shadow-lg: 0 15px 40px rgba(0,0,0,.10);
 
     --radius-sm: 8px;
     --radius-md: 14px;
     --radius-lg: 22px;
 
-    --transition: all 0.25s ease;
+    --transition: all .25s ease;
 }
 
 * {
@@ -41,11 +42,11 @@
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 90px;
+    scroll-padding-top: 100px;
 }
 
 body {
-    font-family: "Inter", sans-serif;
+    font-family: "Inter", Arial, sans-serif;
     color: var(--text-dark);
     background: var(--background);
     line-height: 1.6;
@@ -69,7 +70,7 @@ button {
 }
 
 button:disabled {
-    opacity: 0.6;
+    opacity: .6;
     cursor: not-allowed;
 }
 
@@ -98,11 +99,11 @@ section {
 .nav-container {
     max-width: 1400px;
     margin: auto;
-    padding: 15px 5%;
+    padding: 14px 5%;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 25px;
+    gap: 20px;
 }
 
 .logo {
@@ -135,7 +136,7 @@ section {
 .nav-links {
     display: flex;
     align-items: center;
-    gap: 25px;
+    gap: 22px;
 }
 
 .nav-links a {
@@ -152,56 +153,76 @@ section {
 .nav-actions {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
 }
 
-.login-btn,
-.register-btn {
+/* INSTALL APP BUTTON - NAVIGATION */
+
+.install-app-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    gap: 8px;
+
     padding: 11px 18px;
-    border-radius: 10px;
-    font-size: 14px;
-    font-weight: 700;
-    transition: var(--transition);
-    white-space: nowrap;
-}
 
-.login-btn {
-    color: var(--primary);
-    border: 1px solid var(--primary);
-    background: white;
-}
-
-.login-btn:hover {
-    background: var(--primary-light);
-}
-
-.register-btn {
-    color: white;
     background: var(--primary);
+    color: white;
+
     border: 1px solid var(--primary);
+    border-radius: 10px;
+
+    font-size: 13px;
+    font-weight: 800;
+
+    white-space: nowrap;
+
+    box-shadow: 0 4px 12px rgba(21,128,61,.15);
+
+    transition: var(--transition);
 }
 
-.register-btn:hover {
+.install-app-btn:hover {
     background: var(--primary-dark);
-    transform: translateY(-1px);
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgba(21,128,61,.2);
 }
 
-.notification-button {
+.install-app-btn:active {
+    transform: scale(.97);
+}
+
+.install-app-btn:disabled {
+    background: #64748b;
+    border-color: #64748b;
+    box-shadow: none;
+}
+
+/* Notification */
+
+.notification-btn {
     width: 42px;
     height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
     border: 1px solid var(--border);
     background: white;
     border-radius: 50%;
+
     font-size: 18px;
+
     transition: var(--transition);
 }
 
-.notification-button:hover {
+.notification-btn:hover {
     background: var(--primary-light);
+    border-color: #bbf7d0;
 }
+
+/* Mobile menu */
 
 .menu-toggle {
     display: none;
@@ -217,8 +238,9 @@ section {
 ========================================================= */
 
 .hero {
-    min-height: 600px;
+    min-height: 580px;
     padding: 90px 5%;
+
     display: flex;
     align-items: center;
     justify-content: center;
@@ -226,8 +248,8 @@ section {
     background:
         linear-gradient(
             90deg,
-            rgba(5, 35, 18, 0.88),
-            rgba(5, 35, 18, 0.55)
+            rgba(5,35,18,.88),
+            rgba(5,35,18,.55)
         ),
         url("https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1800&q=85");
 
@@ -241,12 +263,13 @@ section {
     color: white;
 }
 
+.hero-badge,
 .hero-tag {
     display: inline-block;
     color: #bbf7d0;
     font-size: 12px;
     font-weight: 800;
-    letter-spacing: 2px;
+    letter-spacing: 1.5px;
     margin-bottom: 20px;
 }
 
@@ -258,70 +281,152 @@ section {
     margin-bottom: 22px;
 }
 
+.hero h1 span {
+    color: #4ade80;
+}
+
 .hero-content > p {
     max-width: 650px;
     font-size: 17px;
     line-height: 1.8;
     color: #e5e7eb;
-    margin-bottom: 35px;
+    margin-bottom: 30px;
 }
 
-.hero-search {
-    max-width: 1050px;
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.secondary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 14px 22px;
+
+    border: 1px solid white;
+    border-radius: 10px;
+
+    color: white;
+    background: transparent;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    transition: var(--transition);
+}
+
+.secondary-btn:hover {
+    background: white;
+    color: var(--primary-dark);
+}
+
+
+/* =========================================================
+   4. SEARCH SECTION
+========================================================= */
+
+.search-section {
+    max-width: 1250px;
+    margin: -35px auto 0;
+    padding: 0 5%;
+    position: relative;
+    z-index: 10;
+}
+
+.search-container {
     display: grid;
     grid-template-columns: 1fr 1fr auto;
     align-items: end;
     gap: 15px;
-    padding: 20px;
-    border-radius: 18px;
+
+    padding: 25px;
+
     background: white;
+    border-radius: 18px;
     box-shadow: var(--shadow-lg);
 }
 
-.search-field {
+.form-group {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 9px;
+    margin-bottom: 20px;
+    min-width: 0;
 }
 
-.search-field label {
+.search-container .form-group {
+    margin-bottom: 0;
+}
+
+.form-group label {
     font-size: 13px;
     font-weight: 700;
     color: var(--text-dark);
 }
 
-.search-field input,
-.search-field select {
+.form-group input,
+.form-group select,
+.form-group textarea {
     width: 100%;
-    min-height: 48px;
-    padding: 12px 14px;
-    border: 1px solid var(--border);
+    min-width: 0;
+
+    padding: 13px 14px;
+
+    border: 1px solid #d1d5db;
     border-radius: 10px;
-    color: var(--text-dark);
+
     background: white;
+    color: var(--text-dark);
+
+    font-size: 14px;
+
     outline: none;
+    transition: var(--transition);
 }
 
-.search-field input:focus,
-.search-field select:focus {
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
     border-color: var(--primary);
-    box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.1);
+    box-shadow: 0 0 0 3px rgba(21,128,61,.1);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 110px;
+    line-height: 1.7;
+}
+
+.form-group small {
+    font-size: 12px;
+    color: var(--text-light);
 }
 
 
 /* =========================================================
-   4. PRIMARY BUTTON
+   5. BUTTONS
 ========================================================= */
 
 .primary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
     min-height: 48px;
     padding: 14px 22px;
+
     border: none;
     border-radius: 10px;
+
     background: var(--primary);
     color: white;
+
     font-size: 14px;
     font-weight: 700;
+
     transition: var(--transition);
 }
 
@@ -336,26 +441,14 @@ section {
 
 
 /* =========================================================
-   5. SECTION LAYOUT
+   6. SECTION HEADINGS
 ========================================================= */
 
-.section-container {
-    max-width: 1400px;
-    margin: auto;
-    padding: 80px 5%;
-}
-
 .section-heading {
-    margin-bottom: 35px;
-}
-
-.section-tag {
-    display: inline-block;
-    color: var(--primary);
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 2px;
-    margin-bottom: 12px;
+    max-width: 1400px;
+    margin: 0 auto 35px;
+    padding: 0 5%;
+    text-align: center;
 }
 
 .section-heading h2 {
@@ -373,24 +466,30 @@ section {
 
 
 /* =========================================================
-   6. CATEGORY CARDS
+   7. CATEGORIES
 ========================================================= */
 
 .categories-section {
+    padding: 80px 5%;
     background: white;
 }
 
 .categories-grid {
+    max-width: 1400px;
+    margin: auto;
+
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0,1fr));
     gap: 25px;
 }
 
 .category-card {
+    padding: 25px;
+
     background: white;
     border: 1px solid var(--border);
     border-radius: 18px;
-    overflow: hidden;
+
     transition: var(--transition);
     cursor: pointer;
 }
@@ -401,49 +500,49 @@ section {
     border-color: #bbf7d0;
 }
 
-.category-card img {
-    width: 100%;
-    height: 230px;
-    object-fit: cover;
-    transition: transform 0.5s ease;
-}
+.category-icon {
+    width: 60px;
+    height: 60px;
 
-.category-card:hover img {
-    transform: scale(1.04);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--primary-light);
+    border-radius: 15px;
+
+    font-size: 28px;
+    margin-bottom: 18px;
 }
 
 .category-card h3 {
-    padding: 18px 20px 5px;
     font-size: 19px;
     font-weight: 800;
-    color: var(--text-dark);
+    margin-bottom: 5px;
 }
 
 .category-card p {
-    padding: 0 20px 20px;
     font-size: 14px;
     color: var(--text-light);
 }
 
 
 /* =========================================================
-   7. PROPERTY LISTINGS
+   8. PROPERTY LISTINGS
 ========================================================= */
 
 .properties-section {
+    padding: 80px 5%;
     background: #f8fafc;
 }
 
-.properties-header {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    margin-bottom: 25px;
-}
-
+.property-grid,
 .properties-grid {
+    max-width: 1400px;
+    margin: auto;
+
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0,1fr));
     gap: 25px;
 }
 
@@ -452,6 +551,7 @@ section {
     border: 1px solid var(--border);
     border-radius: 18px;
     overflow: hidden;
+
     transition: var(--transition);
 }
 
@@ -460,54 +560,48 @@ section {
     box-shadow: var(--shadow-md);
 }
 
-.property-image-container {
+.property-image {
     position: relative;
     width: 100%;
     height: 240px;
+
     overflow: hidden;
     background: #e5e7eb;
 }
 
-.property-image {
+.property-image img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.5s ease;
+    transition: transform .5s ease;
 }
 
-.property-card:hover .property-image {
+.property-card:hover .property-image img {
     transform: scale(1.05);
 }
 
+.property-type-badge,
 .property-badge {
     position: absolute;
     top: 15px;
     left: 15px;
+
     padding: 7px 12px;
+
     border-radius: 8px;
     background: white;
     color: var(--primary);
+
     font-size: 12px;
     font-weight: 800;
 }
 
+.property-details,
 .property-card-content {
     padding: 20px;
 }
 
-.property-price {
-    font-size: 22px;
-    font-weight: 800;
-    color: var(--primary);
-    margin-bottom: 8px;
-}
-
-.property-price span {
-    font-size: 12px;
-    font-weight: 500;
-    color: var(--text-light);
-}
-
+.property-details h3,
 .property-title {
     font-size: 18px;
     font-weight: 800;
@@ -521,6 +615,27 @@ section {
     margin-bottom: 12px;
 }
 
+.property-price {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 8px;
+}
+
+.property-price small,
+.property-price span {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-light);
+}
+
+.property-bedrooms {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-medium);
+    margin-bottom: 12px;
+}
+
 .property-description {
     font-size: 13px;
     color: var(--text-medium);
@@ -529,79 +644,52 @@ section {
     overflow-wrap: anywhere;
 }
 
-.property-details {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 15px;
-    border-top: 1px solid var(--border);
-    padding-top: 15px;
-    margin-bottom: 18px;
-}
-
-.property-details span {
+.property-owner {
     font-size: 12px;
-    color: var(--text-medium);
-    font-weight: 600;
+    color: var(--text-light);
+    margin-bottom: 15px;
 }
 
-.property-actions {
+.whatsapp-btn,
+.contact-btn {
     display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-}
+    align-items: center;
+    justify-content: center;
 
-.contact-btn,
-.details-btn {
-    flex: 1;
-    min-width: 100px;
-    text-align: center;
-    padding: 11px 12px;
-    border-radius: 9px;
+    width: 100%;
+    padding: 12px;
+
     border: none;
-    font-size: 12px;
+    border-radius: 9px;
+
+    background: #16a34a;
+    color: white;
+
+    font-size: 13px;
     font-weight: 700;
+
     transition: var(--transition);
 }
 
-.contact-btn {
-    color: white;
-    background: #16a34a;
-}
-
+.whatsapp-btn:hover,
 .contact-btn:hover {
     background: #15803d;
 }
 
-.details-btn {
-    color: var(--primary);
-    background: var(--primary-light);
-}
-
-.details-btn:hover {
-    background: #bbf7d0;
-}
-
 
 /* =========================================================
-   8. LOADING AND EMPTY STATES
+   9. EMPTY AND LOADING STATES
 ========================================================= */
 
-.loading-message,
 .empty-state {
     grid-column: 1 / -1;
     text-align: center;
+
     padding: 50px 25px;
+
     border: 1px dashed var(--border);
     background: white;
     border-radius: 18px;
-}
-
-.loading-message p,
-.empty-state p {
-    color: var(--text-light);
-    font-size: 14px;
-    margin-top: 10px;
-    overflow-wrap: anywhere;
 }
 
 .empty-state h3 {
@@ -609,156 +697,40 @@ section {
     margin-bottom: 10px;
 }
 
-.loader {
-    width: 40px;
-    height: 40px;
-    border: 4px solid #dcfce7;
-    border-top-color: var(--primary);
-    border-radius: 50%;
-    animation: spin 0.8s linear infinite;
-    margin: 0 auto;
-}
-
-@keyframes spin {
-    to {
-        transform: rotate(360deg);
-    }
+.empty-state p {
+    color: var(--text-light);
+    font-size: 14px;
 }
 
 
 /* =========================================================
-   9. LIST PROPERTY FORM
+   10. POST PROPERTY
 ========================================================= */
 
 .post-property-section {
+    padding: 80px 5%;
     background: white;
 }
 
-.property-form-card,
-.profile-form-card {
-    max-width: 950px;
+.form-container {
+    max-width: 850px;
     margin: auto;
+
     padding: 35px;
+
     background: white;
     border: 1px solid var(--border);
     border-radius: 22px;
+
     box-shadow: var(--shadow-sm);
 }
 
-.form-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 22px;
-}
-
-.form-group {
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-    margin-bottom: 22px;
-    min-width: 0;
-}
-
-.form-group label {
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--text-dark);
-}
-
-.form-group input,
-.form-group select,
-.form-group textarea {
+.form-container form {
     width: 100%;
-    min-width: 0;
-    padding: 14px;
-    border: 1px solid #d1d5db;
-    border-radius: 10px;
-    background: white;
-    color: var(--text-dark);
-    font-size: 14px;
-    outline: none;
-    transition: var(--transition);
 }
 
-.form-group input:focus,
-.form-group select:focus,
-.form-group textarea:focus {
-    border-color: var(--primary);
-    box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.1);
-}
-
-.form-group textarea {
-    resize: vertical;
-    min-height: 110px;
-    line-height: 1.7;
-}
-
-.form-group small {
-    font-size: 12px;
-    color: var(--text-light);
-}
-
-
-/* =========================================================
-   10. PROPERTY PHOTO UPLOAD
-========================================================= */
-
-.photo-upload-group {
-    margin-top: 25px;
-    padding: 25px;
-    background: #f8fafc;
-    border: 1px solid var(--border);
-    border-radius: 16px;
-}
-
-.upload-description {
-    font-size: 13px;
-    color: var(--text-light);
-    line-height: 1.8;
-}
-
-#propertyPhotos {
+.form-container .primary-btn {
     width: 100%;
-    min-height: 80px;
-    padding: 20px;
-    background: white;
-    border: 2px dashed #16a34a;
-    border-radius: 12px;
-    cursor: pointer;
-    transition: var(--transition);
-}
-
-#propertyPhotos:hover {
-    background: #f0fdf4;
-    border-color: var(--primary-dark);
-}
-
-#photoCount {
-    font-size: 13px;
-    font-weight: 800;
-    color: var(--primary);
-    margin-top: 12px;
-}
-
-.photo-preview-grid {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 12px;
-    margin-top: 18px;
-}
-
-.photo-preview-grid img {
-    width: 100%;
-    height: 125px;
-    object-fit: cover;
-    border-radius: 10px;
-    border: 1px solid var(--border);
-    background: #e5e7eb;
-}
-
-#publishPropertyButton {
-    width: 100%;
-    margin-top: 10px;
 }
 
 .form-message {
@@ -768,33 +740,65 @@ section {
     overflow-wrap: anywhere;
 }
 
+.form-message.success {
+    color: var(--primary);
+}
+
+.form-message.error {
+    color: #dc2626;
+}
+
 
 /* =========================================================
-   11. PROFILE SECTION
+   11. PROPERTY IMAGE UPLOAD
+========================================================= */
+
+#propertyImages {
+    width: 100%;
+    padding: 18px;
+
+    border: 2px dashed #16a34a;
+    border-radius: 12px;
+
+    background: #f0fdf4;
+
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+#propertyImages:hover {
+    background: #dcfce7;
+    border-color: var(--primary-dark);
+}
+
+
+/* =========================================================
+   12. PROFILE SECTION
 ========================================================= */
 
 .profile-section {
+    padding: 80px 5%;
     background: #f8fafc;
 }
 
-.profile-form-card {
+.profile-section .form-container {
     max-width: 700px;
-}
-
-.profile-form-card .primary-btn {
-    width: 100%;
 }
 
 .logout-btn {
     width: 100%;
     margin-top: 20px;
     padding: 13px;
+
     border: 1px solid #fecaca;
     border-radius: 10px;
+
     color: #dc2626;
     background: #fff1f2;
+
     font-size: 14px;
     font-weight: 700;
+
     transition: var(--transition);
 }
 
@@ -804,7 +808,104 @@ section {
 
 
 /* =========================================================
-   12. FOOTER
+   13. KEJA LITE INSTALL BANNER
+========================================================= */
+
+.install-app-section {
+    max-width: 1250px;
+    margin: 60px auto;
+    padding: 30px 5%;
+
+    width: calc(100% - 10%);
+
+    background: linear-gradient(
+        135deg,
+        #052e16,
+        #166534,
+        #15803d
+    );
+
+    border-radius: 22px;
+
+    color: white;
+
+    box-shadow: 0 12px 30px rgba(21,128,61,.15);
+}
+
+.install-app-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.install-app-icon {
+    width: 65px;
+    height: 65px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: white;
+    color: var(--primary);
+
+    border-radius: 16px;
+
+    font-size: 32px;
+    font-weight: 900;
+
+    box-shadow: 0 5px 15px rgba(0,0,0,.1);
+}
+
+.install-app-text {
+    flex: 1;
+    min-width: 200px;
+}
+
+.install-app-text h2 {
+    font-size: 24px;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.install-app-text p {
+    font-size: 14px;
+    color: #dcfce7;
+    line-height: 1.8;
+}
+
+.install-app-section .install-app-btn {
+    padding: 15px 25px;
+
+    background: white;
+    color: var(--primary-dark);
+
+    border: none;
+    border-radius: 12px;
+
+    font-size: 14px;
+    font-weight: 800;
+
+    box-shadow: 0 5px 15px rgba(0,0,0,.1);
+}
+
+.install-app-section .install-app-btn:hover {
+    background: #dcfce7;
+    transform: translateY(-2px);
+}
+
+.install-app-section .install-app-btn:disabled {
+    background: #e2e8f0;
+    color: #64748b;
+}
+
+
+/* =========================================================
+   14. FOOTER
 ========================================================= */
 
 .footer {
@@ -861,24 +962,28 @@ section {
 
 
 /* =========================================================
-   13. ACCOUNT PAGES
-   Compatible with login.html and confirm.html
+   15. ACCOUNT PAGES
 ========================================================= */
 
 .account-section {
-    flex: 1;
+    min-height: 80vh;
+
     display: flex;
     justify-content: center;
     align-items: center;
+
     padding: 50px 20px;
 }
 
 .account-card {
     width: 100%;
     max-width: 460px;
+
     padding: 40px;
+
     background: white;
     border-radius: 22px;
+
     box-shadow: var(--shadow-lg);
 }
 
@@ -909,15 +1014,17 @@ section {
 .account-card form input {
     width: 100%;
     padding: 14px;
+
     border: 1px solid #d1d5db;
     border-radius: 10px;
+
     margin-bottom: 20px;
     outline: none;
 }
 
 .account-card form input:focus {
     border-color: var(--primary);
-    box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.1);
+    box-shadow: 0 0 0 3px rgba(21,128,61,.1);
 }
 
 .account-card form button {
@@ -929,13 +1036,9 @@ section {
     font-weight: 700;
 }
 
-.account-card a:hover {
-    text-decoration: underline;
-}
-
 
 /* =========================================================
-   14. RESPONSIVE TABLET
+   16. RESPONSIVE TABLET
 ========================================================= */
 
 @media (max-width: 1100px) {
@@ -945,37 +1048,34 @@ section {
     }
 
     .nav-links {
-        gap: 16px;
+        gap: 15px;
     }
 
     .categories-grid,
+    .property-grid,
     .properties-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(2, minmax(0,1fr));
     }
 
-    .hero-search {
+    .search-container {
         grid-template-columns: 1fr 1fr;
     }
 
-    .hero-search .primary-btn {
+    .search-container .primary-btn {
         grid-column: 1 / -1;
-    }
-
-    .photo-preview-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 
 }
 
 
 /* =========================================================
-   15. RESPONSIVE MOBILE
+   17. RESPONSIVE MOBILE
 ========================================================= */
 
 @media (max-width: 768px) {
 
     html {
-        scroll-padding-top: 75px;
+        scroll-padding-top: 80px;
     }
 
     .nav-container {
@@ -994,18 +1094,36 @@ section {
 
     .menu-toggle {
         display: block;
+        order: 3;
+    }
+
+    .nav-actions {
+        margin-left: auto;
+        gap: 8px;
         order: 2;
     }
 
     .nav-links {
         display: none;
+
         width: 100%;
+
         flex-direction: column;
         align-items: flex-start;
         gap: 0;
+
         order: 4;
+
         padding: 10px 0;
     }
+
+    /* Supports the current app.js class */
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    /* Supports previous mobile menu class */
 
     .nav-links.mobile-open {
         display: flex;
@@ -1017,23 +1135,18 @@ section {
         border-bottom: 1px solid var(--border);
     }
 
-    .nav-actions {
-        margin-left: auto;
-        gap: 8px;
-    }
-
-    .login-btn,
-    .register-btn {
-        padding: 9px 12px;
+    .install-app-btn {
+        padding: 10px 13px;
         font-size: 12px;
     }
 
-    .notification-button {
-        display: none;
+    .notification-btn {
+        width: 38px;
+        height: 38px;
     }
 
     .hero {
-        min-height: 550px;
+        min-height: 520px;
         padding: 65px 5%;
     }
 
@@ -1045,59 +1158,64 @@ section {
         font-size: 14px;
     }
 
-    .hero-search {
-        grid-template-columns: 1fr;
-        padding: 16px;
+    .search-section {
+        margin-top: -20px;
     }
 
-    .hero-search .primary-btn {
+    .search-container {
+        grid-template-columns: 1fr;
+        padding: 18px;
+    }
+
+    .search-container .primary-btn {
         grid-column: auto;
         width: 100%;
     }
 
-    .section-container {
+    .categories-section,
+    .properties-section,
+    .post-property-section,
+    .profile-section {
         padding: 60px 5%;
     }
 
     .categories-grid,
+    .property-grid,
     .properties-grid {
         grid-template-columns: 1fr;
         gap: 20px;
     }
 
-    .category-card img {
-        height: 240px;
-    }
-
-    .property-image-container {
-        height: 240px;
-    }
-
-    .form-grid {
-        grid-template-columns: 1fr;
-        gap: 0;
-    }
-
-    .property-form-card,
-    .profile-form-card {
+    .category-card {
         padding: 22px;
     }
 
-    .photo-upload-group {
-        padding: 15px;
+    .property-image {
+        height: 240px;
     }
 
-    .photo-preview-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 8px;
+    .form-container {
+        padding: 22px;
     }
 
-    .photo-preview-grid img {
-        height: 100px;
+    .install-app-section {
+        margin: 40px auto;
+        padding: 25px;
+        width: 90%;
     }
 
-    .properties-header {
-        justify-content: flex-start;
+    .install-app-content {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+    }
+
+    .install-app-text h2 {
+        font-size: 22px;
+    }
+
+    .install-app-section .install-app-btn {
+        width: 100%;
     }
 
     .footer-links {
@@ -1108,26 +1226,42 @@ section {
 
 
 /* =========================================================
-   16. SMALL MOBILE
+   18. SMALL MOBILE
 ========================================================= */
 
 @media (max-width: 480px) {
 
+    .nav-container {
+        gap: 8px;
+    }
+
     .nav-actions {
-        width: 100%;
-        justify-content: flex-start;
-        order: 3;
+        flex-wrap: wrap;
+    }
+
+    .install-app-btn {
+        padding: 9px 10px;
+        font-size: 11px;
     }
 
     .hero h1 {
         font-size: 32px;
     }
 
+    .hero-buttons {
+        flex-direction: column;
+    }
+
+    .hero-buttons a {
+        width: 100%;
+        text-align: center;
+    }
+
     .section-heading h2 {
         font-size: 27px;
     }
 
-    .property-card-content {
+    .property-details {
         padding: 16px;
     }
 
@@ -1135,21 +1269,19 @@ section {
         font-size: 20px;
     }
 
-    .property-actions {
-        flex-direction: column;
+    .install-app-section {
+        padding: 20px;
+        border-radius: 18px;
     }
 
-    .contact-btn,
-    .details-btn {
-        width: 100%;
+    .install-app-icon {
+        width: 55px;
+        height: 55px;
+        font-size: 28px;
     }
 
-    .photo-preview-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .photo-preview-grid img {
-        height: 120px;
+    .install-app-text h2 {
+        font-size: 20px;
     }
 
     .account-card {
@@ -1164,7 +1296,7 @@ section {
 
 
 /* =========================================================
-   17. ACCESSIBILITY
+   19. ACCESSIBILITY
 ========================================================= */
 
 button:focus-visible,
@@ -1182,10 +1314,9 @@ textarea:focus-visible {
     *::before,
     *::after {
         scroll-behavior: auto !important;
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
     }
 
 }
-
 
