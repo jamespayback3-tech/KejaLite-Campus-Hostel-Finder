@@ -1,61 +1,43 @@
 
-import { createClient } from
-    "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+/* =========================================================
+   KEJA LITE.CO.KE
+   COMPLETE SUPABASE APPLICATION JAVASCRIPT
+   ========================================================= */
 
-/* =========================================
-   KEJA LITE - SUPABASE CONFIGURATION
-========================================= */
+/* =========================================================
+   1. SUPABASE CONNECTION
+========================================================= */
+
+import { createClient } from
+"https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 
 const SUPABASE_URL =
-    "https://hnziakrklhqargzcrvuy.supabase.co";
+"https://hnziakrklhqargzcrvuy.supabase.co";
 
 const SUPABASE_PUBLISHABLE_KEY =
-    "sb_publishable_3AGatf3ldXM54WBaQAHVRw_x40nyNoQ";
+"sb_publishable_3AGatf3ldXM54WBaQAHVRw_x40nyNoQ";
 
 const supabase = createClient(
     SUPABASE_URL,
     SUPABASE_PUBLISHABLE_KEY
 );
 
-/* =========================================
-   GLOBAL ELEMENTS
-========================================= */
+const WEBSITE_URL =
+"https://jamespayback3-tech.github.io/KejaLite-Campus-Hostel-Finder/";
 
-const propertyListings =
-    document.getElementById("propertyListings");
 
-const searchLocation =
-    document.getElementById("searchLocation");
+/* =========================================================
+   2. HELPER FUNCTIONS
+========================================================= */
 
-const searchPropertyType =
-    document.getElementById("searchPropertyType");
+function getElement(id) {
+    return document.getElementById(id);
+}
 
-const searchButton =
-    document.getElementById("searchButton");
-
-const loginForm =
-    document.getElementById("loginForm");
-
-const propertyForm =
-    document.getElementById("propertyForm");
-
-const profileForm =
-    document.getElementById("profileForm");
-
-const logoutButton =
-    document.getElementById("logoutButton");
-
-const message =
-    document.getElementById("message");
-
-/* =========================================
-   HELPER FUNCTIONS
-========================================= */
-
-function showMessage(element, text, success = false) {
+function showMessage(element, message, success = false) {
     if (!element) return;
 
-    element.textContent = text;
+    element.textContent = message;
 
     element.style.color = success
         ? "#15803d"
@@ -63,7 +45,7 @@ function showMessage(element, text, success = false) {
 }
 
 function escapeHTML(value) {
-    return String(value ?? "").replace(/[&<>"']/g, char => {
+    return String(value ?? "").replace(/[&<>"']/g, character => {
         const entities = {
             "&": "&amp;",
             "<": "&lt;",
@@ -72,310 +54,268 @@ function escapeHTML(value) {
             "'": "&#39;"
         };
 
-        return entities[char];
+        return entities[character];
     });
 }
 
 function formatPrice(price) {
     return Number(price || 0).toLocaleString("en-KE", {
+        minimumFractionDigits: 0,
         maximumFractionDigits: 2
     });
 }
 
-function getSafeImage(url) {
-    if (!url) return "";
+function countWords(text) {
+    const trimmed = text.trim();
 
-    try {
-        const parsed = new URL(url);
+    if (!trimmed) return 0;
 
-        if (parsed.protocol === "https:" ||
-            parsed.protocol === "http:") {
-            return parsed.href;
-        }
-    } catch {
-        return "";
-    }
-
-    return "";
+    return trimmed.split(/\s+/).length;
 }
 
-function getWhatsAppLink(phone) {
-    if (!phone) return null;
+function normalizePhone(phone) {
+    let number = String(phone || "").replace(/\D/g, "");
 
-    let cleaned = String(phone).replace(/\D/g, "");
-
-    // Kenyan local number: 07XXXXXXXX or 01XXXXXXXX
-    if (cleaned.startsWith("0") && cleaned.length === 10) {
-        cleaned = "254" + cleaned.substring(1);
+    if (number.startsWith("0")) {
+        number = "254" + number.substring(1);
     }
 
-    // Kenyan number with country code
-    if (cleaned.startsWith("254") &&
-        cleaned.length === 12) {
-        return "https://wa.me/" + cleaned;
-    }
-
-    return null;
+    return number;
 }
-
-/* =========================================
-   AUTHENTICATION
-========================================= */
 
 async function getCurrentUser() {
     const { data, error } = await supabase.auth.getUser();
 
     if (error) {
-        console.error("Authentication error:", error.message);
         return null;
     }
 
     return data.user;
 }
 
-/* =========================================
-   LOGIN
-========================================= */
 
-if (loginForm) {
-    loginForm.addEventListener("submit", async function (event) {
+/* =========================================================
+   3. REGISTRATION
+   Works with register.html
+========================================================= */
+
+const registerForm = getElement("registerForm");
+
+if (registerForm) {
+
+    registerForm.addEventListener("submit", async event => {
+
         event.preventDefault();
 
-        const email =
-            document.getElementById("email").value.trim();
+        const username = getElement("username")?.value.trim();
+        const email = getElement("email")?.value.trim();
+        const password = getElement("password")?.value;
+        const confirmPassword =
+            getElement("confirmPassword")?.value;
 
-        const password =
-            document.getElementById("password").value;
+        const registerButton = getElement("registerButton");
+        const message = getElement("message");
 
-        const loginButton =
-            document.getElementById("loginButton");
-
-        loginButton.disabled = true;
-        loginButton.textContent = "Logging in...";
-
-        showMessage(message, "");
-
-        const { data, error } =
-            await supabase.auth.signInWithPassword({
-                email,
-                password
-            });
-
-        loginButton.disabled = false;
-        loginButton.textContent = "Login";
-
-        if (error) {
-            showMessage(message, error.message);
+        if (!username || !email || !password || !confirmPassword) {
+            showMessage(message, "Please fill in all fields.");
             return;
         }
 
-        showMessage(
-            message,
-            "Login successful! Welcome to Keja Lite.",
-            true
-        );
-
-        await loadProfile(data.user);
-        await loadProperties();
-
-        window.location.hash = "properties";
-    });
-}
-
-/* =========================================
-   REGISTRATION
-========================================= */
-
-/*
-   This handles register.html when its form uses:
-   registerForm, username, email, password,
-   confirmPassword, registerButton, message.
-
-   Remove any duplicate inline Supabase signup
-   handler from register.html if using this handler.
-*/
-
-const registerForm =
-    document.getElementById("registerForm");
-
-if (registerForm) {
-    registerForm.addEventListener("submit", async function (event) {
-        event.preventDefault();
-
-        const username =
-            document.getElementById("username").value.trim();
-
-        const email =
-            document.getElementById("email").value.trim();
-
-        const password =
-            document.getElementById("password").value;
-
-        const confirmPassword =
-            document.getElementById("confirmPassword").value;
-
-        const registerButton =
-            document.getElementById("registerButton");
-
-        const registerMessage =
-            document.getElementById("message");
-
         if (password !== confirmPassword) {
-            showMessage(
-                registerMessage,
-                "Passwords do not match."
-            );
+            showMessage(message, "Passwords do not match.");
             return;
         }
 
         if (password.length < 6) {
             showMessage(
-                registerMessage,
-                "Password must contain at least 6 characters."
+                message,
+                "Your password must contain at least 6 characters."
             );
             return;
         }
 
-        registerButton.disabled = true;
-        registerButton.textContent = "Creating account...";
+        if (registerButton) {
+            registerButton.disabled = true;
+            registerButton.textContent = "Creating account...";
+        }
 
-        const redirectURL =
-            new URL("index.html", window.location.href).href;
+        try {
 
-        const { data, error } =
-            await supabase.auth.signUp({
+            const { data, error } = await supabase.auth.signUp({
                 email,
                 password,
+
                 options: {
-                    emailRedirectTo: redirectURL,
+                    emailRedirectTo: WEBSITE_URL,
+
                     data: {
                         username: username
                     }
                 }
             });
 
-        registerButton.disabled = false;
-        registerButton.textContent = "Create Account";
+            if (error) {
+                throw error;
+            }
 
-        if (error) {
-            showMessage(registerMessage, error.message);
-            return;
+            if (data.user) {
+
+                // If a session exists, save the username immediately.
+                if (data.session) {
+
+                    const { error: profileError } =
+                        await supabase
+                            .from("profiles")
+                            .upsert({
+                                id: data.user.id,
+                                username: username
+                            });
+
+                    if (profileError) {
+                        console.error(profileError);
+                    }
+
+                    showMessage(
+                        message,
+                        "Account created successfully! Welcome to Keja Lite.",
+                        true
+                    );
+
+                    setTimeout(() => {
+                        window.location.href = WEBSITE_URL;
+                    }, 1500);
+
+                } else {
+
+                    showMessage(
+                        message,
+                        "Account created! Please check your email and confirm your account before logging in.",
+                        true
+                    );
+
+                }
+
+            }
+
+        } catch (error) {
+
+            showMessage(message, error.message);
+
+        } finally {
+
+            if (registerButton) {
+                registerButton.disabled = false;
+                registerButton.textContent = "Create Account";
+            }
+
         }
 
-        if (data.user) {
-            showMessage(
-                registerMessage,
-                "Account created! Check your email to verify your account.",
-                true
-            );
-        }
     });
+
 }
 
-/* =========================================
-   LOAD USER PROFILE
-========================================= */
 
-async function loadProfile(user = null) {
-    if (!profileForm) return;
+/* =========================================================
+   4. LOGIN
+   Works with login.html and index.html
+========================================================= */
 
-    if (!user) {
-        user = await getCurrentUser();
-    }
+const loginForm = getElement("loginForm");
 
-    if (!user) return;
+if (loginForm) {
 
-    const { data, error } = await supabase
-        .from("profiles")
-        .select("*")
-        .eq("id", user.id)
-        .maybeSingle();
+    loginForm.addEventListener("submit", async event => {
 
-    if (error) {
-        console.error("Profile loading error:", error.message);
-        return;
-    }
-
-    if (!data) return;
-
-    const usernameInput =
-        document.getElementById("profileUsernameInput");
-
-    const bioInput =
-        document.getElementById("bio");
-
-    const locationInput =
-        document.getElementById("userLocation");
-
-    const phoneInput =
-        document.getElementById("whatsappPhone");
-
-    if (usernameInput) usernameInput.value = data.username || "";
-    if (bioInput) bioInput.value = data.bio || "";
-
-    if (locationInput) {
-        locationInput.value = data.user_location || "";
-    }
-
-    if (phoneInput) {
-        phoneInput.value = data.whatsapp_phone || "";
-    }
-}
-
-/* =========================================
-   SAVE PROFILE
-========================================= */
-
-if (profileForm) {
-    profileForm.addEventListener("submit", async function (event) {
         event.preventDefault();
 
-        const user = await getCurrentUser();
+        const email = getElement("email")?.value.trim();
+        const password = getElement("password")?.value;
 
-        if (!user) {
-            alert("Please login before updating your profile.");
+        const loginButton = getElement("loginButton");
+        const message = getElement("message");
+
+        if (!email || !password) {
+            showMessage(message, "Enter your email and password.");
             return;
         }
 
-        const username =
-            document.getElementById("profileUsernameInput")
-                .value.trim();
-
-        const bio =
-            document.getElementById("bio").value.trim();
-
-        const userLocation =
-            document.getElementById("userLocation")
-                .value.trim();
-
-        const whatsappPhone =
-            document.getElementById("whatsappPhone")
-                .value.trim();
-
-        const { error } = await supabase
-            .from("profiles")
-            .upsert({
-                id: user.id,
-                username: username,
-                bio: bio,
-                user_location: userLocation,
-                whatsapp_phone: whatsappPhone
-            });
-
-        if (error) {
-            alert("Profile update failed: " + error.message);
-            return;
+        if (loginButton) {
+            loginButton.disabled = true;
+            loginButton.textContent = "Logging in...";
         }
 
-        alert("Your profile has been updated successfully!");
+        try {
+
+            const { data, error } =
+                await supabase.auth.signInWithPassword({
+                    email,
+                    password
+                });
+
+            if (error) {
+                throw error;
+            }
+
+            showMessage(
+                message,
+                "Login successful! Welcome to Keja Lite.",
+                true
+            );
+
+            setTimeout(() => {
+                window.location.href = WEBSITE_URL;
+            }, 1000);
+
+        } catch (error) {
+
+            showMessage(message, error.message);
+
+            if (loginButton) {
+                loginButton.disabled = false;
+                loginButton.textContent = "Login";
+            }
+
+        }
+
     });
+
 }
 
-/* =========================================
-   LOAD PROPERTY LISTINGS
-========================================= */
+
+/* =========================================================
+   5. MOBILE NAVIGATION
+========================================================= */
+
+const menuToggle = getElement("menuToggle");
+const navLinks = document.querySelector(".nav-links");
+
+if (menuToggle && navLinks) {
+
+    menuToggle.addEventListener("click", () => {
+        navLinks.classList.toggle("mobile-open");
+    });
+
+    navLinks.querySelectorAll("a").forEach(link => {
+
+        link.addEventListener("click", () => {
+            navLinks.classList.remove("mobile-open");
+        });
+
+    });
+
+}
+
+
+/* =========================================================
+   6. PROPERTY LISTINGS
+========================================================= */
+
+const propertyListings = getElement("propertyListings");
+
+let allProperties = [];
 
 async function loadProperties() {
+
     if (!propertyListings) return;
 
     propertyListings.innerHTML = `
@@ -385,414 +325,694 @@ async function loadProperties() {
         </div>
     `;
 
-    let query = supabase
-        .from("properties")
-        .select("*")
-        .order("created_at", { ascending: false });
+    try {
 
-    const location =
-        searchLocation?.value.trim();
+        const { data, error } = await supabase
+            .from("properties")
+            .select(`
+                *,
+                owner:profiles (
+                    username,
+                    whatsapp_phone
+                )
+            `)
+            .order("created_at", {
+                ascending: false
+            });
 
-    const propertyType =
-        searchPropertyType?.value;
+        if (error) {
+            throw error;
+        }
 
-    if (location) {
-        query = query.ilike("location", `%${location}%`);
-    }
+        allProperties = data || [];
 
-    if (propertyType) {
-        query = query.eq("property_type", propertyType);
-    }
+        renderProperties(allProperties);
 
-    const { data: properties, error } = await query;
+    } catch (error) {
 
-    if (error) {
+        console.error("Property loading error:", error);
+
         propertyListings.innerHTML = `
             <div class="empty-state">
                 <h3>Unable to load houses</h3>
-                <p>${escapeHTML(error.message)}</p>
+                <p>
+                    ${escapeHTML(error.message)}
+                </p>
+                <p>
+                    Please check your Supabase connection
+                    and property table permissions.
+                </p>
             </div>
         `;
 
-        console.error("Property loading error:", error.message);
-        return;
     }
+
+}
+
+
+/* =========================================================
+   7. DISPLAY PROPERTY CARDS
+========================================================= */
+
+function renderProperties(properties) {
+
+    if (!propertyListings) return;
 
     if (!properties || properties.length === 0) {
+
         propertyListings.innerHTML = `
             <div class="empty-state">
-                <h3>No houses found</h3>
-                <p>Try searching another location or property type.</p>
+                <h3>No houses available yet</h3>
+                <p>
+                    Be the first property owner to list a house
+                    on Keja Lite.
+                </p>
             </div>
         `;
 
         return;
     }
 
-    // Load owner contact details
-    const ownerIds = [
-        ...new Set(properties.map(property => property.owner_id))
-    ];
+    propertyListings.innerHTML = properties.map(property => {
 
-    const { data: owners, error: ownersError } =
-        await supabase
-            .from("profiles")
-            .select("id, username, whatsapp_phone")
-            .in("id", ownerIds);
+        const photos = Array.isArray(property.photo_urls)
+            ? property.photo_urls
+            : [];
 
-    if (ownersError) {
-        console.warn(
-            "Owner contact information unavailable:",
-            ownersError.message
-        );
-    }
+        const image = photos.length > 0
+            ? photos[0]
+            : "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=85";
 
-    const ownerMap = new Map(
-        (owners || []).map(owner => [owner.id, owner])
-    );
+        const owner = property.owner || {};
 
-    propertyListings.innerHTML = properties
-        .map(property => {
-            const owner = ownerMap.get(property.owner_id);
+        const phone = normalizePhone(owner.whatsapp_phone);
 
-            const title = escapeHTML(property.title);
-            const location = escapeHTML(property.location);
-            const type = escapeHTML(property.property_type);
-            const description = escapeHTML(property.description);
+        const currentUserId =
+            supabase.auth.getSession().then(result => result.data.session?.user.id);
 
-            const bedrooms = Number(property.bedrooms || 0);
+        const title = escapeHTML(property.title);
+        const location = escapeHTML(property.location);
+        const description = escapeHTML(property.description);
+        const type = escapeHTML(property.property_type);
+        const username = escapeHTML(owner.username || "Property Owner");
 
-            const photos = Array.isArray(property.photo_urls)
-                ? property.photo_urls
-                : [];
+        const price = formatPrice(property.price_ksh);
 
-            const image = getSafeImage(photos[0]);
+        const whatsappLink = phone
+            ? `https://wa.me/${phone}?text=${encodeURIComponent(
+                "Hello, I am interested in your property: " +
+                property.title +
+                " in " +
+                property.location
+            )}`
+            : null;
 
-            const imageHTML = image
-                ? `<img class="property-image"
+        return `
+            <article class="property-card">
+
+                <div class="property-image-container">
+
+                    <img
+                        class="property-image"
                         src="${escapeHTML(image)}"
                         alt="${title}"
                         loading="lazy"
-                        onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80';">`
-                : `<img class="property-image"
-                        src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80"
-                        alt="${title}"
-                        loading="lazy">`;
+                        onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=85';">
 
-            const whatsappLink =
-                getWhatsAppLink(owner?.whatsapp_phone);
+                    <span class="property-badge">
+                        ${type}
+                    </span>
 
-            const contactHTML = whatsappLink
-                ? `<a class="contact-btn"
-                       href="${escapeHTML(whatsappLink)}"
-                       target="_blank"
-                       rel="noopener noreferrer">
-                       WhatsApp Owner
-                   </a>`
-                : `<button class="contact-btn"
-                           type="button"
-                           disabled
-                           title="Owner contact is unavailable">
-                       Contact Unavailable
-                   </button>`;
+                </div>
 
-            return `
-                <article class="property-card">
+                <div class="property-card-content">
 
-                    <div class="property-image-container">
+                    <div class="property-price">
+                        KSh ${price}
+                        <span>/ month</span>
+                    </div>
 
-                        ${imageHTML}
+                    <h3 class="property-title">
+                        ${title}
+                    </h3>
 
-                        <span class="property-badge">
-                            ${type}
+                    <p class="property-location">
+                        📍 ${location}
+                    </p>
+
+                    <p class="property-description">
+                        ${description}
+                    </p>
+
+                    <div class="property-details">
+
+                        <span>
+                            🛏 ${Number(property.bedrooms || 0)}
+                            Bedroom(s)
+                        </span>
+
+                        <span>
+                            👤 ${username}
                         </span>
 
                     </div>
 
-                    <div class="property-card-content">
+                    <div class="property-actions">
 
-                        <div class="property-price">
-                            KSh ${formatPrice(property.price_ksh)}
-                            <span>/ month</span>
-                        </div>
+                        ${
+                            whatsappLink
+                            ? `
+                                <a
+                                    class="contact-btn"
+                                    href="${whatsappLink}"
+                                    target="_blank"
+                                    rel="noopener noreferrer">
+                                    Contact Owner
+                                </a>
+                            `
+                            : `
+                                <button
+                                    class="contact-btn"
+                                    type="button"
+                                    disabled>
+                                    Contact unavailable
+                                </button>
+                            `
+                        }
 
-                        <h3 class="property-title">
-                            ${title}
-                        </h3>
-
-                        <p class="property-location">
-                            📍 ${location}
-                        </p>
-
-                        <p class="property-description">
-                            ${description}
-                        </p>
-
-                        <div class="property-details">
-
-                            <span>
-                                🛏️ ${bedrooms} Bedroom(s)
-                            </span>
-
-                            <span>
-                                🏠 ${type}
-                            </span>
-
-                        </div>
-
-                        <div class="property-actions">
-
-                            ${contactHTML}
-
-                            <button
-                                class="details-btn"
-                                type="button"
-                                data-property-id="${escapeHTML(property.id)}">
-                                Details
-                            </button>
-
-                        </div>
+                        <button
+                            class="details-btn"
+                            type="button"
+                            data-property-id="${escapeHTML(property.id)}">
+                            View Details
+                        </button>
 
                     </div>
 
-                </article>
-            `;
-        })
-        .join("");
+                </div>
+
+            </article>
+        `;
+
+    }).join("");
+
 }
 
-/* =========================================
-   PROPERTY SEARCH
-========================================= */
+
+/* =========================================================
+   8. SEARCH PROPERTIES
+========================================================= */
+
+const searchButton = getElement("searchButton");
+const searchLocation = getElement("searchLocation");
+const searchPropertyType = getElement("searchPropertyType");
+
+function searchProperties() {
+
+    const locationQuery =
+        searchLocation?.value.trim().toLowerCase() || "";
+
+    const typeQuery =
+        searchPropertyType?.value || "";
+
+    const filteredProperties = allProperties.filter(property => {
+
+        const locationMatch =
+            String(property.location || "")
+                .toLowerCase()
+                .includes(locationQuery);
+
+        const typeMatch =
+            !typeQuery ||
+            property.property_type === typeQuery;
+
+        return locationMatch && typeMatch;
+
+    });
+
+    renderProperties(filteredProperties);
+
+}
 
 if (searchButton) {
-    searchButton.addEventListener("click", function () {
-        loadProperties();
-    });
+
+    searchButton.addEventListener("click", searchProperties);
+
 }
 
 if (searchLocation) {
-    searchLocation.addEventListener("keydown", function (event) {
+
+    searchLocation.addEventListener("keydown", event => {
+
         if (event.key === "Enter") {
             event.preventDefault();
-            loadProperties();
+            searchProperties();
         }
+
     });
+
 }
 
 if (searchPropertyType) {
-    searchPropertyType.addEventListener("change", function () {
-        loadProperties();
-    });
+
+    searchPropertyType.addEventListener("change", searchProperties);
+
 }
 
-/* =========================================
-   CATEGORY FILTER BUTTONS
-========================================= */
+
+/* =========================================================
+   9. CATEGORY FILTER BUTTONS
+========================================================= */
 
 document.querySelectorAll(".category-card").forEach(card => {
-    card.addEventListener("click", function () {
+
+    card.addEventListener("click", () => {
+
         const type = card.dataset.type;
 
         if (searchPropertyType) {
             searchPropertyType.value = type;
         }
 
-        loadProperties();
+        if (searchLocation) {
+            searchLocation.value = "";
+        }
 
-        document.getElementById("properties")
-            ?.scrollIntoView({ behavior: "smooth" });
+        searchProperties();
+
+        getElement("properties")?.scrollIntoView({
+            behavior: "smooth"
+        });
+
     });
+
 });
 
-/* =========================================
-   PROPERTY DETAILS
-========================================= */
+
+/* =========================================================
+   10. VIEW PROPERTY DETAILS
+========================================================= */
 
 if (propertyListings) {
-    propertyListings.addEventListener("click", async function (event) {
-        const button = event.target.closest(".details-btn");
 
-        if (!button) return;
+    propertyListings.addEventListener("click", event => {
 
-        const propertyId = button.dataset.propertyId;
+        const detailsButton =
+            event.target.closest(".details-btn");
 
-        const { data, error } = await supabase
-            .from("properties")
-            .select("*")
-            .eq("id", propertyId)
-            .maybeSingle();
+        if (!detailsButton) return;
 
-        if (error || !data) {
-            alert("Unable to load property details.");
-            return;
-        }
+        const propertyId =
+            detailsButton.dataset.propertyId;
+
+        const property = allProperties.find(item =>
+            item.id === propertyId
+        );
+
+        if (!property) return;
 
         alert(
             "PROPERTY DETAILS\n\n" +
-            "Title: " + data.title + "\n" +
-            "Type: " + data.property_type + "\n" +
-            "Bedrooms: " + data.bedrooms + "\n" +
-            "Price: KSh " + formatPrice(data.price_ksh) + "\n" +
-            "Location: " + data.location + "\n\n" +
-            "Description:\n" + data.description
+            "Title: " + property.title + "\n" +
+            "Type: " + property.property_type + "\n" +
+            "Location: " + property.location + "\n" +
+            "Monthly Rent: KSh " + formatPrice(property.price_ksh) + "\n" +
+            "Bedrooms: " + property.bedrooms + "\n\n" +
+            "Description:\n" + property.description
         );
+
     });
+
 }
 
-/* =========================================
-   POST PROPERTY
-========================================= */
+
+/* =========================================================
+   11. PUBLISH PROPERTY
+========================================================= */
+
+const propertyForm = getElement("propertyForm");
 
 if (propertyForm) {
-    propertyForm.addEventListener("submit", async function (event) {
+
+    propertyForm.addEventListener("submit", async event => {
+
         event.preventDefault();
 
-        const user = await getCurrentUser();
-
-        if (!user) {
-            alert("Please login before publishing a property.");
-            document.getElementById("login")
-                ?.scrollIntoView({ behavior: "smooth" });
-            return;
-        }
+        const message = getElement("message");
 
         const title =
-            document.getElementById("propertyTitle")
-                .value.trim();
+            getElement("propertyTitle")?.value.trim();
 
         const propertyType =
-            document.getElementById("propertyType").value;
+            getElement("propertyType")?.value;
 
         const bedrooms =
-            Number(document.getElementById("bedrooms").value);
+            Number(getElement("bedrooms")?.value || 0);
 
         const priceKsh =
-            Number(document.getElementById("priceKsh").value);
+            Number(getElement("priceKsh")?.value);
 
         const location =
-            document.getElementById("propertyLocation")
-                .value.trim();
+            getElement("propertyLocation")?.value.trim();
 
         const description =
-            document.getElementById("propertyDescription")
-                .value.trim();
+            getElement("propertyDescription")?.value.trim();
 
-        const wordCount = description
-            .split(/\s+/)
-            .filter(Boolean)
-            .length;
+        const submitButton =
+            propertyForm.querySelector('button[type="submit"]');
 
-        if (wordCount > 50) {
-            alert("The description must not exceed 50 words.");
+        if (!title || !propertyType || !location || !description) {
+
+            showMessage(message, "Please fill in all required fields.");
+
             return;
         }
 
-        if (priceKsh < 0 || bedrooms < 0) {
-            alert("Price and bedrooms cannot be negative.");
+        if (countWords(description) > 50) {
+
+            showMessage(
+                message,
+                "Your property description must not exceed 50 words."
+            );
+
             return;
         }
 
-        const propertyData = {
-            owner_id: user.id,
-            title: title,
-            property_type: propertyType,
-            bedrooms: bedrooms,
-            price_ksh: priceKsh,
-            location: location,
-            description: description,
-            photo_urls: []
-        };
+        if (priceKsh < 0 || !Number.isFinite(priceKsh)) {
 
-        const { error } = await supabase
-            .from("properties")
-            .insert(propertyData);
+            showMessage(
+                message,
+                "Please enter a valid monthly rent."
+            );
 
-        if (error) {
-            alert("Property publishing failed: " + error.message);
-            console.error(error);
             return;
         }
 
-        alert("Your property has been published successfully!");
+        if (bedrooms < 0 || !Number.isInteger(bedrooms)) {
 
-        propertyForm.reset();
+            showMessage(
+                message,
+                "Please enter a valid bedroom count."
+            );
 
-        await loadProperties();
+            return;
+        }
 
-        document.getElementById("properties")
-            ?.scrollIntoView({ behavior: "smooth" });
+        if (submitButton) {
+            submitButton.disabled = true;
+            submitButton.textContent = "Publishing...";
+        }
+
+        try {
+
+            const user = await getCurrentUser();
+
+            if (!user) {
+
+                throw new Error(
+                    "You must login before publishing a property."
+                );
+
+            }
+
+            const { error } = await supabase
+                .from("properties")
+                .insert({
+                    owner_id: user.id,
+                    title: title,
+                    property_type: propertyType,
+                    bedrooms: bedrooms,
+                    price_ksh: priceKsh,
+                    location: location,
+                    description: description,
+                    photo_urls: []
+                });
+
+            if (error) {
+                throw error;
+            }
+
+            showMessage(
+                message,
+                "Your property has been published successfully!",
+                true
+            );
+
+            propertyForm.reset();
+
+            await loadProperties();
+
+        } catch (error) {
+
+            showMessage(message, error.message);
+
+        } finally {
+
+            if (submitButton) {
+                submitButton.disabled = false;
+                submitButton.textContent = "Publish Property";
+            }
+
+        }
+
     });
+
 }
 
-/* =========================================
-   LOGOUT
-========================================= */
 
-if (logoutButton) {
-    logoutButton.addEventListener("click", async function () {
-        const { error } = await supabase.auth.signOut();
+/* =========================================================
+   12. USER PROFILE
+========================================================= */
 
-        if (error) {
-            alert("Logout failed: " + error.message);
-            return;
-        }
+const profileForm = getElement("profileForm");
 
-        alert("You have been logged out.");
+async function loadProfile() {
 
-        window.location.reload();
-    });
-}
-
-/* =========================================
-   MOBILE NAVIGATION
-========================================= */
-
-const menuToggle =
-    document.getElementById("menuToggle");
-
-const navLinks =
-    document.querySelector(".nav-links");
-
-if (menuToggle && navLinks) {
-    menuToggle.addEventListener("click", function () {
-        navLinks.classList.toggle("mobile-open");
-    });
-
-    navLinks.querySelectorAll("a").forEach(link => {
-        link.addEventListener("click", function () {
-            navLinks.classList.remove("mobile-open");
-        });
-    });
-}
-
-/* =========================================
-   INITIALIZE KEJA LITE
-========================================= */
-
-async function initializeKejaLite() {
-    await loadProperties();
+    if (!profileForm) return;
 
     const user = await getCurrentUser();
 
-    if (user) {
-        await loadProfile(user);
+    if (!user) return;
+
+    try {
+
+        const { data, error } = await supabase
+            .from("profiles")
+            .select("*")
+            .eq("id", user.id)
+            .single();
+
+        if (error) {
+            throw error;
+        }
+
+        if (data) {
+
+            if (getElement("profileUsernameInput")) {
+                getElement("profileUsernameInput").value =
+                    data.username || "";
+            }
+
+            if (getElement("bio")) {
+                getElement("bio").value =
+                    data.bio || "";
+            }
+
+            if (getElement("userLocation")) {
+                getElement("userLocation").value =
+                    data.user_location || "";
+            }
+
+            if (getElement("whatsappPhone")) {
+                getElement("whatsappPhone").value =
+                    data.whatsapp_phone || "";
+            }
+
+        }
+
+    } catch (error) {
+
+        console.error("Profile loading error:", error);
+
     }
+
+}
+
+
+if (profileForm) {
+
+    profileForm.addEventListener("submit", async event => {
+
+        event.preventDefault();
+
+        const message = getElement("message");
+
+        const username =
+            getElement("profileUsernameInput")?.value.trim();
+
+        const bio =
+            getElement("bio")?.value.trim();
+
+        const userLocation =
+            getElement("userLocation")?.value.trim();
+
+        const whatsappPhone =
+            getElement("whatsappPhone")?.value.trim();
+
+        try {
+
+            const user = await getCurrentUser();
+
+            if (!user) {
+
+                throw new Error(
+                    "Please login to save your profile."
+                );
+
+            }
+
+            const { error } = await supabase
+                .from("profiles")
+                .upsert({
+                    id: user.id,
+                    username: username,
+                    bio: bio,
+                    user_location: userLocation,
+                    whatsapp_phone: whatsappPhone
+                });
+
+            if (error) {
+                throw error;
+            }
+
+            showMessage(
+                message,
+                "Your profile has been saved successfully!",
+                true
+            );
+
+        } catch (error) {
+
+            showMessage(message, error.message);
+
+        }
+
+    });
+
+}
+
+
+/* =========================================================
+   13. DELETE YOUR OWN PROPERTY
+========================================================= */
+
+async function deleteProperty(propertyId) {
+
+    const user = await getCurrentUser();
+
+    if (!user) {
+
+        alert("Please login before deleting a property.");
+
+        return;
+    }
+
+    const confirmed = confirm(
+        "Are you sure you want to delete this property?"
+    );
+
+    if (!confirmed) return;
+
+    try {
+
+        const { error } = await supabase
+            .from("properties")
+            .delete()
+            .eq("id", propertyId)
+            .eq("owner_id", user.id);
+
+        if (error) {
+            throw error;
+        }
+
+        alert("Property deleted successfully.");
+
+        await loadProperties();
+
+    } catch (error) {
+
+        alert("Unable to delete property: " + error.message);
+
+    }
+
+}
+
+
+/* =========================================================
+   14. LOGOUT
+========================================================= */
+
+const logoutButton = getElement("logoutButton");
+
+if (logoutButton) {
+
+    logoutButton.addEventListener("click", async () => {
+
+        const confirmed = confirm(
+            "Are you sure you want to logout?"
+        );
+
+        if (!confirmed) return;
+
+        try {
+
+            const { error } = await supabase.auth.signOut();
+
+            if (error) {
+                throw error;
+            }
+
+            window.location.href = WEBSITE_URL + "login.html";
+
+        } catch (error) {
+
+            alert("Logout failed: " + error.message);
+
+        }
+
+    });
+
+}
+
+
+/* =========================================================
+   15. AUTHENTICATION STATE
+========================================================= */
+
+supabase.auth.onAuthStateChange((event, session) => {
+
+    console.log(
+        "Keja Lite authentication:",
+        event,
+        session?.user?.email || "No user"
+    );
+
+});
+
+
+/* =========================================================
+   16. INITIALIZE APPLICATION
+========================================================= */
+
+async function initializeKejaLite() {
+
+    // Load property listings on pages where the listings container exists.
+    await loadProperties();
+
+    // Load the logged-in user's profile if the profile form exists.
+    await loadProfile();
+
 }
 
 initializeKejaLite();
 
-/* =========================================
-   AUTH STATE CHANGES
-========================================= */
-
-supabase.auth.onAuthStateChange(async function (event, session) {
-    if (event === "SIGNED_IN" && session?.user) {
-        await loadProperties();
-        await loadProfile(session.user);
-    }
-
-    if (event === "SIGNED_OUT") {
-        await loadProperties();
-    }
-});
