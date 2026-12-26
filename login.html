@@ -1,1 +1,112 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | Keja Lite</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="nav-container">
+
+        <a href="index.html" class="logo">
+            <span class="logo-icon">K</span>
+            <span>Keja<span class="logo-lite">Lite</span></span>
+        </a>
+
+        <div class="nav-actions">
+            <a href="index.html" class="login-btn">Home</a>
+            <a href="register.html" class="register-btn">Create Account</a>
+        </div>
+
+    </div>
+</header>
+
+<section class="account-section">
+
+    <div class="account-card">
+
+        <span class="section-tag">WELCOME BACK</span>
+
+        <h2>Login to Keja Lite</h2>
+
+        <p>
+            Sign in to find houses, manage your profile,
+            and publish property listings.
+        </p>
+
+        <form id="loginForm">
+
+            <label for="email">Email Address</label>
+
+            <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Enter your registered email"
+                required>
+
+            <label for="password">Password</label>
+
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Enter your password"
+                required>
+
+            <button
+                type="submit"
+                id="loginButton"
+                class="primary-btn">
+                Login
+            </button>
+
+            <p id="message" class="form-message"></p>
+
+        </form>
+
+        <p>
+            Don't have an account?
+            <a href="register.html">Register here</a>
+        </p>
+
+        <p>
+            <a href="index.html">← Back to Keja Lite Home</a>
+        </p>
+
+    </div>
+
+</section>
+
+<footer class="footer">
+    <div class="footer-content">
+
+        <a href="index.html" class="logo footer-logo">
+            <span class="logo-icon">K</span>
+            <span>Keja<span class="logo-lite">Lite</span></span>
+        </a>
+
+        <p>Find your next home with Keja Lite.</p>
+
+        <p class="copyright">
+            © 2026 Keja Lite.co.ke. All rights reserved.
+        </p>
+
+    </div>
+</footer>
+
+<script type="module" src="app.js"></script>
+
+</body>
+</html>
+
