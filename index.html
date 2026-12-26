@@ -4,54 +4,404 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Keja Lite | Find Your Home</title>
-    <style>
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f2f8f4;
-            text-align: center;
-        }
 
-        header {
-            background: #16803c;
-            color: white;
-            padding: 25px;
-        }
+    <title>Keja Lite | Find Your Perfect Home in Kenya</title>
 
-        main {
-            padding: 60px 20px;
-        }
+    <meta name="description"
+          content="Find bedsitters, studios, apartments and rental houses across Kenya with Keja Lite.">
 
-        h1 {
-            color: #16803c;
-        }
+    <link rel="stylesheet" href="style.css">
 
-        a {
-            display: inline-block;
-            padding: 14px 25px;
-            margin: 10px;
-            background: #16803c;
-            color: white;
-            text-decoration: none;
-            border-radius: 8px;
-        }
-    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
 </head>
+
 <body>
 
-<header>
-    <h2>Keja Lite.co.ke</h2>
-    <p>Your home, your choice.</p>
+<!-- ================= NAVIGATION ================= -->
+
+<header class="navbar">
+    <div class="nav-container">
+
+        <a href="index.html" class="logo">
+            <span class="logo-icon">K</span>
+            <span>Keja<span class="logo-lite">Lite</span></span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="#home" class="active">Home</a>
+            <a href="#properties">Find Houses</a>
+            <a href="#categories">Categories</a>
+        </nav>
+
+        <div class="nav-actions">
+            <a href="#login" class="login-btn">Login</a>
+            <a href="register.html" class="register-btn">Create Account</a>
+        </div>
+
+        <button class="menu-toggle" id="menuToggle"
+                aria-label="Toggle navigation">☰</button>
+
+    </div>
 </header>
 
-<main>
-    <h1>Find Your Perfect Keja</h1>
-    <p>Discover bedsitters, studios, apartments, and houses across Kenya.</p>
 
-    <a href="register.html">Create Account</a>
-    <a href="login.html">Login</a>
-</main>
+<!-- ================= HERO SECTION ================= -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <span class="hero-tag">
+            YOUR HOME. YOUR COMFORT. YOUR KEJA.
+        </span>
+
+        <h1>
+            Find a place you can
+            <span>call home.</span>
+        </h1>
+
+        <p>
+            Discover affordable rental houses, bedsitters and apartments
+            across Kenya with Keja Lite.
+        </p>
+
+        <!-- SEARCH -->
+
+        <div class="search-box">
+
+            <div class="search-field">
+                <label for="searchLocation">Location</label>
+
+                <input type="text"
+                       id="searchLocation"
+                       placeholder="Search town or area">
+            </div>
+
+            <div class="search-field">
+                <label for="searchPropertyType">Property Type</label>
+
+                <select id="searchPropertyType">
+                    <option value="">All property types</option>
+                    <option value="Bedsitter">Bedsitter</option>
+                    <option value="Studio">Studio</option>
+                    <option value="1 Bedroom">1 Bedroom</option>
+                    <option value="2 Bedroom">2 Bedroom</option>
+                    <option value="3 Bedroom">3 Bedroom</option>
+                    <option value="Apartment">Apartment</option>
+                </select>
+            </div>
+
+            <button id="searchButton" class="search-btn">
+                🔍 Search Houses
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= CATEGORIES ================= -->
+
+<section class="categories-section" id="categories">
+
+    <div class="section-heading">
+        <div>
+            <span class="section-tag">EXPLORE HOMES</span>
+            <h2>Browse by category</h2>
+        </div>
+    </div>
+
+    <div class="category-grid">
+
+        <button class="category-card" data-type="Bedsitter">
+            <span class="category-icon">🏠</span>
+            <h3>Bedsitter</h3>
+        </button>
+
+        <button class="category-card" data-type="Studio">
+            <span class="category-icon">🏡</span>
+            <h3>Studio</h3>
+        </button>
+
+        <button class="category-card" data-type="1 Bedroom">
+            <span class="category-icon">🛏️</span>
+            <h3>1 Bedroom</h3>
+        </button>
+
+        <button class="category-card" data-type="2 Bedroom">
+            <span class="category-icon">🏘️</span>
+            <h3>2 Bedroom</h3>
+        </button>
+
+        <button class="category-card" data-type="3 Bedroom">
+            <span class="category-icon">🏢</span>
+            <h3>3 Bedroom</h3>
+        </button>
+
+        <button class="category-card" data-type="Apartment">
+            <span class="category-icon">🏙️</span>
+            <h3>Apartments</h3>
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- ================= PROPERTY LISTINGS ================= -->
+
+<section class="properties-section" id="properties">
+
+    <div class="section-heading">
+
+        <div>
+            <span class="section-tag">AVAILABLE RENTALS</span>
+            <h2>Find your next home</h2>
+
+            <p>
+                Explore available properties listed by their owners.
+            </p>
+        </div>
+
+        <a href="#post-property" class="view-all-btn">
+            + Post a Property
+        </a>
+
+    </div>
+
+    <!-- Supabase property listings will appear here -->
+
+    <div id="propertyListings" class="property-grid">
+
+        <div class="loading-message">
+            <div class="loader"></div>
+            <p>Loading available houses...</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= LOGIN SECTION ================= -->
+
+<section class="account-section" id="login">
+
+    <div class="account-card">
+
+        <span class="section-tag">WELCOME BACK</span>
+
+        <h2>Login to Keja Lite</h2>
+
+        <p>Access your account and manage your properties.</p>
+
+        <form id="loginForm">
+
+            <label for="email">Email Address</label>
+
+            <input type="email"
+                   id="email"
+                   name="email"
+                   placeholder="Enter your email"
+                   required>
+
+            <label for="password">Password</label>
+
+            <input type="password"
+                   id="password"
+                   name="password"
+                   placeholder="Enter your password"
+                   required>
+
+            <button type="submit"
+                    id="loginButton"
+                    class="primary-btn">
+                Login
+            </button>
+
+            <p id="message" class="form-message"></p>
+
+        </form>
+
+        <p>
+            Don't have an account?
+            <a href="register.html">Create one here</a>
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ================= POST PROPERTY ================= -->
+
+<section class="account-section" id="post-property">
+
+    <div class="account-card property-form-card">
+
+        <span class="section-tag">PROPERTY OWNER</span>
+
+        <h2>List your property</h2>
+
+        <p>Set your own rental price and advertise your house.</p>
+
+        <form id="propertyForm">
+
+            <label for="propertyTitle">Property Title</label>
+
+            <input type="text"
+                   id="propertyTitle"
+                   placeholder="Example: Modern bedsitter in Nakuru"
+                   required>
+
+            <label for="propertyType">Property Type</label>
+
+            <select id="propertyType" required>
+                <option value="">Select property type</option>
+                <option value="Bedsitter">Bedsitter</option>
+                <option value="Studio">Studio</option>
+                <option value="1 Bedroom">1 Bedroom</option>
+                <option value="2 Bedroom">2 Bedroom</option>
+                <option value="3 Bedroom">3 Bedroom</option>
+                <option value="Apartment">Apartment</option>
+            </select>
+
+            <label for="bedrooms">Number of Bedrooms</label>
+
+            <input type="number"
+                   id="bedrooms"
+                   min="0"
+                   value="0"
+                   required>
+
+            <label for="priceKsh">Monthly Rent (KSh)</label>
+
+            <input type="number"
+                   id="priceKsh"
+                   min="0"
+                   step="0.01"
+                   placeholder="Example: 8000"
+                   required>
+
+            <label for="propertyLocation">Property Location</label>
+
+            <input type="text"
+                   id="propertyLocation"
+                   placeholder="Example: Nakuru, Section 58"
+                   required>
+
+            <label for="propertyDescription">
+                Description (maximum 50 words)
+            </label>
+
+            <textarea id="propertyDescription"
+                      rows="5"
+                      maxlength="500"
+                      placeholder="Describe the property..."
+                      required></textarea>
+
+            <button type="submit" class="primary-btn">
+                Publish Property
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+<!-- ================= PROFILE SECTION ================= -->
+
+<section class="account-section" id="profile">
+
+    <div class="account-card">
+
+        <span class="section-tag">YOUR ACCOUNT</span>
+
+        <h2>My Profile</h2>
+
+        <form id="profileForm">
+
+            <label for="profileUsernameInput">Username</label>
+
+            <input type="text"
+                   id="profileUsernameInput"
+                   placeholder="Your username"
+                   required>
+
+            <label for="bio">About Me</label>
+
+            <textarea id="bio"
+                      rows="3"
+                      placeholder="Tell us about yourself"></textarea>
+
+            <label for="userLocation">Your Location</label>
+
+            <input type="text"
+                   id="userLocation"
+                   placeholder="Your town or city">
+
+            <label for="whatsappPhone">WhatsApp Phone</label>
+
+            <input type="tel"
+                   id="whatsappPhone"
+                   placeholder="2547XXXXXXXX">
+
+            <button type="submit" class="primary-btn">
+                Save Profile
+            </button>
+
+        </form>
+
+        <button id="logoutButton" class="logout-btn">
+            Logout
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="footer">
+
+    <div class="footer-content">
+
+        <a href="index.html" class="logo footer-logo">
+            <span class="logo-icon">K</span>
+            <span>Keja<span class="logo-lite">Lite</span></span>
+        </a>
+
+        <p>
+            Helping Kenyans find affordable places to call home.
+        </p>
+
+        <div class="footer-links">
+            <a href="#home">Home</a>
+            <a href="#properties">Find Houses</a>
+            <a href="register.html">Register</a>
+        </div>
+
+        <p class="copyright">
+            © 2026 Keja Lite.co.ke. All rights reserved.
+        </p>
+
+    </div>
+
+</footer>
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script type="module" src="app.js"></script>
 
 </body>
 </html>
