@@ -1,112 +1,784 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Login | Keja Lite</title>
+    <title>Login | Keja LiteHome</title>
+
+    <meta name="description"
+        content="Login to Keja LiteHome to find houses, manage your profile, and publish property listings.">
+
+    <meta name="theme-color" content="#145c3a">
 
     <link rel="stylesheet" href="style.css">
 
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-          rel="stylesheet">
+    <style>
+        /* =====================================
+           LOGIN PAGE
+        ===================================== */
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Inter", "Segoe UI", Arial, sans-serif;
+            background: #f3f7f4;
+            color: #17231b;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* =====================================
+           HEADER
+        ===================================== */
+
+        .login-header {
+            width: 100%;
+            padding: 18px 6%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #ffffff;
+            border-bottom: 1px solid #e5eee7;
+        }
+
+        .login-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #145c3a;
+            font-size: 24px;
+            font-weight: 800;
+        }
+
+        .login-brand-icon {
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            background: #e5f5eb;
+            font-size: 23px;
+        }
+
+        .login-header-nav {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .login-header-nav a {
+            color: #46574b;
+            font-size: 14px;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+
+        .login-header-nav a:hover {
+            color: #198754;
+        }
+
+        .login-header-nav .register-nav {
+            padding: 11px 20px;
+            color: #ffffff;
+            background: #198754;
+            border-radius: 9px;
+        }
+
+        .login-header-nav .register-nav:hover {
+            background: #146c43;
+            color: #ffffff;
+        }
+
+        /* =====================================
+           MAIN LOGIN AREA
+        ===================================== */
+
+        .login-page {
+            min-height: calc(100vh - 150px);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 50px;
+            padding: 65px 8%;
+            background:
+                radial-gradient(
+                    circle at top left,
+                    rgba(25, 135, 84, 0.08),
+                    transparent 40%
+                ),
+                #f3f7f4;
+        }
+
+        /* =====================================
+           LEFT SIDE BRANDING
+        ===================================== */
+
+        .login-intro {
+            max-width: 520px;
+        }
+
+        .welcome-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 15px;
+            border-radius: 50px;
+            background: #e0f4e8;
+            color: #146c43;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            margin-bottom: 25px;
+        }
+
+        .login-intro h1 {
+            font-size: clamp(38px, 5vw, 60px);
+            line-height: 1.12;
+            letter-spacing: -2px;
+            margin: 0 0 22px;
+            color: #173b28;
+            font-weight: 900;
+        }
+
+        .login-intro h1 span {
+            color: #198754;
+        }
+
+        .login-intro p {
+            max-width: 450px;
+            font-size: 17px;
+            line-height: 1.8;
+            color: #647067;
+            margin: 0 0 30px;
+        }
+
+        .login-benefits {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .login-benefit {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #344b3b;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .benefit-icon {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #e1f4e8;
+            color: #198754;
+            border-radius: 50%;
+            font-size: 15px;
+        }
+
+        /* =====================================
+           LOGIN CARD
+        ===================================== */
+
+        .login-card {
+            width: 100%;
+            max-width: 460px;
+            justify-self: center;
+            padding: 40px;
+            border-radius: 22px;
+            background: #ffffff;
+            border: 1px solid #e7eee8;
+            box-shadow: 0 18px 55px rgba(19, 61, 35, 0.09);
+        }
+
+        .login-card-heading {
+            margin-bottom: 30px;
+        }
+
+        .login-card-heading h2 {
+            font-size: 29px;
+            font-weight: 800;
+            color: #17231b;
+            margin: 0 0 10px;
+        }
+
+        .login-card-heading p {
+            font-size: 14px;
+            color: #778178;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        /* =====================================
+           FORM
+        ===================================== */
+
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .login-form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .login-form-group label {
+            color: #26352b;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .login-form-group input {
+            width: 100%;
+            padding: 15px 16px;
+            border: 1px solid #dce5de;
+            border-radius: 11px;
+            background: #fbfdfb;
+            color: #17231b;
+            font-size: 14px;
+            outline: none;
+            transition: all 0.25s ease;
+        }
+
+        .login-form-group input::placeholder {
+            color: #a0aaa2;
+        }
+
+        .login-form-group input:focus {
+            background: #ffffff;
+            border-color: #198754;
+            box-shadow: 0 0 0 4px rgba(25, 135, 84, 0.09);
+        }
+
+        /* =====================================
+           PASSWORD
+        ===================================== */
+
+        .password-container {
+            position: relative;
+        }
+
+        .password-container input {
+            padding-right: 75px;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: transparent;
+            color: #198754;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .toggle-password:hover {
+            color: #146c43;
+        }
+
+        /* =====================================
+           FORGOT PASSWORD
+        ===================================== */
+
+        .login-form-options {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            margin-top: -8px;
+        }
+
+        .forgot-password {
+            color: #198754;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .forgot-password:hover {
+            text-decoration: underline;
+        }
+
+        /* =====================================
+           LOGIN BUTTON
+        ===================================== */
+
+        .login-submit {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 11px;
+            background: linear-gradient(
+                135deg,
+                #198754,
+                #146c43
+            );
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            box-shadow: 0 7px 18px rgba(25, 135, 84, 0.18);
+        }
+
+        .login-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px rgba(25, 135, 84, 0.25);
+        }
+
+        .login-submit:active {
+            transform: translateY(0);
+        }
+
+        .login-submit:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* =====================================
+           LOGIN MESSAGE
+        ===================================== */
+
+        #loginMessage {
+            display: none;
+            padding: 13px 15px;
+            border-radius: 10px;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        #loginMessage.success {
+            display: block;
+            background: #e8f7ee;
+            color: #146c43;
+            border: 1px solid #c9ead5;
+        }
+
+        #loginMessage.error {
+            display: block;
+            background: #fff0f0;
+            color: #b42318;
+            border: 1px solid #f5cccc;
+        }
+
+        /* =====================================
+           REGISTER LINK
+        ===================================== */
+
+        .login-register-text {
+            text-align: center;
+            margin-top: 25px;
+            color: #778178;
+            font-size: 14px;
+        }
+
+        .login-register-text a {
+            color: #198754;
+            font-weight: 800;
+        }
+
+        .login-register-text a:hover {
+            text-decoration: underline;
+        }
+
+        .login-back-home {
+            display: block;
+            text-align: center;
+            margin-top: 22px;
+            color: #657168;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .login-back-home:hover {
+            color: #198754;
+        }
+
+        /* =====================================
+           FOOTER
+        ===================================== */
+
+        .login-footer {
+            background: #103d27;
+            color: #ffffff;
+            padding: 28px 6%;
+        }
+
+        .login-footer-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .login-footer-brand {
+            font-size: 19px;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 7px;
+        }
+
+        .login-footer p {
+            margin: 0;
+            color: #c6d9cb;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .login-footer-copyright {
+            color: #c6d9cb;
+            font-size: 12px;
+        }
+
+        /* =====================================
+           RESPONSIVE DESIGN
+        ===================================== */
+
+        @media (max-width: 900px) {
+            .login-page {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                padding: 45px 6%;
+            }
+
+            .login-intro {
+                max-width: 600px;
+                margin: 0 auto;
+                text-align: center;
+            }
+
+            .login-intro p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .login-benefits {
+                align-items: center;
+            }
+
+            .login-card {
+                max-width: 500px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .login-header {
+                padding: 14px 5%;
+            }
+
+            .login-brand {
+                font-size: 20px;
+            }
+
+            .login-brand-icon {
+                width: 36px;
+                height: 36px;
+                font-size: 20px;
+            }
+
+            .login-header-nav {
+                gap: 12px;
+            }
+
+            .login-header-nav a {
+                font-size: 12px;
+            }
+
+            .login-header-nav .register-nav {
+                padding: 9px 12px;
+            }
+
+            .login-page {
+                padding: 35px 5%;
+            }
+
+            .login-intro h1 {
+                font-size: 38px;
+                letter-spacing: -1px;
+            }
+
+            .login-intro p {
+                font-size: 15px;
+            }
+
+            .login-card {
+                padding: 28px 22px;
+                border-radius: 17px;
+            }
+
+            .login-card-heading h2 {
+                font-size: 25px;
+            }
+
+            .login-footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .login-header-nav a:first-child {
+                display: none;
+            }
+
+            .login-intro h1 {
+                font-size: 32px;
+            }
+
+            .login-card {
+                padding: 23px 17px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-<header class="navbar">
-    <div class="nav-container">
+    <!-- HEADER -->
+    <header class="login-header">
 
-        <a href="index.html" class="logo">
-            <span class="logo-icon">K</span>
-            <span>Keja<span class="logo-lite">Lite</span></span>
+        <a href="index.html" class="login-brand">
+            <span class="login-brand-icon">🏡</span>
+            <span>KejaLite</span>
         </a>
 
-        <div class="nav-actions">
-            <a href="index.html" class="login-btn">Home</a>
-            <a href="register.html" class="register-btn">Create Account</a>
+        <nav class="login-header-nav">
+            <a href="index.html">Home</a>
+            <a href="register.html" class="register-nav">
+                Create Account
+            </a>
+        </nav>
+
+    </header>
+
+
+    <!-- MAIN LOGIN SECTION -->
+    <main class="login-page">
+
+        <!-- LEFT INTRODUCTION -->
+        <section class="login-intro">
+
+            <div class="welcome-badge">
+                <span>●</span>
+                WELCOME BACK
+            </div>
+
+            <h1>
+                Find your next home
+                <span>with Keja Lite.</span>
+            </h1>
+
+            <p>
+                Login to Keja Lite to find houses, manage your profile,
+                and publish property listings. Your next home is just
+                a few clicks away.
+            </p>
+
+            <div class="login-benefits">
+
+                <div class="login-benefit">
+                    <span class="benefit-icon">✓</span>
+                    <span>Discover homes around your campus</span>
+                </div>
+
+                <div class="login-benefit">
+                    <span class="benefit-icon">✓</span>
+                    <span>Manage your property listings</span>
+                </div>
+
+                <div class="login-benefit">
+                    <span class="benefit-icon">✓</span>
+                    <span>Connect with property owners</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- LOGIN CARD -->
+        <section class="login-card">
+
+            <div class="login-card-heading">
+
+                <h2>Login to Keja Lite</h2>
+
+                <p>
+                    Welcome back! Enter your account details
+                    to continue.
+                </p>
+
+            </div>
+
+
+            <!-- LOGIN FORM -->
+            <form id="loginForm" class="login-form">
+
+                <div class="login-form-group">
+
+                    <label for="loginEmail">
+                        Email Address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="loginEmail"
+                        name="email"
+                        placeholder="Enter your email address"
+                        autocomplete="email"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="login-form-group">
+
+                    <label for="loginPassword">
+                        Password
+                    </label>
+
+                    <div class="password-container">
+
+                        <input
+                            type="password"
+                            id="loginPassword"
+                            name="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="toggle-password"
+                            id="togglePassword"
+                        >
+                            Show
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div class="login-form-options">
+
+                    <a
+                        href="forgot-password.html"
+                        class="forgot-password"
+                    >
+                        Forgot password?
+                    </a>
+
+                </div>
+
+
+                <!-- LOGIN STATUS -->
+                <div
+                    id="loginMessage"
+                    role="status"
+                    aria-live="polite"
+                ></div>
+
+
+                <!-- LOGIN BUTTON -->
+                <button
+                    type="submit"
+                    class="login-submit"
+                    id="loginButton"
+                >
+                    Login
+                </button>
+
+            </form>
+
+
+            <!-- REGISTER -->
+            <div class="login-register-text">
+
+                Don't have an account?
+
+                <a href="register.html">
+                    Register here
+                </a>
+
+            </div>
+
+
+            <!-- BACK HOME -->
+            <a href="index.html" class="login-back-home">
+                ← Back to Keja Lite Home
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="login-footer">
+
+        <div class="login-footer-content">
+
+            <div>
+
+                <div class="login-footer-brand">
+                    🏡 KejaLite
+                </div>
+
+                <p>
+                    Find your next home with Keja Lite.
+                </p>
+
+            </div>
+
+            <div class="login-footer-copyright">
+                © 2026 Keja Lite.co.ke. All rights reserved.
+            </div>
+
         </div>
 
-    </div>
-</header>
+    </footer>
 
-<section class="account-section">
 
-    <div class="account-card">
+    <!-- LOGIN JAVASCRIPT -->
+    <script type="module" src="app.js"></script>
 
-        <span class="section-tag">WELCOME BACK</span>
+    <script>
+        // Show and hide password
+        const passwordInput = document.getElementById("loginPassword");
+        const togglePassword = document.getElementById("togglePassword");
 
-        <h2>Login to Keja Lite</h2>
+        togglePassword.addEventListener("click", function () {
 
-        <p>
-            Sign in to find houses, manage your profile,
-            and publish property listings.
-        </p>
+            const isPassword = passwordInput.type === "password";
 
-        <form id="loginForm">
+            passwordInput.type = isPassword ? "text" : "password";
 
-            <label for="email">Email Address</label>
+            togglePassword.textContent = isPassword ? "Hide" : "Show";
 
-            <input
-                type="email"
-                id="email"
-                name="email"
-                placeholder="Enter your registered email"
-                required>
-
-            <label for="password">Password</label>
-
-            <input
-                type="password"
-                id="password"
-                name="password"
-                placeholder="Enter your password"
-                required>
-
-            <button
-                type="submit"
-                id="loginButton"
-                class="primary-btn">
-                Login
-            </button>
-
-            <p id="message" class="form-message"></p>
-
-        </form>
-
-        <p>
-            Don't have an account?
-            <a href="register.html">Register here</a>
-        </p>
-
-        <p>
-            <a href="index.html">← Back to Keja Lite Home</a>
-        </p>
-
-    </div>
-
-</section>
-
-<footer class="footer">
-    <div class="footer-content">
-
-        <a href="index.html" class="logo footer-logo">
-            <span class="logo-icon">K</span>
-            <span>Keja<span class="logo-lite">Lite</span></span>
-        </a>
-
-        <p>Find your next home with Keja Lite.</p>
-
-        <p class="copyright">
-            © 2026 Keja Lite.co.ke. All rights reserved.
-        </p>
-
-    </div>
-</footer>
-
-<script type="module" src="app.js"></script>
+        });
+    </script>
 
 </body>
-</html>
 
+</html>
