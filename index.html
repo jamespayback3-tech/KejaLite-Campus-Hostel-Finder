@@ -7,26 +7,27 @@
 
     <title>Keja Lite | Find Your Perfect Home in Kenya</title>
 
-    <meta name="description"
-          content="Find bedsitters, studios, apartments and rental houses across Kenya with Keja Lite.">
+    <meta name="description" content="Discover affordable bedsitters, studios, apartments and rental houses across Kenya with Keja Lite.">
+    <meta name="theme-color" content="#15803d">
 
     <link rel="stylesheet" href="style.css">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-          rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 
 <body>
 
-<!-- ================= NAVIGATION ================= -->
+<!-- =========================================
+     NAVIGATION
+========================================= -->
 
 <header class="navbar">
     <div class="nav-container">
 
-        <a href="index.html" class="logo">
+        <a href="#home" class="logo">
             <span class="logo-icon">K</span>
             <span>Keja<span class="logo-lite">Lite</span></span>
         </a>
@@ -35,6 +36,8 @@
             <a href="#home" class="active">Home</a>
             <a href="#properties">Find Houses</a>
             <a href="#categories">Categories</a>
+            <a href="#post-property">List Property</a>
+            <a href="#profile">My Profile</a>
         </nav>
 
         <div class="nav-actions">
@@ -42,14 +45,19 @@
             <a href="register.html" class="register-btn">Create Account</a>
         </div>
 
-        <button class="menu-toggle" id="menuToggle"
-                aria-label="Toggle navigation">☰</button>
+        <button class="menu-toggle"
+                id="menuToggle"
+                aria-label="Toggle navigation">
+            ☰
+        </button>
 
     </div>
 </header>
 
 
-<!-- ================= HERO SECTION ================= -->
+<!-- =========================================
+     HERO SECTION
+========================================= -->
 
 <section class="hero" id="home">
 
@@ -66,19 +74,20 @@
 
         <p>
             Discover affordable rental houses, bedsitters and apartments
-            across Kenya with Keja Lite.
+            across Kenya. Your next home is just a search away.
         </p>
 
-        <!-- SEARCH -->
+        <!-- HOUSE SEARCH -->
 
         <div class="search-box">
 
             <div class="search-field">
                 <label for="searchLocation">Location</label>
 
-                <input type="text"
-                       id="searchLocation"
-                       placeholder="Search town or area">
+                <input
+                    type="text"
+                    id="searchLocation"
+                    placeholder="Search town, estate or area">
             </div>
 
             <div class="search-field">
@@ -96,7 +105,7 @@
             </div>
 
             <button id="searchButton" class="search-btn">
-                🔍 Search Houses
+                Search Houses
             </button>
 
         </div>
@@ -106,7 +115,9 @@
 </section>
 
 
-<!-- ================= CATEGORIES ================= -->
+<!-- =========================================
+     PROPERTY CATEGORIES
+========================================= -->
 
 <section class="categories-section" id="categories">
 
@@ -114,38 +125,69 @@
         <div>
             <span class="section-tag">EXPLORE HOMES</span>
             <h2>Browse by category</h2>
+            <p>Choose the type of home that suits your lifestyle.</p>
         </div>
     </div>
 
     <div class="category-grid">
 
         <button class="category-card" data-type="Bedsitter">
-            <span class="category-icon">🏠</span>
+            <img
+                class="category-image"
+                src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=600&q=85"
+                alt="Bedsitter interior"
+                loading="lazy">
+
             <h3>Bedsitter</h3>
         </button>
 
         <button class="category-card" data-type="Studio">
-            <span class="category-icon">🏡</span>
+            <img
+                class="category-image"
+                src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=600&q=85"
+                alt="Modern studio apartment"
+                loading="lazy">
+
             <h3>Studio</h3>
         </button>
 
         <button class="category-card" data-type="1 Bedroom">
-            <span class="category-icon">🛏️</span>
+            <img
+                class="category-image"
+                src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=600&q=85"
+                alt="One bedroom house"
+                loading="lazy">
+
             <h3>1 Bedroom</h3>
         </button>
 
         <button class="category-card" data-type="2 Bedroom">
-            <span class="category-icon">🏘️</span>
+            <img
+                class="category-image"
+                src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=600&q=85"
+                alt="Two bedroom home"
+                loading="lazy">
+
             <h3>2 Bedroom</h3>
         </button>
 
         <button class="category-card" data-type="3 Bedroom">
-            <span class="category-icon">🏢</span>
+            <img
+                class="category-image"
+                src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=600&q=85"
+                alt="Spacious three bedroom house"
+                loading="lazy">
+
             <h3>3 Bedroom</h3>
         </button>
 
         <button class="category-card" data-type="Apartment">
-            <span class="category-icon">🏙️</span>
+            <img
+                class="category-image"
+                src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=600&q=85"
+                alt="Modern apartment"
+                loading="lazy">
+
             <h3>Apartments</h3>
         </button>
 
@@ -154,7 +196,9 @@
 </section>
 
 
-<!-- ================= PROPERTY LISTINGS ================= -->
+<!-- =========================================
+     PROPERTY LISTINGS
+========================================= -->
 
 <section class="properties-section" id="properties">
 
@@ -162,20 +206,21 @@
 
         <div>
             <span class="section-tag">AVAILABLE RENTALS</span>
+
             <h2>Find your next home</h2>
 
             <p>
-                Explore available properties listed by their owners.
+                Explore properties listed by property owners.
             </p>
         </div>
 
         <a href="#post-property" class="view-all-btn">
-            + Post a Property
+            + List Your Property
         </a>
 
     </div>
 
-    <!-- Supabase property listings will appear here -->
+    <!-- Supabase properties will be displayed here -->
 
     <div id="propertyListings" class="property-grid">
 
@@ -189,7 +234,9 @@
 </section>
 
 
-<!-- ================= LOGIN SECTION ================= -->
+<!-- =========================================
+     LOGIN
+========================================= -->
 
 <section class="account-section" id="login">
 
@@ -199,29 +246,34 @@
 
         <h2>Login to Keja Lite</h2>
 
-        <p>Access your account and manage your properties.</p>
+        <p>
+            Sign in to manage your account and property listings.
+        </p>
 
         <form id="loginForm">
 
             <label for="email">Email Address</label>
 
-            <input type="email"
-                   id="email"
-                   name="email"
-                   placeholder="Enter your email"
-                   required>
+            <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Enter your email address"
+                required>
 
             <label for="password">Password</label>
 
-            <input type="password"
-                   id="password"
-                   name="password"
-                   placeholder="Enter your password"
-                   required>
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Enter your password"
+                required>
 
-            <button type="submit"
-                    id="loginButton"
-                    class="primary-btn">
+            <button
+                type="submit"
+                id="loginButton"
+                class="primary-btn">
                 Login
             </button>
 
@@ -231,7 +283,7 @@
 
         <p>
             Don't have an account?
-            <a href="register.html">Create one here</a>
+            <a href="register.html">Create an account</a>
         </p>
 
     </div>
@@ -239,7 +291,9 @@
 </section>
 
 
-<!-- ================= POST PROPERTY ================= -->
+<!-- =========================================
+     POST A PROPERTY
+========================================= -->
 
 <section class="account-section" id="post-property">
 
@@ -249,16 +303,19 @@
 
         <h2>List your property</h2>
 
-        <p>Set your own rental price and advertise your house.</p>
+        <p>
+            Advertise your rental house and set your own monthly price.
+        </p>
 
         <form id="propertyForm">
 
             <label for="propertyTitle">Property Title</label>
 
-            <input type="text"
-                   id="propertyTitle"
-                   placeholder="Example: Modern bedsitter in Nakuru"
-                   required>
+            <input
+                type="text"
+                id="propertyTitle"
+                placeholder="Example: Modern bedsitter in Nakuru"
+                required>
 
             <label for="propertyType">Property Type</label>
 
@@ -274,37 +331,41 @@
 
             <label for="bedrooms">Number of Bedrooms</label>
 
-            <input type="number"
-                   id="bedrooms"
-                   min="0"
-                   value="0"
-                   required>
+            <input
+                type="number"
+                id="bedrooms"
+                min="0"
+                value="0"
+                required>
 
             <label for="priceKsh">Monthly Rent (KSh)</label>
 
-            <input type="number"
-                   id="priceKsh"
-                   min="0"
-                   step="0.01"
-                   placeholder="Example: 8000"
-                   required>
+            <input
+                type="number"
+                id="priceKsh"
+                min="0"
+                step="0.01"
+                placeholder="Example: 8000"
+                required>
 
             <label for="propertyLocation">Property Location</label>
 
-            <input type="text"
-                   id="propertyLocation"
-                   placeholder="Example: Nakuru, Section 58"
-                   required>
+            <input
+                type="text"
+                id="propertyLocation"
+                placeholder="Example: Nakuru, Section 58"
+                required>
 
             <label for="propertyDescription">
                 Description (maximum 50 words)
             </label>
 
-            <textarea id="propertyDescription"
-                      rows="5"
-                      maxlength="500"
-                      placeholder="Describe the property..."
-                      required></textarea>
+            <textarea
+                id="propertyDescription"
+                rows="5"
+                maxlength="500"
+                placeholder="Describe your property..."
+                required></textarea>
 
             <button type="submit" class="primary-btn">
                 Publish Property
@@ -317,7 +378,9 @@
 </section>
 
 
-<!-- ================= PROFILE SECTION ================= -->
+<!-- =========================================
+     USER PROFILE
+========================================= -->
 
 <section class="account-section" id="profile">
 
@@ -327,32 +390,40 @@
 
         <h2>My Profile</h2>
 
+        <p>
+            Manage your personal information.
+        </p>
+
         <form id="profileForm">
 
             <label for="profileUsernameInput">Username</label>
 
-            <input type="text"
-                   id="profileUsernameInput"
-                   placeholder="Your username"
-                   required>
+            <input
+                type="text"
+                id="profileUsernameInput"
+                placeholder="Your username"
+                required>
 
             <label for="bio">About Me</label>
 
-            <textarea id="bio"
-                      rows="3"
-                      placeholder="Tell us about yourself"></textarea>
+            <textarea
+                id="bio"
+                rows="3"
+                placeholder="Tell us about yourself"></textarea>
 
             <label for="userLocation">Your Location</label>
 
-            <input type="text"
-                   id="userLocation"
-                   placeholder="Your town or city">
+            <input
+                type="text"
+                id="userLocation"
+                placeholder="Your town or city">
 
             <label for="whatsappPhone">WhatsApp Phone</label>
 
-            <input type="tel"
-                   id="whatsappPhone"
-                   placeholder="2547XXXXXXXX">
+            <input
+                type="tel"
+                id="whatsappPhone"
+                placeholder="2547XXXXXXXX">
 
             <button type="submit" class="primary-btn">
                 Save Profile
@@ -369,13 +440,15 @@
 </section>
 
 
-<!-- ================= FOOTER ================= -->
+<!-- =========================================
+     FOOTER
+========================================= -->
 
 <footer class="footer">
 
     <div class="footer-content">
 
-        <a href="index.html" class="logo footer-logo">
+        <a href="#home" class="logo footer-logo">
             <span class="logo-icon">K</span>
             <span>Keja<span class="logo-lite">Lite</span></span>
         </a>
@@ -387,6 +460,7 @@
         <div class="footer-links">
             <a href="#home">Home</a>
             <a href="#properties">Find Houses</a>
+            <a href="#categories">Categories</a>
             <a href="register.html">Register</a>
         </div>
 
@@ -399,10 +473,13 @@
 </footer>
 
 
-<!-- ================= JAVASCRIPT ================= -->
+<!-- =========================================
+     SUPABASE JAVASCRIPT
+========================================= -->
 
 <script type="module" src="app.js"></script>
 
 </body>
 </html>
+
 
