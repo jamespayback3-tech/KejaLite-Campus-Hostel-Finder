@@ -5,711 +5,611 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Keja Lite.co.ke | Find Your Perfect Home</title>
+    <meta name="theme-color" content="#126b45">
+    <meta name="description" content="Keja LiteHome - Find campus hostels, bedsitters and apartments in Kenya.">
 
-    <meta name="description"
-          content="Discover premium bedsitters, studios, apartments and houses for rent in Kenya with Keja Lite.">
+    <title>Keja LiteHome | Campus Hostel Finder</title>
 
-    <meta name="theme-color" content="#16a34a">
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
 
-    <link rel="manifest" href="./manifest.json">
-    <link rel="stylesheet" href="./style.css">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://images.unsplash.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
-          rel="stylesheet">
 
-    <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="icon" href="assets/icon-192.png">
 </head>
 
 <body>
 
-<!-- ================= NAVIGATION ================= -->
-
+<!-- HEADER -->
 <header class="site-header">
-    <div class="container nav-container">
 
-        <a href="#home" class="logo">
-            <span class="logo-icon">
-                <i class="fa-solid fa-house"></i>
-            </span>
-            <span>Keja <strong>Lite</strong></span>
-        </a>
+    <a href="#home" class="brand">
+        <span class="brand-mark">⌂</span>
 
-        <button class="menu-toggle" id="menuToggle"
-                aria-label="Toggle navigation">
-            <i class="fa-solid fa-bars"></i>
+        <span>
+            Keja <b>LiteHome</b>
+            <small>Campus Hostel Finder</small>
+        </span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle">
+        ☰
+    </button>
+
+    <nav id="mainNav">
+
+        <a href="#home" class="active">Home</a>
+
+        <a href="#categories">Categories</a>
+
+        <a href="#properties">Find Houses</a>
+
+        <a href="#list-property">List Property</a>
+
+        <a href="#profile">My Profile</a>
+
+        <button id="installBtn" class="nav-install" hidden>
+            ⇩ Install App
         </button>
 
-        <nav class="nav-links" id="navLinks">
-            <a href="#home">Home</a>
-            <a href="#categories">Categories</a>
-            <a href="#properties">Find Houses</a>
-            <a href="#post-property">List Property</a>
-            <a href="#profile">Profile</a>
-
-            <button id="notificationButton" class="notification-button"
-                    type="button" aria-label="Notifications">
-                <i class="fa-regular fa-bell"></i>
-            </button>
-        </nav>
-
-    </div>
-</header>
-
-
-<!-- ================= HERO SECTION ================= -->
-
-<section class="hero-section" id="home">
-
-    <div class="hero-background">
-        <img
-            src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=3840&q=100"
-            alt="Beautiful modern luxury home"
-            fetchpriority="high">
-    </div>
-
-    <div class="hero-overlay"></div>
-
-    <div class="hero-content">
-
-        <span class="hero-tag">
-            <i class="fa-solid fa-location-dot"></i>
-            YOUR HOME, YOUR FUTURE
-        </span>
-
-        <h1>
-            Find a Place<br>
-            <span>You Can Call Home.</span>
-        </h1>
-
-        <p>
-            Discover beautiful homes, apartments and rental spaces
-            across Kenya with Keja Lite.
-        </p>
-
-        <div class="hero-search">
-
-            <div class="search-field">
-                <i class="fa-solid fa-location-dot"></i>
-                <input type="text"
-                       id="searchLocation"
-                       placeholder="Location e.g. Nairobi, Eldoret">
-            </div>
-
-            <div class="search-field">
-                <i class="fa-solid fa-house"></i>
-
-                <select id="searchPropertyType">
-                    <option value="">All Property Types</option>
-                    <option value="Bedsitter">Bedsitter</option>
-                    <option value="Studio">Studio</option>
-                    <option value="1 Bedroom">1 Bedroom</option>
-                    <option value="2 Bedroom">2 Bedroom</option>
-                    <option value="3 Bedroom">3 Bedroom</option>
-                    <option value="Apartments">Apartments</option>
-                </select>
-            </div>
-
-            <button id="searchButton" type="button">
-                <i class="fa-solid fa-magnifying-glass"></i>
-                Search Homes
-            </button>
-
-        </div>
-
-    </div>
-</section>
-
-
-<!-- ================= EXPLORE CATEGORIES ================= -->
-
-<section class="categories-section" id="categories">
-
-    <div class="section-heading">
-        <span class="section-tag">DISCOVER YOUR SPACE</span>
-
-        <h2>Explore Categories</h2>
-
-        <p>Find a house that matches your lifestyle.</p>
-    </div>
-
-    <div class="categories-grid">
-
-        <!-- Bedsitter -->
-        <a href="#properties"
-           class="category-card"
-           data-category="Bedsitter">
-
-            <img
-                src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=3840&q=100"
-                alt="Premium modern bedsitter interior"
-                loading="lazy">
-
-            <div class="category-overlay">
-                <span class="category-number">01</span>
-                <h3>Bedsitter</h3>
-                <p>Affordable living spaces</p>
-                <span class="category-link">Explore Homes ↗</span>
-            </div>
+        <a href="login.html" class="nav-login" id="loginNav">
+            Login
         </a>
 
-        <!-- Studio -->
-        <a href="#properties"
-           class="category-card"
-           data-category="Studio">
-
-            <img
-                src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=3840&q=100"
-                alt="Luxury modern studio apartment"
-                loading="lazy">
-
-            <div class="category-overlay">
-                <span class="category-number">02</span>
-                <h3>Studio</h3>
-                <p>Compact modern homes</p>
-                <span class="category-link">Explore Homes ↗</span>
-            </div>
-        </a>
-
-        <!-- 1 Bedroom -->
-        <a href="#properties"
-           class="category-card"
-           data-category="1 Bedroom">
-
-            <img
-                src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=3840&q=100"
-                alt="Elegant one bedroom apartment"
-                loading="lazy">
-
-            <div class="category-overlay">
-                <span class="category-number">03</span>
-                <h3>1 Bedroom</h3>
-                <p>Comfortable living</p>
-                <span class="category-link">Explore Homes ↗</span>
-            </div>
-        </a>
-
-        <!-- 2 Bedroom -->
-        <a href="#properties"
-           class="category-card"
-           data-category="2 Bedroom">
-
-            <img
-                src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=3840&q=100"
-                alt="Premium two bedroom home"
-                loading="lazy">
-
-            <div class="category-overlay">
-                <span class="category-number">04</span>
-                <h3>2 Bedroom</h3>
-                <p>Ideal for families</p>
-                <span class="category-link">Explore Homes ↗</span>
-            </div>
-        </a>
-
-        <!-- 3 Bedroom -->
-        <a href="#properties"
-           class="category-card"
-           data-category="3 Bedroom">
-
-            <img
-                src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=3840&q=100"
-                alt="Spacious luxury three bedroom house"
-                loading="lazy">
-
-            <div class="category-overlay">
-                <span class="category-number">05</span>
-                <h3>3 Bedroom</h3>
-                <p>Spacious homes</p>
-                <span class="category-link">Explore Homes ↗</span>
-            </div>
-        </a>
-
-        <!-- Apartments -->
-        <a href="#properties"
-           class="category-card"
-           data-category="Apartments">
-
-            <img
-                src="https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=3840&q=100"
-                alt="Modern premium apartment interior"
-                loading="lazy">
-
-            <div class="category-overlay">
-                <span class="category-number">06</span>
-                <h3>Apartments</h3>
-                <p>Modern apartments</p>
-                <span class="category-link">Explore Homes ↗</span>
-            </div>
-        </a>
-
-    </div>
-</section>
-
-
-<!-- ================= PROPERTY LISTINGS ================= -->
-
-<section class="properties-section" id="properties">
-
-    <div class="section-heading">
-        <span class="section-tag">FIND YOUR NEXT HOME</span>
-        <h2>Available Properties</h2>
-        <p>Explore houses listed by property owners.</p>
-    </div>
-
-    <div class="property-listings" id="propertyListings">
-
-        <div class="loading-properties">
-            <i class="fa-solid fa-house"></i>
-            <p>Loading available properties...</p>
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- ================= LIST PROPERTY ================= -->
-
-<section class="post-property-section" id="post-property">
-
-    <div class="section-heading">
-        <span class="section-tag">PROPERTY OWNERS</span>
-        <h2>List Your Property</h2>
-        <p>Reach people looking for their next home.</p>
-    </div>
-
-    <div class="property-form-container">
-
-        <form id="propertyForm">
-
-            <div class="form-group">
-                <label for="propertyTitle">Property Title</label>
-
-                <input type="text"
-                       id="propertyTitle"
-                       placeholder="e.g. Modern 2 Bedroom Apartment"
-                       required>
-            </div>
-
-            <div class="form-row">
-
-                <div class="form-group">
-                    <label for="propertyType">Property Type</label>
-
-                    <select id="propertyType" required>
-                        <option value="">Select property type</option>
-                        <option value="Bedsitter">Bedsitter</option>
-                        <option value="Studio">Studio</option>
-                        <option value="1 Bedroom">1 Bedroom</option>
-                        <option value="2 Bedroom">2 Bedroom</option>
-                        <option value="3 Bedroom">3 Bedroom</option>
-                        <option value="Apartments">Apartments</option>
-                    </select>
-                </div>
-
-                <div class="form-group">
-                    <label for="propertyBedrooms">Bedrooms</label>
-
-                    <select id="propertyBedrooms" required>
-                        <option value="">Select bedrooms</option>
-                        <option value="0">Bedsitter / Studio</option>
-                        <option value="1">1 Bedroom</option>
-                        <option value="2">2 Bedrooms</option>
-                        <option value="3">3 Bedrooms</option>
-                        <option value="4">4+ Bedrooms</option>
-                    </select>
-                </div>
-
-            </div>
-
-            <div class="form-row">
-
-                <div class="form-group">
-                    <label for="propertyPrice">Monthly Rent (KSh)</label>
-
-                    <input type="number"
-                           id="propertyPrice"
-                           min="1"
-                           placeholder="e.g. 15000"
-                           required>
-                </div>
-
-                <div class="form-group">
-                    <label for="propertyLocation">Property Location</label>
-
-                    <input type="text"
-                           id="propertyLocation"
-                           placeholder="e.g. Eldoret, Langas"
-                           required>
-                </div>
-
-            </div>
-
-            <div class="form-group">
-                <label for="propertyDescription">Property Description</label>
-
-                <textarea id="propertyDescription"
-                          rows="5"
-                          placeholder="Describe the property, amenities and nearby facilities..."
-                          required></textarea>
-            </div>
-
-            <!-- PROPERTY IMAGE UPLOAD -->
-            <div class="form-group">
-
-                <label for="propertyPhotos">
-                    Upload Property Photos
-                </label>
-
-                <p class="upload-note">
-                    Upload at least 12 clear property photos.
-                    Include the living room, bedroom, kitchen,
-                    bathroom, exterior and other spaces.
-                </p>
-
-                <input type="file"
-                       id="propertyPhotos"
-                       accept="image/*"
-                       multiple
-                       required>
-
-                <div id="photoCount">
-                    0 photos selected
-                </div>
-
-                <div id="photoPreview" class="photo-preview"></div>
-
-            </div>
-
-            <button type="submit"
-                    id="publishPropertyButton"
-                    class="submit-property-button">
-
-                <i class="fa-solid fa-cloud-arrow-up"></i>
-                Publish Property
-
-            </button>
-
-            <p id="message" class="form-message"></p>
-
-        </form>
-
-    </div>
-
-</section>
-
-
-<!-- ================= PROFILE SECTION ================= -->
-
-<section class="profile-section" id="profile">
-
-    <div class="section-heading">
-        <span class="section-tag">YOUR ACCOUNT</span>
-        <h2>My Profile</h2>
-        <p>Manage your personal information.</p>
-    </div>
-
-    <div class="profile-form-container">
-
-        <form id="profileForm">
-
-            <div class="form-group">
-                <label for="profileUsernameInput">Username</label>
-
-                <input type="text"
-                       id="profileUsernameInput"
-                       placeholder="Your username"
-                       required>
-            </div>
-
-            <div class="form-group">
-                <label for="profileBioInput">Bio</label>
-
-                <textarea id="profileBioInput"
-                          rows="3"
-                          placeholder="Tell people a little about yourself"></textarea>
-            </div>
-
-            <div class="form-group">
-                <label for="profileLocationInput">Your Location</label>
-
-                <input type="text"
-                       id="profileLocationInput"
-                       placeholder="e.g. Eldoret, Kenya">
-            </div>
-
-            <div class="form-group">
-                <label for="profileWhatsAppInput">WhatsApp Phone Number</label>
-
-                <input type="tel"
-                       id="profileWhatsAppInput"
-                       placeholder="e.g. +2547XXXXXXXX">
-            </div>
-
-            <button type="submit" class="save-profile-button">
-                <i class="fa-solid fa-floppy-disk"></i>
-                Save Profile
-            </button>
-
-            <p id="profileMessage" class="form-message"></p>
-
-        </form>
-
-        <button type="button"
-                id="logoutButton"
-                class="logout-button">
-            <i class="fa-solid fa-right-from-bracket"></i>
+        <button id="logoutBtn" class="nav-logout" hidden>
             Logout
         </button>
 
+    </nav>
+
+</header>
+
+
+<!-- HERO SECTION -->
+<section class="hero" id="home">
+
+    <div class="hero-shade"></div>
+
+    <div class="hero-content">
+
+        <span class="eyebrow">
+            YOUR NEXT HOME STARTS HERE
+        </span>
+
+        <h1>
+            Find a place<br>
+            <em>you’ll love to live.</em>
+        </h1>
+
+        <p>
+            Discover trusted hostels, bedsitters and apartments
+            around your campus.
+        </p>
+
+        <!-- SEARCH -->
+        <form class="search-panel" id="searchForm">
+
+            <label>
+                <span>Location / Campus</span>
+
+                <input
+                    type="text"
+                    id="searchLocation"
+                    placeholder="e.g. Eldoret, Moi University"
+                >
+            </label>
+
+            <label>
+                <span>Property Type</span>
+
+                <select id="searchCategory">
+
+                    <option value="">All Categories</option>
+
+                    <option value="Bedsitter">Bedsitter</option>
+
+                    <option value="Studio">Studio</option>
+
+                    <option value="1 Bedroom">1 Bedroom</option>
+
+                    <option value="2 Bedroom">2 Bedroom</option>
+
+                    <option value="3 Bedroom">3 Bedroom</option>
+
+                    <option value="Apartments">Apartments</option>
+
+                </select>
+            </label>
+
+            <label>
+                <span>Maximum Rent (KES)</span>
+
+                <input
+                    type="number"
+                    id="searchPrice"
+                    placeholder="e.g. 12000"
+                >
+            </label>
+
+            <button type="submit" class="btn-primary search-button">
+                Search Houses →
+            </button>
+
+        </form>
+
+        <div class="hero-trust">
+
+            <span>✓ Campus-friendly homes</span>
+
+            <span>✓ Real property photos</span>
+
+            <span>✓ Direct contact</span>
+
+        </div>
+
     </div>
 
 </section>
 
 
-<!-- ================= NOTIFICATIONS ================= -->
+<!-- EXPLORE CATEGORIES -->
+<section class="section categories-section" id="categories">
 
-<div class="notifications-panel" id="notificationsPanel">
-
-    <div class="notifications-header">
-        <h3>Notifications</h3>
-
-        <button type="button"
-                id="closeNotifications"
-                aria-label="Close notifications">
-            <i class="fa-solid fa-xmark"></i>
-        </button>
-    </div>
-
-    <div id="notificationList">
-        <p>No new notifications.</p>
-    </div>
-
-</div>
-
-
-<!-- ================= PWA INSTALL BANNER ================= -->
-
-<div class="install-banner" id="installBanner">
-
-    <div class="install-banner-content">
-        <div class="install-icon">
-            <i class="fa-solid fa-house"></i>
-        </div>
+    <div class="section-heading">
 
         <div>
-            <h3>Install Keja Lite</h3>
-            <p>Install the app for a faster experience.</p>
-        </div>
-    </div>
 
-    <button type="button" id="installAppButton">
-        <i class="fa-solid fa-download"></i>
-        Install App
-    </button>
+            <span class="eyebrow green">
+                EXPLORE CATEGORIES
+            </span>
 
-    <button type="button"
-            id="closeInstallBanner"
-            aria-label="Close install banner">
-        <i class="fa-solid fa-xmark"></i>
-    </button>
-
-</div>
-
-
-<!-- ================= FOOTER ================= -->
-
-<footer class="site-footer">
-
-    <div class="footer-container">
-
-        <div class="footer-brand">
-
-            <a href="#home" class="logo footer-logo">
-                <span class="logo-icon">
-                    <i class="fa-solid fa-house"></i>
-                </span>
-
-                <span>Keja <strong>Lite</strong></span>
-            </a>
-
-            <p>
-                Helping you discover your next home.
-                Find houses, apartments and rental spaces across Kenya.
-            </p>
+            <h2>
+                Find a house that matches<br>
+                your lifestyle.
+            </h2>
 
         </div>
-
-        <div class="footer-links">
-
-            <h3>Quick Links</h3>
-
-            <a href="#home">Home</a>
-            <a href="#categories">Categories</a>
-            <a href="#properties">Find Houses</a>
-            <a href="#post-property">List Property</a>
-            <a href="#profile">My Profile</a>
-
-        </div>
-
-        <div class="footer-links">
-
-            <h3>Property Categories</h3>
-
-            <a href="#categories">Bedsitter</a>
-            <a href="#categories">Studio</a>
-            <a href="#categories">1 Bedroom</a>
-            <a href="#categories">2 Bedroom</a>
-            <a href="#categories">3 Bedroom</a>
-            <a href="#categories">Apartments</a>
-
-        </div>
-
-    </div>
-
-    <div class="footer-bottom">
 
         <p>
-            © <span id="currentYear"></span> Keja Lite.co.ke.
-            All rights reserved.
+            Choose your preferred space and explore available homes.
         </p>
 
-        <p>Made for Kenya 🇰🇪</p>
+    </div>
+
+
+    <div class="category-grid">
+
+        <!-- BEDSITTER -->
+        <button class="category-card" data-category="Bedsitter">
+
+            <img
+                loading="lazy"
+                src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=3840&q=100"
+                alt="Modern bedsitter interior"
+            >
+
+            <span class="card-overlay"></span>
+
+            <span class="category-copy">
+
+                <b>Bedsitter</b>
+
+                <small>Affordable living spaces</small>
+
+            </span>
+
+            <span class="category-arrow">↗</span>
+
+        </button>
+
+
+        <!-- STUDIO -->
+        <button class="category-card" data-category="Studio">
+
+            <img
+                loading="lazy"
+                src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=3840&q=100"
+                alt="Modern studio apartment"
+            >
+
+            <span class="card-overlay"></span>
+
+            <span class="category-copy">
+
+                <b>Studio</b>
+
+                <small>Compact modern homes</small>
+
+            </span>
+
+            <span class="category-arrow">↗</span>
+
+        </button>
+
+
+        <!-- ONE BEDROOM -->
+        <button class="category-card" data-category="1 Bedroom">
+
+            <img
+                loading="lazy"
+                src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=3840&q=100"
+                alt="One bedroom apartment"
+            >
+
+            <span class="card-overlay"></span>
+
+            <span class="category-copy">
+
+                <b>1 Bedroom</b>
+
+                <small>Comfortable living</small>
+
+            </span>
+
+            <span class="category-arrow">↗</span>
+
+        </button>
+
+
+        <!-- TWO BEDROOM -->
+        <button class="category-card" data-category="2 Bedroom">
+
+            <img
+                loading="lazy"
+                src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=3840&q=100"
+                alt="Two bedroom apartment"
+            >
+
+            <span class="card-overlay"></span>
+
+            <span class="category-copy">
+
+                <b>2 Bedroom</b>
+
+                <small>Ideal for families</small>
+
+            </span>
+
+            <span class="category-arrow">↗</span>
+
+        </button>
+
+
+        <!-- THREE BEDROOM -->
+        <button class="category-card" data-category="3 Bedroom">
+
+            <img
+                loading="lazy"
+                src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=3840&q=100"
+                alt="Three bedroom home"
+            >
+
+            <span class="card-overlay"></span>
+
+            <span class="category-copy">
+
+                <b>3 Bedroom</b>
+
+                <small>Spacious homes</small>
+
+            </span>
+
+            <span class="category-arrow">↗</span>
+
+        </button>
+
+
+        <!-- APARTMENTS -->
+        <button class="category-card" data-category="Apartments">
+
+            <img
+                loading="lazy"
+                src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=3840&q=100"
+                alt="Modern apartment"
+            >
+
+            <span class="card-overlay"></span>
+
+            <span class="category-copy">
+
+                <b>Apartments</b>
+
+                <small>Modern apartments</small>
+
+            </span>
+
+            <span class="category-arrow">↗</span>
+
+        </button>
 
     </div>
+
+</section>
+
+
+<!-- FIND HOUSES -->
+<section class="section properties-section" id="properties">
+
+    <div class="section-heading">
+
+        <div>
+
+            <span class="eyebrow green">
+                AVAILABLE PROPERTIES
+            </span>
+
+            <h2>Places worth calling home.</h2>
+
+        </div>
+
+        <span class="result-count" id="resultCount">
+            Browse available listings
+        </span>
+
+    </div>
+
+
+    <div class="property-grid" id="propertyGrid">
+
+        <div class="loading-card">
+            Loading houses...
+        </div>
+
+    </div>
+
+    <p class="empty-state" id="emptyState" hidden>
+        No houses match your search yet.
+        Try another location or category.
+    </p>
+
+</section>
+
+
+<!-- LIST PROPERTY -->
+<section class="section list-section" id="list-property">
+
+    <div class="list-intro">
+
+        <span class="eyebrow">
+            PROPERTY OWNERS
+        </span>
+
+        <h2>
+            List your property<br>
+            with Keja LiteHome.
+        </h2>
+
+        <p>
+            Reach students and people looking for a place to stay.
+        </p>
+
+        <div class="list-perks">
+
+            <span>✓ Upload up to 20 photos</span>
+
+            <span>✓ Show rent and location</span>
+
+            <span>✓ Connect directly with tenants</span>
+
+        </div>
+
+    </div>
+
+
+    <!-- PROPERTY FORM -->
+    <form class="property-form" id="propertyForm">
+
+        <h3>Property Details</h3>
+
+        <p class="form-note">
+            Sign in to publish a listing.
+            Add at least one photo.
+        </p>
+
+
+        <div class="form-grid">
+
+            <label>
+                Property Title
+
+                <input
+                    name="title"
+                    required
+                    placeholder="e.g. Furnished bedsitter near campus"
+                >
+            </label>
+
+
+            <label>
+                Property Type
+
+                <select name="category" required>
+
+                    <option value="">Select type</option>
+
+                    <option>Bedsitter</option>
+
+                    <option>Studio</option>
+
+                    <option>1 Bedroom</option>
+
+                    <option>2 Bedroom</option>
+
+                    <option>3 Bedroom</option>
+
+                    <option>Apartments</option>
+
+                </select>
+            </label>
+
+
+            <label>
+                Monthly Rent (KES)
+
+                <input
+                    name="price"
+                    type="number"
+                    min="1"
+                    required
+                    placeholder="8500"
+                >
+            </label>
+
+
+            <label>
+                Location / Campus
+
+                <input
+                    name="location"
+                    required
+                    placeholder="Town, campus, neighborhood"
+                >
+            </label>
+
+
+            <label>
+                Contact Phone / WhatsApp
+
+                <input
+                    name="phone"
+                    required
+                    placeholder="2547XXXXXXXX"
+                >
+            </label>
+
+
+            <label>
+                Available From
+
+                <input
+                    name="available_from"
+                    type="date"
+                >
+            </label>
+
+        </div>
+
+
+        <label class="full-label">
+            Description
+
+            <textarea
+                name="description"
+                rows="4"
+                required
+                placeholder="Describe amenities, security, water, distance to campus..."
+            ></textarea>
+        </label>
+
+
+        <!-- IMAGE UPLOAD -->
+        <label class="upload-zone" for="propertyPhotos">
+
+            <span class="upload-icon">＋</span>
+
+            <b>Upload Property Photos</b>
+
+            <small>
+                Select 1–20 images. Clear, genuine photos help tenants.
+            </small>
+
+            <input
+                id="propertyPhotos"
+                name="photos"
+                type="file"
+                accept="image/*"
+                multiple
+                required
+            >
+
+        </label>
+
+
+        <div class="upload-preview" id="uploadPreview"></div>
+
+
+        <button class="btn-primary" type="submit">
+            Publish Property →
+        </button>
+
+
+        <p
+            id="propertyMessage"
+            class="form-message"
+            role="status"
+        ></p>
+
+    </form>
+
+</section>
+
+
+<!-- PROFILE -->
+<section class="section profile-section" id="profile">
+
+    <div>
+
+        <span class="eyebrow green">
+            YOUR ACCOUNT
+        </span>
+
+        <h2>Manage your Keja profile.</h2>
+
+        <p id="profileMessage">
+            Login to manage your account and listings.
+        </p>
+
+    </div>
+
+    <a href="login.html" class="btn-outline" id="profileAction">
+        Login / Create account →
+    </a>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+
+    <a class="brand footer-brand" href="#home">
+
+        <span class="brand-mark">⌂</span>
+
+        <span>
+            Keja <b>LiteHome</b>
+            <small>Campus Hostel Finder</small>
+        </span>
+
+    </a>
+
+    <p>
+        Find your next home with confidence.
+    </p>
+
+    <div>
+
+        <a href="#home">Home</a>
+
+        <a href="#properties">Find Houses</a>
+
+        <a href="#list-property">List Property</a>
+
+    </div>
+
+    <small>
+        © <span id="year"></span> Keja LiteHome.
+        All rights reserved.
+    </small>
 
 </footer>
 
 
-<!-- ================= JAVASCRIPT ================= -->
+<!-- NOTIFICATION -->
+<div id="toast" class="toast" role="status"></div>
 
-<script>
-    // Mobile navigation
-    const menuToggle = document.getElementById("menuToggle");
-    const navLinks = document.getElementById("navLinks");
 
-    if (menuToggle && navLinks) {
-        menuToggle.addEventListener("click", () => {
-            navLinks.classList.toggle("active");
-        });
-
-        navLinks.querySelectorAll("a").forEach(link => {
-            link.addEventListener("click", () => {
-                navLinks.classList.remove("active");
-            });
-        });
-    }
-
-    // Footer year
-    document.getElementById("currentYear").textContent =
-        new Date().getFullYear();
-
-    // Category card filtering
-    document.querySelectorAll(".category-card").forEach(card => {
-        card.addEventListener("click", () => {
-            const category = card.dataset.category;
-
-            const searchType =
-                document.getElementById("searchPropertyType");
-
-            if (searchType) {
-                searchType.value = category;
-            }
-        });
-    });
-
-    // Notification panel
-    const notificationButton =
-        document.getElementById("notificationButton");
-
-    const notificationsPanel =
-        document.getElementById("notificationsPanel");
-
-    const closeNotifications =
-        document.getElementById("closeNotifications");
-
-    if (notificationButton && notificationsPanel) {
-        notificationButton.addEventListener("click", () => {
-            notificationsPanel.classList.toggle("active");
-        });
-    }
-
-    if (closeNotifications && notificationsPanel) {
-        closeNotifications.addEventListener("click", () => {
-            notificationsPanel.classList.remove("active");
-        });
-    }
-
-    // PWA installation
-    let deferredInstallPrompt = null;
-
-    const installBanner =
-        document.getElementById("installBanner");
-
-    const installAppButton =
-        document.getElementById("installAppButton");
-
-    const closeInstallBanner =
-        document.getElementById("closeInstallBanner");
-
-    window.addEventListener("beforeinstallprompt", event => {
-        event.preventDefault();
-
-        deferredInstallPrompt = event;
-
-        if (installBanner) {
-            installBanner.style.display = "flex";
-        }
-    });
-
-    if (installAppButton) {
-        installAppButton.addEventListener("click", async () => {
-            if (!deferredInstallPrompt) {
-                alert(
-                    "To install Keja Lite, use the browser menu and select Install App or Add to Home Screen."
-                );
-                return;
-            }
-
-            deferredInstallPrompt.prompt();
-
-            await deferredInstallPrompt.userChoice;
-
-            deferredInstallPrompt = null;
-
-            if (installBanner) {
-                installBanner.style.display = "none";
-            }
-        });
-    }
-
-    if (closeInstallBanner) {
-        closeInstallBanner.addEventListener("click", () => {
-            installBanner.style.display = "none";
-        });
-    }
-
-    // Service worker registration
-    if ("serviceWorker" in navigator) {
-        window.addEventListener("load", () => {
-            navigator.serviceWorker
-                .register("./service-worker.js")
-                .catch(error => {
-                    console.error(
-                        "Service worker registration failed:",
-                        error
-                    );
-                });
-        });
-    }
-</script>
-
-<!-- Main application script -->
-<script type="module" src="./app.js"></script>
+<!-- JAVASCRIPT -->
+<script type="module" src="app.js"></script>
 
 </body>
 </html>
