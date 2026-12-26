@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <meta name="theme-color" content="#126b45">
-    <meta name="description" content="Keja LiteHome - Find campus hostels, bedsitters and apartments in Kenya.">
+    <meta name="description" content="Keja LiteHome - Find trusted homes, bedsitters and apartments around your campus in Kenya.">
 
     <title>Keja LiteHome | Campus Hostel Finder</title>
 
@@ -20,7 +20,8 @@
 
 <body>
 
-<!-- HEADER -->
+<!-- ================= HEADER ================= -->
+
 <header class="site-header">
 
     <a href="#home" class="brand">
@@ -32,20 +33,16 @@
         </span>
     </a>
 
-    <button class="menu-toggle" id="menuToggle">
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
         ☰
     </button>
 
     <nav id="mainNav">
 
         <a href="#home" class="active">Home</a>
-
         <a href="#categories">Categories</a>
-
         <a href="#properties">Find Houses</a>
-
         <a href="#list-property">List Property</a>
-
         <a href="#profile">My Profile</a>
 
         <button id="installBtn" class="nav-install" hidden>
@@ -65,28 +62,45 @@
 </header>
 
 
-<!-- HERO SECTION -->
-<section class="hero" id="home">
+<!-- ================= HERO SECTION ================= -->
 
-    <div class="hero-shade"></div>
+<section class="hero hero-section" id="home">
+
+    <!-- Dark overlay above the background image -->
+    <div class="hero-overlay"></div>
 
     <div class="hero-content">
 
-        <span class="eyebrow">
+        <div class="hero-badge">
+
+            <span class="hero-home-icon">⌂</span>
+
             YOUR NEXT HOME STARTS HERE
-        </span>
+
+        </div>
 
         <h1>
             Find a place<br>
-            <em>you’ll love to live.</em>
+            <span class="hero-highlight">you’ll love to live.</span>
         </h1>
 
-        <p>
-            Discover trusted hostels, bedsitters and apartments
+        <div class="hero-divider">
+
+            <span></span>
+
+            <div class="hero-divider-icon">⌂</div>
+
+            <span></span>
+
+        </div>
+
+        <p class="hero-description">
+            Discover trusted homes, bedsitters and apartments
             around your campus.
         </p>
 
-        <!-- SEARCH -->
+        <!-- PROPERTY SEARCH -->
+
         <form class="search-panel" id="searchForm">
 
             <label>
@@ -105,17 +119,11 @@
                 <select id="searchCategory">
 
                     <option value="">All Categories</option>
-
                     <option value="Bedsitter">Bedsitter</option>
-
                     <option value="Studio">Studio</option>
-
                     <option value="1 Bedroom">1 Bedroom</option>
-
                     <option value="2 Bedroom">2 Bedroom</option>
-
                     <option value="3 Bedroom">3 Bedroom</option>
-
                     <option value="Apartments">Apartments</option>
 
                 </select>
@@ -140,9 +148,7 @@
         <div class="hero-trust">
 
             <span>✓ Campus-friendly homes</span>
-
             <span>✓ Real property photos</span>
-
             <span>✓ Direct contact</span>
 
         </div>
@@ -152,7 +158,8 @@
 </section>
 
 
-<!-- EXPLORE CATEGORIES -->
+<!-- ================= EXPLORE CATEGORIES ================= -->
+
 <section class="section categories-section" id="categories">
 
     <div class="section-heading">
@@ -176,10 +183,10 @@
 
     </div>
 
-
     <div class="category-grid">
 
         <!-- BEDSITTER -->
+
         <button class="category-card" data-category="Bedsitter">
 
             <img
@@ -191,11 +198,8 @@
             <span class="card-overlay"></span>
 
             <span class="category-copy">
-
                 <b>Bedsitter</b>
-
                 <small>Affordable living spaces</small>
-
             </span>
 
             <span class="category-arrow">↗</span>
@@ -204,6 +208,7 @@
 
 
         <!-- STUDIO -->
+
         <button class="category-card" data-category="Studio">
 
             <img
@@ -215,11 +220,8 @@
             <span class="card-overlay"></span>
 
             <span class="category-copy">
-
                 <b>Studio</b>
-
                 <small>Compact modern homes</small>
-
             </span>
 
             <span class="category-arrow">↗</span>
@@ -228,6 +230,7 @@
 
 
         <!-- ONE BEDROOM -->
+
         <button class="category-card" data-category="1 Bedroom">
 
             <img
@@ -239,11 +242,8 @@
             <span class="card-overlay"></span>
 
             <span class="category-copy">
-
                 <b>1 Bedroom</b>
-
                 <small>Comfortable living</small>
-
             </span>
 
             <span class="category-arrow">↗</span>
@@ -252,6 +252,7 @@
 
 
         <!-- TWO BEDROOM -->
+
         <button class="category-card" data-category="2 Bedroom">
 
             <img
@@ -263,11 +264,8 @@
             <span class="card-overlay"></span>
 
             <span class="category-copy">
-
                 <b>2 Bedroom</b>
-
                 <small>Ideal for families</small>
-
             </span>
 
             <span class="category-arrow">↗</span>
@@ -276,6 +274,7 @@
 
 
         <!-- THREE BEDROOM -->
+
         <button class="category-card" data-category="3 Bedroom">
 
             <img
@@ -287,11 +286,8 @@
             <span class="card-overlay"></span>
 
             <span class="category-copy">
-
                 <b>3 Bedroom</b>
-
                 <small>Spacious homes</small>
-
             </span>
 
             <span class="category-arrow">↗</span>
@@ -300,6 +296,7 @@
 
 
         <!-- APARTMENTS -->
+
         <button class="category-card" data-category="Apartments">
 
             <img
@@ -311,11 +308,8 @@
             <span class="card-overlay"></span>
 
             <span class="category-copy">
-
                 <b>Apartments</b>
-
                 <small>Modern apartments</small>
-
             </span>
 
             <span class="category-arrow">↗</span>
@@ -327,7 +321,8 @@
 </section>
 
 
-<!-- FIND HOUSES -->
+<!-- ================= FIND HOUSES ================= -->
+
 <section class="section properties-section" id="properties">
 
     <div class="section-heading">
@@ -348,7 +343,6 @@
 
     </div>
 
-
     <div class="property-grid" id="propertyGrid">
 
         <div class="loading-card">
@@ -365,7 +359,8 @@
 </section>
 
 
-<!-- LIST PROPERTY -->
+<!-- ================= LIST PROPERTY ================= -->
+
 <section class="section list-section" id="list-property">
 
     <div class="list-intro">
@@ -386,9 +381,7 @@
         <div class="list-perks">
 
             <span>✓ Upload up to 20 photos</span>
-
             <span>✓ Show rent and location</span>
-
             <span>✓ Connect directly with tenants</span>
 
         </div>
@@ -397,6 +390,7 @@
 
 
     <!-- PROPERTY FORM -->
+
     <form class="property-form" id="propertyForm">
 
         <h3>Property Details</h3>
@@ -405,7 +399,6 @@
             Sign in to publish a listing.
             Add at least one photo.
         </p>
-
 
         <div class="form-grid">
 
@@ -426,17 +419,11 @@
                 <select name="category" required>
 
                     <option value="">Select type</option>
-
                     <option>Bedsitter</option>
-
                     <option>Studio</option>
-
                     <option>1 Bedroom</option>
-
                     <option>2 Bedroom</option>
-
                     <option>3 Bedroom</option>
-
                     <option>Apartments</option>
 
                 </select>
@@ -503,6 +490,7 @@
 
 
         <!-- IMAGE UPLOAD -->
+
         <label class="upload-zone" for="propertyPhotos">
 
             <span class="upload-icon">＋</span>
@@ -544,7 +532,8 @@
 </section>
 
 
-<!-- PROFILE -->
+<!-- ================= PROFILE ================= -->
+
 <section class="section profile-section" id="profile">
 
     <div>
@@ -568,7 +557,8 @@
 </section>
 
 
-<!-- FOOTER -->
+<!-- ================= FOOTER ================= -->
+
 <footer class="footer">
 
     <a class="brand footer-brand" href="#home">
@@ -589,9 +579,7 @@
     <div>
 
         <a href="#home">Home</a>
-
         <a href="#properties">Find Houses</a>
-
         <a href="#list-property">List Property</a>
 
     </div>
@@ -604,12 +592,15 @@
 </footer>
 
 
-<!-- NOTIFICATION -->
+<!-- ================= NOTIFICATION ================= -->
+
 <div id="toast" class="toast" role="status"></div>
 
 
-<!-- JAVASCRIPT -->
+<!-- ================= JAVASCRIPT ================= -->
+
 <script type="module" src="app.js"></script>
 
 </body>
 </html>
+
