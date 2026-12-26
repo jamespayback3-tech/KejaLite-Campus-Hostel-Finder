@@ -5,26 +5,27 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Keja Lite | Find Your Perfect Home in Kenya</title>
+    <title>Keja Lite.co.ke | Find Your Next Home in Kenya</title>
 
-    <meta name="description" content="Discover affordable bedsitters, studios, apartments and rental houses across Kenya with Keja Lite.">
-    <meta name="theme-color" content="#15803d">
+    <meta name="description" content="Find affordable bedsitters, studios, apartments and rental houses across Kenya with Keja Lite.">
 
     <link rel="stylesheet" href="style.css">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://images.unsplash.com">
 
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
 </head>
 
 <body>
 
-<!-- =========================================
+<!-- =====================================================
      NAVIGATION
-========================================= -->
+===================================================== -->
 
 <header class="navbar">
+
     <div class="nav-container">
 
         <a href="#home" class="logo">
@@ -32,32 +33,48 @@
             <span>Keja<span class="logo-lite">Lite</span></span>
         </a>
 
+        <button id="menuToggle" class="menu-toggle" type="button">
+            ☰
+        </button>
+
         <nav class="nav-links">
-            <a href="#home" class="active">Home</a>
+
+            <a href="#home">Home</a>
             <a href="#properties">Find Houses</a>
             <a href="#categories">Categories</a>
             <a href="#post-property">List Property</a>
             <a href="#profile">My Profile</a>
+
         </nav>
 
         <div class="nav-actions">
-            <a href="#login" class="login-btn">Login</a>
-            <a href="register.html" class="register-btn">Create Account</a>
+
+            <a href="login.html" class="login-btn">
+                Login
+            </a>
+
+            <a href="register.html" class="register-btn">
+                Create Account
+            </a>
+
+            <button
+                type="button"
+                id="notificationButton"
+                class="notification-button"
+                title="Notifications">
+                🔔
+            </button>
+
         </div>
 
-        <button class="menu-toggle"
-                id="menuToggle"
-                aria-label="Toggle navigation">
-            ☰
-        </button>
-
     </div>
+
 </header>
 
 
-<!-- =========================================
+<!-- =====================================================
      HERO SECTION
-========================================= -->
+===================================================== -->
 
 <section class="hero" id="home">
 
@@ -68,32 +85,37 @@
         </span>
 
         <h1>
-            Find a place you can
-            <span>call home.</span>
+            Find a place you can call home.
         </h1>
 
         <p>
-            Discover affordable rental houses, bedsitters and apartments
-            across Kenya. Your next home is just a search away.
+            Discover affordable rental houses, bedsitters and
+            apartments across Kenya. Your next home is just
+            a search away.
         </p>
 
-        <!-- HOUSE SEARCH -->
-
-        <div class="search-box">
+        <div class="hero-search">
 
             <div class="search-field">
-                <label for="searchLocation">Location</label>
+
+                <label for="searchLocation">
+                    Location
+                </label>
 
                 <input
                     type="text"
                     id="searchLocation"
-                    placeholder="Search town, estate or area">
+                    placeholder="Enter town or location">
             </div>
 
             <div class="search-field">
-                <label for="searchPropertyType">Property Type</label>
+
+                <label for="searchPropertyType">
+                    Property Type
+                </label>
 
                 <select id="searchPropertyType">
+
                     <option value="">All property types</option>
                     <option value="Bedsitter">Bedsitter</option>
                     <option value="Studio">Studio</option>
@@ -101,10 +123,15 @@
                     <option value="2 Bedroom">2 Bedroom</option>
                     <option value="3 Bedroom">3 Bedroom</option>
                     <option value="Apartment">Apartment</option>
+
                 </select>
+
             </div>
 
-            <button id="searchButton" class="search-btn">
+            <button
+                type="button"
+                id="searchButton"
+                class="primary-btn">
                 Search Houses
             </button>
 
@@ -115,118 +142,155 @@
 </section>
 
 
-<!-- =========================================
-     PROPERTY CATEGORIES
-========================================= -->
+<!-- =====================================================
+     CATEGORIES
+===================================================== -->
 
 <section class="categories-section" id="categories">
 
-    <div class="section-heading">
-        <div>
-            <span class="section-tag">EXPLORE HOMES</span>
+    <div class="section-container">
+
+        <div class="section-heading">
+
+            <span class="section-tag">
+                EXPLORE HOMES
+            </span>
+
             <h2>Browse by category</h2>
-            <p>Choose the type of home that suits your lifestyle.</p>
+
+            <p>
+                Choose the type of home that suits your lifestyle.
+            </p>
+
         </div>
-    </div>
 
-    <div class="category-grid">
+        <div class="categories-grid">
 
-        <button class="category-card" data-type="Bedsitter">
-            <img
-                class="category-image"
-                src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=600&q=85"
-                alt="Bedsitter interior"
-                loading="lazy">
+            <article class="category-card" data-type="Bedsitter">
 
-            <h3>Bedsitter</h3>
-        </button>
+                <img
+                    src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=600&q=85"
+                    alt="Bedsitter interior"
+                    loading="lazy">
 
-        <button class="category-card" data-type="Studio">
-            <img
-                class="category-image"
-                src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=600&q=85"
-                alt="Modern studio apartment"
-                loading="lazy">
+                <h3>Bedsitter</h3>
 
-            <h3>Studio</h3>
-        </button>
+                <p>Affordable compact living spaces.</p>
 
-        <button class="category-card" data-type="1 Bedroom">
-            <img
-                class="category-image"
-                src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=600&q=85"
-                alt="One bedroom house"
-                loading="lazy">
+            </article>
 
-            <h3>1 Bedroom</h3>
-        </button>
+            <article class="category-card" data-type="Studio">
 
-        <button class="category-card" data-type="2 Bedroom">
-            <img
-                class="category-image"
-                src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=600&q=85"
-                alt="Two bedroom home"
-                loading="lazy">
+                <img
+                    src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=600&q=85"
+                    alt="Modern studio apartment"
+                    loading="lazy">
 
-            <h3>2 Bedroom</h3>
-        </button>
+                <h3>Studio</h3>
 
-        <button class="category-card" data-type="3 Bedroom">
-            <img
-                class="category-image"
-                src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=600&q=85"
-                alt="Spacious three bedroom house"
-                loading="lazy">
+                <p>Modern and convenient living.</p>
 
-            <h3>3 Bedroom</h3>
-        </button>
+            </article>
 
-        <button class="category-card" data-type="Apartment">
-            <img
-                class="category-image"
-                src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=600&q=85"
-                alt="Modern apartment"
-                loading="lazy">
+            <article class="category-card" data-type="1 Bedroom">
 
-            <h3>Apartments</h3>
-        </button>
+                <img
+                    src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=600&q=85"
+                    alt="One bedroom house"
+                    loading="lazy">
+
+                <h3>1 Bedroom</h3>
+
+                <p>Comfortable personal spaces.</p>
+
+            </article>
+
+            <article class="category-card" data-type="2 Bedroom">
+
+                <img
+                    src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=600&q=85"
+                    alt="Two bedroom home"
+                    loading="lazy">
+
+                <h3>2 Bedroom</h3>
+
+                <p>Room for families and roommates.</p>
+
+            </article>
+
+            <article class="category-card" data-type="3 Bedroom">
+
+                <img
+                    src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=600&q=85"
+                    alt="Spacious three bedroom house"
+                    loading="lazy">
+
+                <h3>3 Bedroom</h3>
+
+                <p>Spacious family accommodation.</p>
+
+            </article>
+
+            <article class="category-card" data-type="Apartment">
+
+                <img
+                    src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=600&q=85"
+                    alt="Modern apartment"
+                    loading="lazy">
+
+                <h3>Apartments</h3>
+
+                <p>Explore modern rental apartments.</p>
+
+            </article>
+
+        </div>
 
     </div>
 
 </section>
 
 
-<!-- =========================================
-     PROPERTY LISTINGS
-========================================= -->
+<!-- =====================================================
+     AVAILABLE PROPERTIES
+===================================================== -->
 
 <section class="properties-section" id="properties">
 
-    <div class="section-heading">
+    <div class="section-container">
 
-        <div>
-            <span class="section-tag">AVAILABLE RENTALS</span>
+        <div class="section-heading">
+
+            <span class="section-tag">
+                AVAILABLE RENTALS
+            </span>
 
             <h2>Find your next home</h2>
 
             <p>
                 Explore properties listed by property owners.
             </p>
+
         </div>
 
-        <a href="#post-property" class="view-all-btn">
-            + List Your Property
-        </a>
+        <div class="properties-header">
 
-    </div>
+            <a href="#post-property" class="register-btn">
+                + List Your Property
+            </a>
 
-    <!-- Supabase properties will be displayed here -->
+        </div>
 
-    <div id="propertyListings" class="property-grid">
+        <!-- Supabase property listings load here -->
 
-        <div class="loading-message">
-            <div class="loader"></div>
-            <p>Loading available houses...</p>
+        <div
+            id="propertyListings"
+            class="properties-grid">
+
+            <div class="loading-message">
+                <p>Loading available houses...</p>
+            </div>
+
         </div>
 
     </div>
@@ -234,234 +298,365 @@
 </section>
 
 
-<!-- =========================================
-     LOGIN
-========================================= -->
+<!-- =====================================================
+     LIST PROPERTY
+===================================================== -->
 
-<section class="account-section" id="login">
+<section class="post-property-section" id="post-property">
 
-    <div class="account-card">
+    <div class="section-container">
 
-        <span class="section-tag">WELCOME BACK</span>
+        <div class="section-heading">
 
-        <h2>Login to Keja Lite</h2>
+            <span class="section-tag">
+                PROPERTY OWNERS
+            </span>
 
-        <p>
-            Sign in to manage your account and property listings.
-        </p>
+            <h2>List your property</h2>
 
-        <form id="loginForm">
+            <p>
+                Reach people looking for their next home.
+                Set your own monthly rental price.
+            </p>
 
-            <label for="email">Email Address</label>
+        </div>
 
-            <input
-                type="email"
-                id="email"
-                name="email"
-                placeholder="Enter your email address"
-                required>
+        <div class="property-form-card">
 
-            <label for="password">Password</label>
+            <form id="propertyForm">
 
-            <input
-                type="password"
-                id="password"
-                name="password"
-                placeholder="Enter your password"
-                required>
+                <div class="form-grid">
+
+                    <!-- Property Title -->
+
+                    <div class="form-group">
+
+                        <label for="propertyTitle">
+                            Property Title
+                        </label>
+
+                        <input
+                            type="text"
+                            id="propertyTitle"
+                            placeholder="Example: Modern bedsitter in Eldoret"
+                            required>
+
+                    </div>
+
+
+                    <!-- Property Type -->
+
+                    <div class="form-group">
+
+                        <label for="propertyType">
+                            Property Type
+                        </label>
+
+                        <select id="propertyType" required>
+
+                            <option value="">Select property type</option>
+                            <option value="Bedsitter">Bedsitter</option>
+                            <option value="Studio">Studio</option>
+                            <option value="1 Bedroom">1 Bedroom</option>
+                            <option value="2 Bedroom">2 Bedroom</option>
+                            <option value="3 Bedroom">3 Bedroom</option>
+                            <option value="Apartment">Apartment</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- Bedrooms -->
+
+                    <div class="form-group">
+
+                        <label for="bedrooms">
+                            Number of Bedrooms
+                        </label>
+
+                        <input
+                            type="number"
+                            id="bedrooms"
+                            min="0"
+                            max="30"
+                            value="0"
+                            required>
+
+                    </div>
+
+
+                    <!-- Price -->
+
+                    <div class="form-group">
+
+                        <label for="priceKsh">
+                            Monthly Rent (KSh)
+                        </label>
+
+                        <input
+                            type="number"
+                            id="priceKsh"
+                            min="0"
+                            step="0.01"
+                            placeholder="Example: 8500"
+                            required>
+
+                    </div>
+
+
+                    <!-- Location -->
+
+                    <div class="form-group">
+
+                        <label for="propertyLocation">
+                            Property Location
+                        </label>
+
+                        <input
+                            type="text"
+                            id="propertyLocation"
+                            placeholder="Example: Eldoret, Langas"
+                            required>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Description -->
+
+                <div class="form-group">
+
+                    <label for="propertyDescription">
+                        Property Description
+                    </label>
+
+                    <textarea
+                        id="propertyDescription"
+                        rows="4"
+                        maxlength="500"
+                        placeholder="Describe your property in a maximum of 50 words..."
+                        required></textarea>
+
+                    <small>
+                        Maximum 50 words.
+                    </small>
+
+                </div>
+
+
+                <!-- PROPERTY PHOTO UPLOAD -->
+
+                <div class="form-group photo-upload-group">
+
+                    <label for="propertyPhotos">
+                        Upload Property Photos
+                    </label>
+
+                    <p class="upload-description">
+
+                        Upload at least 12 clear property images.
+                        You can upload a maximum of 15 photos.
+
+                        Include the bedroom, living room, kitchen,
+                        bathroom, exterior and other important areas.
+
+                    </p>
+
+                    <input
+                        type="file"
+                        id="propertyPhotos"
+                        name="propertyPhotos"
+                        accept="image/jpeg,image/png,image/webp"
+                        multiple
+                        required>
+
+                    <p id="photoCount">
+                        0 / 15 photos selected
+                    </p>
+
+                    <!-- Photo previews -->
+
+                    <div
+                        id="photoPreview"
+                        class="photo-preview-grid">
+                    </div>
+
+                </div>
+
+
+                <!-- Publish -->
+
+                <button
+                    type="submit"
+                    class="primary-btn"
+                    id="publishPropertyButton">
+
+                    Publish Property
+
+                </button>
+
+                <p
+                    id="message"
+                    class="form-message"
+                    aria-live="polite">
+                </p>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     USER PROFILE
+===================================================== -->
+
+<section class="profile-section" id="profile">
+
+    <div class="section-container">
+
+        <div class="section-heading">
+
+            <span class="section-tag">
+                YOUR ACCOUNT
+            </span>
+
+            <h2>My Profile</h2>
+
+            <p>
+                Manage your personal information and contact details.
+            </p>
+
+        </div>
+
+        <div class="profile-form-card">
+
+            <form id="profileForm">
+
+                <div class="form-group">
+
+                    <label for="profileUsernameInput">
+                        Username
+                    </label>
+
+                    <input
+                        type="text"
+                        id="profileUsernameInput"
+                        placeholder="Your username"
+                        required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="bio">
+                        About Me
+                    </label>
+
+                    <textarea
+                        id="bio"
+                        rows="3"
+                        placeholder="Tell us about yourself..."></textarea>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="userLocation">
+                        Your Location
+                    </label>
+
+                    <input
+                        type="text"
+                        id="userLocation"
+                        placeholder="Example: Eldoret, Kenya">
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="whatsappPhone">
+                        WhatsApp Phone Number
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="whatsappPhone"
+                        placeholder="Example: 0712345678">
+
+                    <small>
+                        Your number can be used by interested renters
+                        to contact you about your listings.
+                    </small>
+
+                </div>
+
+                <button
+                    type="submit"
+                    class="primary-btn">
+
+                    Save Profile
+
+                </button>
+
+                <p
+                    id="profileMessage"
+                    class="form-message"
+                    aria-live="polite">
+                </p>
+
+            </form>
 
             <button
-                type="submit"
-                id="loginButton"
-                class="primary-btn">
-                Login
+                type="button"
+                id="logoutButton"
+                class="logout-btn">
+
+                Logout
+
             </button>
 
-            <p id="message" class="form-message"></p>
-
-        </form>
-
-        <p>
-            Don't have an account?
-            <a href="register.html">Create an account</a>
-        </p>
+        </div>
 
     </div>
 
 </section>
 
 
-<!-- =========================================
-     POST A PROPERTY
-========================================= -->
-
-<section class="account-section" id="post-property">
-
-    <div class="account-card property-form-card">
-
-        <span class="section-tag">PROPERTY OWNER</span>
-
-        <h2>List your property</h2>
-
-        <p>
-            Advertise your rental house and set your own monthly price.
-        </p>
-
-        <form id="propertyForm">
-
-            <label for="propertyTitle">Property Title</label>
-
-            <input
-                type="text"
-                id="propertyTitle"
-                placeholder="Example: Modern bedsitter in Nakuru"
-                required>
-
-            <label for="propertyType">Property Type</label>
-
-            <select id="propertyType" required>
-                <option value="">Select property type</option>
-                <option value="Bedsitter">Bedsitter</option>
-                <option value="Studio">Studio</option>
-                <option value="1 Bedroom">1 Bedroom</option>
-                <option value="2 Bedroom">2 Bedroom</option>
-                <option value="3 Bedroom">3 Bedroom</option>
-                <option value="Apartment">Apartment</option>
-            </select>
-
-            <label for="bedrooms">Number of Bedrooms</label>
-
-            <input
-                type="number"
-                id="bedrooms"
-                min="0"
-                value="0"
-                required>
-
-            <label for="priceKsh">Monthly Rent (KSh)</label>
-
-            <input
-                type="number"
-                id="priceKsh"
-                min="0"
-                step="0.01"
-                placeholder="Example: 8000"
-                required>
-
-            <label for="propertyLocation">Property Location</label>
-
-            <input
-                type="text"
-                id="propertyLocation"
-                placeholder="Example: Nakuru, Section 58"
-                required>
-
-            <label for="propertyDescription">
-                Description (maximum 50 words)
-            </label>
-
-            <textarea
-                id="propertyDescription"
-                rows="5"
-                maxlength="500"
-                placeholder="Describe your property..."
-                required></textarea>
-
-            <button type="submit" class="primary-btn">
-                Publish Property
-            </button>
-
-        </form>
-
-    </div>
-
-</section>
-
-
-<!-- =========================================
-     USER PROFILE
-========================================= -->
-
-<section class="account-section" id="profile">
-
-    <div class="account-card">
-
-        <span class="section-tag">YOUR ACCOUNT</span>
-
-        <h2>My Profile</h2>
-
-        <p>
-            Manage your personal information.
-        </p>
-
-        <form id="profileForm">
-
-            <label for="profileUsernameInput">Username</label>
-
-            <input
-                type="text"
-                id="profileUsernameInput"
-                placeholder="Your username"
-                required>
-
-            <label for="bio">About Me</label>
-
-            <textarea
-                id="bio"
-                rows="3"
-                placeholder="Tell us about yourself"></textarea>
-
-            <label for="userLocation">Your Location</label>
-
-            <input
-                type="text"
-                id="userLocation"
-                placeholder="Your town or city">
-
-            <label for="whatsappPhone">WhatsApp Phone</label>
-
-            <input
-                type="tel"
-                id="whatsappPhone"
-                placeholder="2547XXXXXXXX">
-
-            <button type="submit" class="primary-btn">
-                Save Profile
-            </button>
-
-        </form>
-
-        <button id="logoutButton" class="logout-btn">
-            Logout
-        </button>
-
-    </div>
-
-</section>
-
-
-<!-- =========================================
+<!-- =====================================================
      FOOTER
-========================================= -->
+===================================================== -->
 
 <footer class="footer">
 
     <div class="footer-content">
 
         <a href="#home" class="logo footer-logo">
+
             <span class="logo-icon">K</span>
-            <span>Keja<span class="logo-lite">Lite</span></span>
+
+            <span>
+                Keja<span class="logo-lite">Lite</span>
+            </span>
+
         </a>
 
         <p>
-            Helping Kenyans find affordable places to call home.
+            Find your next home with Keja Lite.
         </p>
 
         <div class="footer-links">
+
             <a href="#home">Home</a>
             <a href="#properties">Find Houses</a>
-            <a href="#categories">Categories</a>
-            <a href="register.html">Register</a>
+            <a href="#post-property">List Property</a>
+            <a href="register.html">Create Account</a>
+
         </div>
 
         <p class="copyright">
@@ -473,13 +668,35 @@
 </footer>
 
 
-<!-- =========================================
-     SUPABASE JAVASCRIPT
-========================================= -->
+<!-- =====================================================
+     NOTIFICATION BUTTON
+===================================================== -->
+
+<script>
+    const notificationButton =
+        document.getElementById("notificationButton");
+
+    if (notificationButton) {
+
+        notificationButton.addEventListener("click", function () {
+
+            alert(
+                "Keja Lite Notifications\n\n" +
+                "You will receive updates about your account " +
+                "and property listings here."
+            );
+
+        });
+
+    }
+</script>
+
+
+<!-- =====================================================
+     APPLICATION JAVASCRIPT
+===================================================== -->
 
 <script type="module" src="app.js"></script>
 
 </body>
 </html>
-
-
