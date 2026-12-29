@@ -4,6 +4,9 @@ import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js
    KEJA LITEHOME - SUPABASE CONFIGURATION
 ========================================= */
 
+import { createClient } from
+  "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+
 const SUPABASE_URL = "https://hnziakrklhqargzcrvuy.supabase.co";
 
 const SUPABASE_PUBLISHABLE_KEY =
