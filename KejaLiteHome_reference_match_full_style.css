@@ -1,0 +1,499 @@
+/* =========================================================
+   KEJA LITEHOME — REFERENCE IMAGE MATCH
+   Green / white campus rental website style
+   Add bungalow-hero.png to the repository root beside index.html.
+   ========================================================= */
+
+:root {
+  --green: #079438;
+  --green-dark: #006b2b;
+  --green-deep: #00451f;
+  --green-bright: #00c853;
+  --green-soft: #eaf8ee;
+  --green-pale: #f4fbf6;
+  --ink: #111d16;
+  --muted: #59665e;
+  --line: #dce9df;
+  --white: #fff;
+  --shadow: 0 8px 26px rgba(0, 67, 28, .10);
+  --shadow-hover: 0 16px 35px rgba(0, 67, 28, .16);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 85px; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: #fff;
+  font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+a { color: var(--green-dark); text-decoration: none; }
+a:hover { color: var(--green); }
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid rgba(0, 200, 83, .45); outline-offset: 3px; }
+
+/* HEADER / NAVIGATION */
+header, .site-header, #header, .navbar, nav {
+  color: var(--ink);
+}
+header, .site-header, #header {
+  position: relative;
+  z-index: 20;
+  background: rgba(255,255,255,.96);
+  border-bottom: 1px solid #e5eee7;
+}
+header, .site-header, #header {
+  padding: 12px clamp(16px, 3vw, 42px);
+}
+header nav, .site-header nav, #header nav, nav.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+nav a, header a, .site-header a {
+  color: #142018;
+  font-weight: 650;
+  transition: color .2s ease, background .2s ease;
+}
+nav a:hover, header a:hover, .site-header a:hover { color: var(--green); }
+
+/* HERO AREA — background photo and green cinematic overlay */
+#home, .hero, .hero-section, .home-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #fff;
+  min-height: 555px;
+  padding: clamp(42px, 5vw, 76px) clamp(18px, 3vw, 42px) 34px;
+  background-image:
+    linear-gradient(90deg,
+      rgba(0, 61, 25, .94) 0%,
+      rgba(0, 76, 31, .80) 30%,
+      rgba(0, 76, 31, .32) 56%,
+      rgba(0, 76, 31, .08) 100%),
+    linear-gradient(0deg, rgba(0, 76, 31, .55), transparent 42%),
+    url("bungalow-hero.png");
+  background-size: cover;
+  background-position: center 48%;
+  background-repeat: no-repeat;
+}
+#home h1, .hero h1, .hero-section h1, .home-section h1 {
+  color: #fff;
+  max-width: 690px;
+  margin: 0 0 18px;
+  font-size: clamp(2.65rem, 6vw, 5.3rem);
+  font-weight: 850;
+  line-height: .99;
+  letter-spacing: -.045em;
+  text-shadow: 0 3px 20px rgba(0,0,0,.16);
+}
+#home h1 strong, .hero h1 strong, .hero-section h1 strong,
+#home h1 span, .hero h1 span, .hero-section h1 span {
+  color: #00e05b;
+}
+#home p, .hero p, .hero-section p, .home-section p {
+  max-width: 650px;
+  color: rgba(255,255,255,.96);
+  font-size: clamp(1rem, 1.4vw, 1.22rem);
+  font-weight: 550;
+}
+
+/* SEARCH PANEL: Location, type, rent, action */
+#home form, .hero form, .hero-section form, .home-section form,
+.search-form, .search-bar, .property-search, #search-form {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  width: 100%;
+  max-width: 1600px;
+  margin: 28px auto 0;
+  padding: 12px;
+  color: var(--ink);
+  background: rgba(255,255,255,.97);
+  border: 1px solid rgba(255,255,255,.8);
+  border-radius: 22px;
+  box-shadow: 0 15px 40px rgba(0, 40, 18, .22);
+}
+label {
+  display: block;
+  color: var(--green-deep);
+  margin: 0 0 6px;
+  font-size: .86rem;
+  font-weight: 700;
+}
+input, select, textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: 11px 13px;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid #d8e6dc;
+  border-radius: 11px;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: var(--green);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(7,148,56,.12);
+}
+textarea { min-height: 120px; resize: vertical; }
+
+/* Buttons */
+button, .btn, .button, a.button, input[type="submit"] {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 11px 20px;
+  color: #fff;
+  background: linear-gradient(135deg, #079438, #00a83d);
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-weight: 750;
+  box-shadow: 0 5px 13px rgba(0,120,45,.16);
+  transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+}
+button:hover, .btn:hover, .button:hover, a.button:hover, input[type="submit"]:hover {
+  color: #fff;
+  background: var(--green-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 9px 20px rgba(0,100,35,.22);
+}
+button:active, .btn:active, .button:active { transform: translateY(0); }
+
+/* Small trust assurances */
+.trust, .trust-row, .hero .features, .hero-section .features {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px 28px;
+  margin-top: 20px;
+  color: #fff;
+  font-weight: 700;
+}
+.trust span, .trust-row span, .features span { color: #fff; }
+
+/* SECTION BASE */
+section {
+  width: 100%;
+  padding: clamp(42px, 5vw, 72px) clamp(18px, 3vw, 42px);
+}
+section h2 {
+  color: var(--ink);
+  font-size: clamp(1.8rem, 3.6vw, 3rem);
+  line-height: 1.12;
+  letter-spacing: -.035em;
+  font-weight: 820;
+  margin: 0 0 14px;
+}
+section h3 {
+  color: var(--green-deep);
+  font-size: clamp(1.12rem, 1.8vw, 1.45rem);
+  font-weight: 750;
+  line-height: 1.2;
+}
+section p { color: var(--muted); }
+
+/* CATEGORY CARDS — image background with green bottom tint */
+#categories, .categories, .category-section, .explore-categories {
+  background: linear-gradient(180deg, #fff 0%, #f4fbf6 100%);
+}
+.category-grid, .categories-grid, .category-cards, .categories-container {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 14px;
+  width: 100%;
+  max-width: 1600px;
+  margin: 26px auto 0;
+}
+.category-card, .category-grid > a, .categories-grid > a,
+.category-cards > a, .categories-container > a {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 205px;
+  color: #fff;
+  border: 1px solid rgba(255,255,255,.65);
+  border-radius: 17px;
+  background: linear-gradient(0deg, #006b2b, rgba(0,107,43,.05));
+  box-shadow: var(--shadow);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.category-card img, .category-grid img, .categories-grid img,
+.category-cards img, .categories-container img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform .5s ease;
+}
+.category-card::after, .category-grid > a::after,
+.categories-grid > a::after, .category-cards > a::after,
+.categories-container > a::after {
+  content: "";
+  position: absolute;
+  inset: 28% 0 0;
+  z-index: -1;
+  background: linear-gradient(0deg, rgba(0,92,35,.98) 0%, rgba(0,107,43,.72) 42%, transparent 100%);
+}
+.category-card:hover, .category-grid > a:hover, .categories-grid > a:hover,
+.category-cards > a:hover, .categories-container > a:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-hover);
+  color: #fff;
+}
+.category-card:hover img, .category-grid > a:hover img,
+.categories-grid > a:hover img, .category-cards > a:hover img,
+.categories-container > a:hover img { transform: scale(1.06); }
+.category-card h3, .category-grid h3, .categories-grid h3,
+.category-cards h3, .categories-container h3 {
+  color: #fff;
+  margin: 0 14px 4px;
+  font-size: 1.12rem;
+}
+.category-card p, .category-grid p, .categories-grid p,
+.category-cards p, .categories-container p {
+  color: #fff;
+  margin: 0 14px 14px;
+  font-size: .88rem;
+  line-height: 1.35;
+}
+
+/* Available property listings */
+#properties, .properties, .listings, .available-properties {
+  background: #f7fbf8;
+}
+.property-grid, .properties-grid, .listings-grid, #property-list,
+#properties-list, #listings-container {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  width: 100%;
+  max-width: 1600px;
+  margin: 26px auto 0;
+}
+.property-card, .listing-card, .house-card, .property, .property-item {
+  min-width: 0;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.property-card:hover, .listing-card:hover, .house-card:hover,
+.property:hover, .property-item:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-hover);
+}
+.property-card img, .listing-card img, .house-card img,
+.property img, .property-item img {
+  width: 100%;
+  height: 235px;
+  object-fit: cover;
+  object-position: center;
+  background: #eaf3ec;
+}
+.property-card .content, .listing-card .content, .house-card .content,
+.property-card > div, .listing-card > div, .house-card > div {
+  padding: 17px;
+}
+.property-card h3, .listing-card h3, .house-card h3, .property h3 {
+  margin: 0 0 8px;
+}
+.price, .rent, .property-price {
+  color: var(--green);
+  font-size: 1.2rem;
+  font-weight: 850;
+}
+
+/* Owner publish form area */
+#owners, #list-property, .owner-section, .property-owner, .publish-section {
+  background: linear-gradient(135deg, #eaf8ee, #f7fcf8);
+}
+.property-form, #property-form, form.property-form, .owner-form {
+  width: 100%;
+  max-width: 950px;
+  margin: 26px auto 0;
+  padding: clamp(20px, 4vw, 36px);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+}
+.property-form label, #property-form label, .owner-form label { margin-top: 12px; }
+.property-form input, .property-form select, .property-form textarea,
+#property-form input, #property-form select, #property-form textarea,
+.owner-form input, .owner-form select, .owner-form textarea { margin-bottom: 8px; }
+input[type="file"] {
+  padding: 10px;
+  background: #f5fbf6;
+  border: 1px dashed #9bcba9;
+}
+input[type="file"]::file-selector-button {
+  padding: 9px 13px;
+  margin-right: 10px;
+  color: var(--green-deep);
+  background: #ddf5e4;
+  border: 0;
+  border-radius: 9px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+/* Profile / account block */
+#account, .account-section, .profile-section { background: #fff; }
+.account-card, .profile-card {
+  max-width: 950px;
+  margin: 25px auto 0;
+  padding: clamp(22px, 4vw, 40px);
+  border: 1px solid var(--line);
+  border-radius: 25px;
+  background: linear-gradient(135deg, #fff, #f1fbf4);
+  box-shadow: var(--shadow);
+}
+
+/* Footer */
+footer, .site-footer {
+  padding: 30px clamp(18px, 3vw, 42px);
+  color: #e9fff0;
+  background: #00451f;
+  text-align: center;
+}
+footer p, .site-footer p, footer a, .site-footer a { color: #e9fff0; }
+
+/* State feedback */
+.loading, .empty-state, .no-results, #loading, #message, .status-message {
+  padding: 20px;
+  color: var(--muted);
+  text-align: center;
+}
+.success, .success-message {
+  color: #12652d;
+  background: #effcf3;
+  border: 1px solid #b9efc9;
+  border-radius: 12px;
+  padding: 12px 16px;
+}
+.error, .error-message {
+  color: #b42318;
+  background: #fff1f0;
+  border: 1px solid #ffc9c4;
+  border-radius: 12px;
+  padding: 12px 16px;
+}
+
+/* Dark mode selector support */
+.dark, [data-theme="dark"] {
+  --ink: #e6f3e9;
+  --muted: #adbbb1;
+  --line: #294634;
+  color: var(--ink);
+  background: #0b1b11;
+}
+.dark section, [data-theme="dark"] section { background-color: #0b1b11; }
+.dark .property-card, .dark .listing-card, .dark .house-card,
+.dark .property-form, .dark #property-form, .dark .account-card,
+[data-theme="dark"] .property-card, [data-theme="dark"] .listing-card,
+[data-theme="dark"] .house-card, [data-theme="dark"] .property-form,
+[data-theme="dark"] #property-form, [data-theme="dark"] .account-card {
+  background: #102318;
+  border-color: #294634;
+}
+.dark input, .dark select, .dark textarea,
+[data-theme="dark"] input, [data-theme="dark"] select, [data-theme="dark"] textarea {
+  color: #e6f3e9;
+  background: #0b1b11;
+  border-color: #294634;
+}
+
+/* Tablet layouts */
+@media (max-width: 1050px) {
+  .category-grid, .categories-grid, .category-cards, .categories-container {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .property-grid, .properties-grid, .listings-grid, #property-list,
+  #properties-list, #listings-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #home, .hero, .hero-section, .home-section { min-height: 520px; }
+}
+
+/* Mobile layout */
+@media (max-width: 620px) {
+  header, .site-header, #header { padding: 10px 14px; }
+  header nav, .site-header nav, #header nav, nav.navbar {
+    justify-content: center;
+    gap: 10px;
+  }
+  section { padding: 42px 16px; }
+  #home, .hero, .hero-section, .home-section {
+    min-height: auto;
+    padding: 42px 16px 28px;
+    background-position: 58% center;
+    background-image:
+      linear-gradient(90deg, rgba(0,61,25,.90), rgba(0,76,31,.55)),
+      linear-gradient(0deg, rgba(0,76,31,.45), transparent 45%),
+      url("bungalow-hero.png");
+  }
+  #home h1, .hero h1, .hero-section h1, .home-section h1 {
+    font-size: clamp(2.35rem, 11vw, 3.55rem);
+    max-width: 100%;
+  }
+  #home p, .hero p, .hero-section p, .home-section p { font-size: 1rem; }
+  #home form, .hero form, .hero-section form, .home-section form,
+  .search-form, .search-bar, .property-search, #search-form {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 12px;
+    border-radius: 17px;
+    margin-top: 22px;
+  }
+  #home form button, .hero form button, .hero-section form button,
+  .search-form button, .search-bar button, .property-search button {
+    width: 100%;
+  }
+  .category-grid, .categories-grid, .category-cards, .categories-container,
+  .property-grid, .properties-grid, .listings-grid, #property-list,
+  #properties-list, #listings-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .category-card, .category-grid > a, .categories-grid > a,
+  .category-cards > a, .categories-container > a { min-height: 190px; }
+  .category-card h3, .category-grid h3, .categories-grid h3,
+  .category-cards h3, .categories-container h3 {
+    margin-left: 11px;
+    margin-right: 11px;
+    font-size: 1rem;
+  }
+  .category-card p, .category-grid p, .categories-grid p,
+  .category-cards p, .categories-container p {
+    margin-left: 11px;
+    margin-right: 11px;
+    font-size: .8rem;
+  }
+  .property-card img, .listing-card img, .house-card img,
+  .property img, .property-item img { height: 180px; }
+  .property-form, #property-form, .owner-form { padding: 18px; }
+  button, .btn, .button, a.button, input[type="submit"] {
+    min-height: 45px;
+    padding: 10px 15px;
+  }
+}
