@@ -1,4 +1,3 @@
-
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 
 /* =========================================
@@ -26,7 +25,9 @@ let deferredInstallPrompt = null;
 const PROPERTY_TABLE = "properties";
 const STORAGE_BUCKET = "property-images";
 
-const MAX_IMAGES = 20;
+const MAX_IMAGES = 15;
+const MAX_IMAGE_SIZE = 10 * 1024 * 1024; // 10 MB per image
+const ALLOWED_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"];
 
 /* =========================================
    DOM HELPERS
@@ -330,9 +331,26 @@ function setupImagePreview() {
       return;
     }
 
-    files.forEach((file) => {
-      if (!file.type.startsWith("image/")) return;
+    const invalidFile = files.find((file) => {
+      return (
+        !ALLOWED_IMAGE_TYPES.includes(file.type) ||
+        file.size > MAX_IMAGE_SIZE
+      );
+    });
 
+    if (invalidFile) {
+      const reason = !ALLOWED_IMAGE_TYPES.includes(invalidFile.type)
+        ? "Only JPG, PNG, and WEBP images are allowed."
+        : "Each image must be 10 MB or smaller.";
+
+      showMessage(propertyMessage, reason);
+      photoInput.value = "";
+      previewContainer.innerHTML = "";
+      return;
+
+          }
+
+    files.forEach((file) => {
       const imageURL = URL.createObjectURL(file);
 
       const image = document.createElement("img");
@@ -353,12 +371,20 @@ async function uploadPropertyImages(files) {
   const uploadedURLs = [];
 
   for (const file of files) {
-    if (!file.type.startsWith("image/")) {
-      throw new Error("Only image files are allowed.");
+    if (!ALLOWED_IMAGE_TYPES.includes(file.type)) {
+      throw new Error("Only JPG, PNG, and WEBP images are allowed.");
+    }
+
+    if (file.size > MAX_IMAGE_SIZE) {
+      throw new Error("Each image must be 10 MB or smaller.");
     }
 
     const fileExtension =
-      file.name.split(".").pop()?.toLowerCase() || "jpg";
+      file.type === "image/jpeg"
+        ? "jpg"
+        : file.type === "image/png"
+          ? "png"
+          : "webp";
 
     const fileName =
       `${currentUser.id}/${Date.now()}-${crypto.randomUUID()}.${fileExtension}`;
@@ -672,7 +698,7 @@ async function loadProperties() {
 
   if (!propertyGrid) return;
 
-  propertyGrid.innerHTML = `
+     propertyGrid.innerHTML = `
     <div class="loading-message">
       Loading available houses...
     </div>
