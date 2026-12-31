@@ -27,7 +27,7 @@ const PROPERTY_TABLE = "properties";
 const STORAGE_BUCKET = "property-images";
 
 const MAX_IMAGES = 15;
-const MAX_IMAGE_SIZE = 10 * 1024 * 1024; // 10 MB per image
+const MAX_IMAGE_SIZE = 10 * 1024 * 1024;
 const ALLOWED_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"];
 
 /* =========================================
@@ -363,6 +363,7 @@ function setupImagePreview() {
   });
 }
 
+
 /* =========================================
    UPLOAD PROPERTY IMAGES TO SUPABASE
 ========================================= */
@@ -442,16 +443,15 @@ async function handlePropertySubmission(event) {
   const category = formData.get("category")?.toString().trim();
   const price = Number(formData.get("price"));
   const location = formData.get("location")?.toString().trim();
-  const phone = formData.get("phone")?.toString().trim();
-  const availableFrom =
-    formData.get("available_from")?.toString() || null;
+
+  // Phone/availability are not included in the known properties table schema.
   const description =
     formData.get("description")?.toString().trim();
 
   const photoInput = getElement("propertyPhotos");
   const files = Array.from(photoInput?.files || []);
 
-  if (!title || !category || !location || !phone || !description) {
+  if (!title || !category || !location || !description) {
     showMessage(
       propertyMessage,
       "Please complete all required property details."
@@ -499,21 +499,38 @@ async function handlePropertySubmission(event) {
 
     const photoURLs = await uploadPropertyImages(files);
 
+    // Fetch the authenticated Supabase user directly before publishing.
+    const { data: authData, error: authError } =
+      await supabase.auth.getUser();
+
+    if (authError || !authData.user?.id) {
+      throw new Error("Please sign in again before publishing.");
+    }
+
+    const authenticatedUser = authData.user;
+
+    // Convert category to the property_type / bedrooms columns in this table.
+    const normalizedCategory = category.toLowerCase();
+
+    const bedrooms =
+      normalizedCategory.includes("3") ? 3 :
+      normalizedCategory.includes("2") ? 2 :
+      normalizedCategory.includes("1") ? 1 : 0;
+
     const propertyData = {
-      user_id: currentUser.id,
+      owner_id: authenticatedUser.id,
       title,
-      category,
-      price,
+      property_type: category,
+      bedrooms,
+      price_ksh: price,
       location,
-      phone,
-      available_from: availableFrom || null,
       description,
       photo_urls: photoURLs
     };
 
     const { error } = await supabase
       .from(PROPERTY_TABLE)
-      .insert([propertyData]);
+      .insert(propertyData);
 
     if (error) throw error;
 
@@ -573,7 +590,7 @@ function createPropertyCard(property) {
     photos[0] ||
     "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=3840&q=100";
 
-  const price = Number(property.price || 0);
+  const price = Number(property.price_ksh ?? property.price ?? 0);
 
   const formattedPrice = price.toLocaleString("en-KE");
 
@@ -607,7 +624,7 @@ function createPropertyCard(property) {
 
     <div class="property-card-content">
       <span class="property-category">
-        ${escapeHTML(property.category || "Property")}
+        ${escapeHTML(property.property_type || property.category || "Property")}
       </span>
 
       <h3 class="property-title">
@@ -686,6 +703,7 @@ function normalizePhone(phone) {
 
   return number;
 }
+
 
 /* =========================================
    LOAD PROPERTIES FROM SUPABASE
@@ -790,11 +808,11 @@ function filterProperties() {
     const categoryMatches =
       !searchCategory ||
       searchCategory === "All" ||
-      property.category === searchCategory;
+      (property.property_type || property.category) === searchCategory;
 
     const priceMatches =
       !searchPrice ||
-      Number(property.price) <= searchPrice;
+      Number(property.price_ksh ?? property.price) <= searchPrice;
 
     return locationMatches && categoryMatches && priceMatches;
   });
@@ -940,6 +958,7 @@ window.addEventListener("appinstalled", () => {
     installBtn.style.display = "none";
   }
 });
+
 
 /* =========================================
    SERVICE WORKER
