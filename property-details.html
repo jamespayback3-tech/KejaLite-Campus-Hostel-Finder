@@ -1,1 +1,696 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#159447">
+
+    <title>Property Details | Keja Lite</title>
+
+    <meta name="description" content="View property details, photos, rent and accommodation information on Keja Lite.">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        :root {
+            --primary: #159447;
+            --primary-dark: #08752f;
+            --text: #202b25;
+            --muted: #68746d;
+            --surface: #ffffff;
+            --background: #f5f8f6;
+            --border: #e5ebe7;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--background);
+            color: var(--text);
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .details-header {
+            background: white;
+            border-bottom: 1px solid var(--border);
+            padding: 16px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .brand {
+            color: var(--primary-dark);
+            font-size: 23px;
+            font-weight: 800;
+        }
+
+        .back-link {
+            color: var(--primary-dark);
+            font-weight: 700;
+        }
+
+        .page-container {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 0 18px 50px;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 70px 15px;
+            color: var(--muted);
+        }
+
+        .error-box {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 35px 20px;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .error-box h2 {
+            margin-top: 0;
+        }
+
+        .primary-button {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 13px 20px;
+            border-radius: 9px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+        }
+
+        .primary-button:hover {
+            background: var(--primary-dark);
+        }
+
+        .property-title {
+            margin-bottom: 8px;
+            font-size: clamp(25px, 4vw, 36px);
+            line-height: 1.2;
+        }
+
+        .property-location {
+            color: var(--muted);
+            margin-bottom: 22px;
+            font-size: 15px;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            grid-template-rows: 190px 190px;
+            gap: 10px;
+            margin-bottom: 28px;
+            overflow: hidden;
+            border-radius: 16px;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            cursor: pointer;
+            background: #e8eee9;
+        }
+
+        .gallery img:first-child {
+            grid-row: span 2;
+        }
+
+        .gallery img:hover {
+            opacity: 0.92;
+        }
+
+        .details-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 320px;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .details-card,
+        .price-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 24px;
+            margin-bottom: 20px;
+        }
+
+        .details-card h2,
+        .price-card h2 {
+            margin-top: 0;
+            font-size: 20px;
+        }
+
+        .property-description {
+            color: #46534b;
+            line-height: 1.85;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            font-size: 15px;
+        }
+
+        .property-features {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 15px;
+        }
+
+        .feature {
+            background: #f5f9f6;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .feature small {
+            color: var(--muted);
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .feature strong {
+            font-size: 15px;
+        }
+
+        .price {
+            color: var(--primary-dark);
+            font-size: 29px;
+            font-weight: 800;
+            margin: 10px 0;
+        }
+
+        .price small {
+            font-size: 13px;
+            color: var(--muted);
+            font-weight: 400;
+        }
+
+        .contact-note {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.6;
+            margin-top: 15px;
+        }
+
+        .full-button {
+            display: block;
+            width: 100%;
+            text-align: center;
+            margin-top: 12px;
+        }
+
+        .not-available {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .details-footer {
+            text-align: center;
+            padding: 25px 15px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .image-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.94);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .image-modal.active {
+            display: flex;
+        }
+
+        .image-modal img {
+            max-width: 95%;
+            max-height: 85vh;
+            object-fit: contain;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            color: white;
+            font-size: 35px;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
+        @media (max-width: 750px) {
+            .details-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery {
+                grid-template-columns: 1fr 1fr;
+                grid-template-rows: 220px 130px;
+            }
+
+            .gallery img:first-child {
+                grid-column: span 2;
+                grid-row: auto;
+            }
+
+            .gallery img:nth-child(n+4) {
+                display: none;
+            }
+
+            .details-card,
+            .price-card {
+                padding: 19px;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .property-features {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .brand {
+                font-size: 19px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="details-header">
+    <a href="index.html" class="brand">Keja Lite</a>
+    <a href="index.html" class="back-link">← Back to listings</a>
+</header>
+
+<main class="page-container">
+
+    <div id="loading" class="loading">
+        <h2>Loading property details...</h2>
+        <p>Please wait while we retrieve the listing.</p>
+    </div>
+
+    <div id="error" class="error-box" hidden>
+        <h2>Property not found</h2>
+        <p id="error-message">
+            This property may have been removed or the link is incorrect.
+        </p>
+        <a href="index.html" class="primary-button">Browse Properties</a>
+    </div>
+
+    <div id="property-content" hidden>
+
+        <h1 class="property-title" id="property-title"></h1>
+
+        <p class="property-location" id="property-location"></p>
+
+        <div class="gallery" id="property-gallery"></div>
+
+        <div class="details-layout">
+
+            <div class="main-details">
+
+                <section class="details-card">
+                    <h2>About this property</h2>
+                    <div
+                        class="property-description"
+                        id="property-description"
+                    ></div>
+                </section>
+
+                <section class="details-card">
+                    <h2>Property information</h2>
+
+                    <div class="property-features">
+
+                        <div class="feature">
+                            <small>Property type</small>
+                            <strong id="property-type">Not specified</strong>
+                        </div>
+
+                        <div class="feature">
+                            <small>Bedrooms</small>
+                            <strong id="property-bedrooms">Not specified</strong>
+                        </div>
+
+                        <div class="feature">
+                            <small>Location</small>
+                            <strong id="property-location-feature">Not specified</strong>
+                        </div>
+
+                        <div class="feature">
+                            <small>Monthly rent</small>
+                            <strong id="property-rent-feature">Not specified</strong>
+                        </div>
+
+                    </div>
+                </section>
+
+                <section class="details-card">
+                    <h2>Listing information</h2>
+                    <p class="not-available" id="listing-date"></p>
+                </section>
+
+            </div>
+
+            <aside>
+
+                <section class="price-card">
+                    <h2>Rental price</h2>
+
+                    <div class="price" id="property-price"></div>
+
+                    <p class="contact-note">
+                        Contact the property owner to enquire about availability,
+                        viewing arrangements and rental requirements.
+                    </p>
+
+                    <div id="contact-container"></div>
+
+                    <a href="index.html" class="primary-button full-button">
+                        Browse More Properties
+                    </a>
+                </section>
+
+            </aside>
+
+        </div>
+
+    </div>
+
+</main>
+
+<footer class="details-footer">
+    © <span id="current-year"></span> Keja Lite. Find a place you'll love to live.
+</footer>
+
+<div class="image-modal" id="image-modal">
+    <button class="close-modal" id="close-modal" aria-label="Close image">&times;</button>
+    <img id="modal-image" src="" alt="Property photograph">
+</div>
+
+<script type="module">
+import { createClient } from
+"https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+
+/* =========================================
+   SUPABASE CONFIGURATION
+========================================= */
+
+const SUPABASE_URL = "https://hnziakrklhqargzcrvuy.supabase.co";
+
+const SUPABASE_PUBLISHABLE_KEY =
+"sb_publishable_3AGatf3ldXM54WBaQAHVRw_x40nyNoQ";
+
+const supabase = createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY
+);
+
+/* =========================================
+   PAGE ELEMENTS
+========================================= */
+
+const loading = document.getElementById("loading");
+const errorBox = document.getElementById("error");
+const errorMessage = document.getElementById("error-message");
+const propertyContent = document.getElementById("property-content");
+
+document.getElementById("current-year").textContent =
+    new Date().getFullYear();
+
+/* =========================================
+   SAFE TEXT DISPLAY
+========================================= */
+
+function setText(id, value) {
+    document.getElementById(id).textContent =
+        value === null || value === undefined || value === ""
+            ? "Not specified"
+            : String(value);
+}
+
+function showError(message) {
+    loading.hidden = true;
+    propertyContent.hidden = true;
+    errorBox.hidden = false;
+    errorMessage.textContent = message;
+}
+
+/* =========================================
+   PROPERTY ID FROM URL
+========================================= */
+
+const params = new URLSearchParams(window.location.search);
+const propertyId = params.get("id");
+
+/* =========================================
+   IMAGE GALLERY
+========================================= */
+
+function createGallery(photoUrls) {
+    const gallery = document.getElementById("property-gallery");
+    gallery.replaceChildren();
+
+    let photos = [];
+
+    if (Array.isArray(photoUrls)) {
+        photos = photoUrls.filter(url =>
+            typeof url === "string" &&
+            /^https?:\/\//i.test(url)
+        );
+    }
+
+    if (photos.length === 0) {
+        const placeholder = document.createElement("div");
+        placeholder.textContent = "No property photos available";
+        placeholder.style.cssText =
+            "grid-column:1/-1;display:flex;align-items:center;" +
+            "justify-content:center;background:#e8eee9;color:#68746d;" +
+            "min-height:250px;";
+        gallery.appendChild(placeholder);
+        return;
+    }
+
+    photos.slice(0, 5).forEach((url, index) => {
+        const img = document.createElement("img");
+
+        img.src = url;
+        img.alt = "Property photo " + (index + 1);
+        img.loading = index === 0 ? "eager" : "lazy";
+
+        img.addEventListener("error", () => {
+            img.style.display = "none";
+        });
+
+        img.addEventListener("click", () => {
+            document.getElementById("modal-image").src = url;
+            document.getElementById("image-modal").classList.add("active");
+        });
+
+        gallery.appendChild(img);
+    });
+}
+
+/* =========================================
+   LOAD PROPERTY DETAILS
+========================================= */
+
+async function loadPropertyDetails() {
+
+    if (!propertyId) {
+        showError("No property ID was provided. Please return to the property listings and select a property.");
+        return;
+    }
+
+    try {
+
+        const { data: property, error } = await supabase
+            .from("properties")
+            .select("*")
+            .eq("id", propertyId)
+            .maybeSingle();
+
+        if (error) {
+            console.error("Supabase property error:", error);
+
+            showError(
+                "We could not retrieve this property. Please check your internet connection or try again later."
+            );
+
+            return;
+        }
+
+        if (!property) {
+            showError(
+                "This property does not exist or is not available to view."
+            );
+
+            return;
+        }
+
+        /* Basic information */
+
+        setText("property-title", property.title);
+        setText("property-location", property.location);
+        setText("property-type", property.property_type);
+        setText("property-bedrooms", property.bedrooms);
+        setText("property-location-feature", property.location);
+
+        /* Full description */
+
+        const description = property.description;
+
+        document.getElementById("property-description").textContent =
+            description && String(description).trim()
+                ? description
+                : "The owner has not provided a description for this property.";
+
+        /* Price */
+
+        const price = Number(property.price_ksh);
+
+        const formattedPrice = Number.isFinite(price)
+            ? "KSh " + price.toLocaleString("en-KE")
+            : "Price not specified";
+
+        document.getElementById("property-price").textContent =
+            formattedPrice + (Number.isFinite(price) ? " / month" : "");
+
+        document.getElementById("property-rent-feature").textContent =
+            formattedPrice;
+
+        /* Images */
+
+        createGallery(property.photo_urls);
+
+        /* Listing date */
+
+        if (property.created_at) {
+            const date = new Date(property.created_at);
+
+            document.getElementById("listing-date").textContent =
+                "Listed on " + date.toLocaleDateString("en-KE", {
+                    year: "numeric",
+                    month: "long",
+                    day: "numeric"
+                });
+        } else {
+            document.getElementById("listing-date").textContent =
+                "Listing date unavailable.";
+        }
+
+        /* Contact owner
+           This only works if a phone field exists on the
+           returned property record.
+        */
+
+        const contactContainer =
+            document.getElementById("contact-container");
+
+        contactContainer.replaceChildren();
+
+        if (property.phone) {
+
+            const phone = String(property.phone).replace(/[^\d]/g, "");
+
+            if (phone.length >= 9) {
+                const contactButton = document.createElement("a");
+
+                contactButton.href =
+                    "https://wa.me/" + phone +
+                    "?text=" +
+                    encodeURIComponent(
+                        "Hello, I saw your property on Keja Lite and would like to know more about it."
+                    );
+
+                contactButton.target = "_blank";
+                contactButton.rel = "noopener noreferrer";
+                contactButton.className = "primary-button full-button";
+                contactButton.textContent = "Contact Owner on WhatsApp";
+
+                contactContainer.appendChild(contactButton);
+            }
+        }
+
+        if (!contactContainer.children.length) {
+            const note = document.createElement("p");
+            note.className = "contact-note";
+            note.textContent =
+                "Owner contact information is not available on this listing.";
+            contactContainer.appendChild(note);
+        }
+
+        /* Show page */
+
+        document.title =
+            (property.title || "Property Details") + " | Keja Lite";
+
+        loading.hidden = true;
+        errorBox.hidden = true;
+        propertyContent.hidden = false;
+
+    } catch (err) {
+
+        console.error("Unexpected property details error:", err);
+
+        showError(
+            "Something went wrong while loading this property. Please try again."
+        );
+    }
+}
+
+/* =========================================
+   IMAGE MODAL
+========================================= */
+
+const imageModal = document.getElementById("image-modal");
+
+document.getElementById("close-modal").addEventListener("click", () => {
+    imageModal.classList.remove("active");
+});
+
+imageModal.addEventListener("click", event => {
+    if (event.target === imageModal) {
+        imageModal.classList.remove("active");
+    }
+});
+
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+        imageModal.classList.remove("active");
+    }
+});
+
+/* =========================================
+   START
+========================================= */
+
+loadPropertyDetails();
+
+</script>
+
+</body>
+</html>
+
