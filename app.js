@@ -72,6 +72,14 @@ function escapeHTML(value) {
     .replaceAll("'", "&#039;");
 }
 
+function createUniqueFileName() {
+  const uniqueId = window.crypto?.randomUUID
+    ? window.crypto.randomUUID()
+    : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+
+  return uniqueId;
+}
+
 /* =========================================
    KENYAN PHONE NUMBER HELPERS
 ========================================= */
@@ -83,9 +91,10 @@ function normalizePhone(phone) {
 
   if (number.startsWith("0")) {
     number = "254" + number.substring(1);
-  } else if (number.startsWith("254")) {
-    // Already in international Kenyan format.
-  } else if (number.startsWith("7") || number.startsWith("1")) {
+  } else if (
+    !number.startsWith("254") &&
+    (number.startsWith("7") || number.startsWith("1"))
+  ) {
     number = "254" + number;
   }
 
@@ -93,21 +102,153 @@ function normalizePhone(phone) {
 }
 
 function isValidKenyanPhone(phone) {
-  const normalized = normalizePhone(phone);
-
-  return /^254[17][0-9]{8}$/.test(normalized);
+  return /^254[17][0-9]{8}$/.test(normalizePhone(phone));
 }
 
 function formatPhoneForDisplay(phone) {
   const normalized = normalizePhone(phone);
+  return normalized ? "+" + normalized : "";
+}
 
-  if (!normalized) return "";
+function createWhatsAppLink(phone, propertyTitle = "property") {
+  const normalized = normalizePhone(phone);
 
-  if (normalized.startsWith("254")) {
-    return "+" + normalized;
-  }
+  if (!isValidKenyanPhone(phone)) return "";
 
-  return phone;
+  const message = encodeURIComponent(
+    `Hello, I saw your property "${propertyTitle}" on Keja LiteHome. I am interested and would like to know more about it.`
+  );
+
+  return `https://wa.me/${normalized}?text=${message}`;
+}
+
+/* =========================================
+   MOTIFITI-STYLE CONTACT DESIGN
+========================================= */
+
+function installContactStyles() {
+  if (getElement("keja-contact-styles")) return;
+
+  const style = document.createElement("style");
+  style.id = "keja-contact-styles";
+
+  style.textContent = `
+    .keja-owner-contact {
+      margin-top: 18px;
+      padding-top: 17px;
+      border-top: 1px solid #e5ebe7;
+    }
+
+    .keja-owner-contact h4 {
+      margin: 0 0 12px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #202b25;
+    }
+
+    .keja-contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .keja-contact-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 48px;
+      padding: 13px 17px;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background .2s, border-color .2s, transform .2s;
+      box-sizing: border-box;
+    }
+
+    .keja-message-owner {
+      background: #b8ff63;
+      color: #15230d;
+      border: 1px solid #b8ff63;
+    }
+
+    .keja-message-owner:hover {
+      background: #a4ed4c;
+      border-color: #a4ed4c;
+      transform: translateY(-1px);
+    }
+
+    .keja-call-owner {
+      background: #ffffff;
+      color: #202b25;
+      border: 1px solid #dce3de;
+    }
+
+    .keja-call-owner:hover {
+      background: #f5f8f6;
+      border-color: #159447;
+    }
+
+    .keja-reveal-owner {
+      background: #ffffff;
+      color: #08752f;
+      border: 1px solid #159447;
+    }
+
+    .keja-reveal-owner:hover {
+      background: #eaf7ee;
+    }
+
+    .keja-revealed-phone {
+      margin-top: 12px;
+      padding: 14px;
+      background: #f3f9f4;
+      border: 1px solid #d6eadb;
+      border-radius: 9px;
+    }
+
+    .keja-revealed-phone[hidden] {
+      display: none !important;
+    }
+
+    .keja-revealed-phone small {
+      display: block;
+      color: #68746d;
+      margin-bottom: 7px;
+      font-size: 12px;
+    }
+
+    .keja-revealed-phone a {
+      color: #08752f;
+      font-size: 19px;
+      font-weight: 800;
+      text-decoration: none;
+      overflow-wrap: anywhere;
+    }
+
+    .keja-no-phone {
+      color: #68746d;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 520px) {
+      .keja-contact-actions {
+        display: grid;
+        grid-template-columns: 1fr;
+      }
+
+      .keja-contact-btn {
+        width: 100%;
+        min-height: 50px;
+      }
+    }
+  `;
+
+  document.head.appendChild(style);
 }
 
 /* =========================================
@@ -140,7 +281,6 @@ function updateNavigation() {
 
   if (currentUser) {
     if (loginNav) loginNav.style.display = "none";
-
     if (logoutBtn) logoutBtn.style.display = "inline-flex";
 
     if (profileMessage) {
@@ -153,7 +293,6 @@ function updateNavigation() {
 
   } else {
     if (loginNav) loginNav.style.display = "inline-flex";
-
     if (logoutBtn) logoutBtn.style.display = "none";
 
     if (profileMessage) {
@@ -174,7 +313,6 @@ async function logoutUser() {
     if (error) throw error;
 
     currentUser = null;
-
     updateNavigation();
 
     showToast("You have logged out successfully.");
@@ -185,7 +323,6 @@ async function logoutUser() {
 
   } catch (error) {
     console.error(error);
-
     showToast(error.message || "Logout failed.");
   }
 }
@@ -200,7 +337,6 @@ async function handleLogin(event) {
   const form = event.currentTarget;
 
   const email = form.querySelector('[name="email"]')?.value.trim();
-
   const password = form.querySelector('[name="password"]')?.value;
 
   const message =
@@ -231,21 +367,14 @@ async function handleLogin(event) {
 
     currentUser = data.user;
 
-    showMessage(
-      message,
-      "Login successful. Redirecting...",
-      "success"
-    );
+    showMessage(message, "Login successful. Redirecting...", "success");
 
     setTimeout(() => {
       window.location.href = "index.html";
     }, 1000);
 
   } catch (error) {
-    showMessage(
-      message,
-      error.message || "Login failed. Please try again."
-    );
+    showMessage(message, error.message || "Login failed. Please try again.");
 
   } finally {
     if (button) {
@@ -265,7 +394,6 @@ async function handleRegistration(event) {
   const form = event.currentTarget;
 
   const email = form.querySelector('[name="email"]')?.value.trim();
-
   const password = form.querySelector('[name="password"]')?.value;
 
   const confirmPassword =
@@ -289,10 +417,7 @@ async function handleRegistration(event) {
   }
 
   if (password.length < 6) {
-    showMessage(
-      message,
-      "Your password must contain at least 6 characters."
-    );
+    showMessage(message, "Your password must contain at least 6 characters.");
     return;
   }
 
@@ -322,11 +447,7 @@ async function handleRegistration(event) {
     if (error) throw error;
 
     if (data.session) {
-      showMessage(
-        message,
-        "Account created successfully. Redirecting...",
-        "success"
-      );
+      showMessage(message, "Account created successfully. Redirecting...", "success");
 
       setTimeout(() => {
         window.location.href = "index.html";
@@ -341,10 +462,7 @@ async function handleRegistration(event) {
     }
 
   } catch (error) {
-    showMessage(
-      message,
-      error.message || "Registration failed."
-    );
+    showMessage(message, error.message || "Registration failed.");
 
   } finally {
     if (button) {
@@ -360,16 +478,13 @@ async function handleRegistration(event) {
 
 function setupImagePreview() {
   const photoInput = getElement("propertyPhotos");
-
   const previewContainer = getElement("uploadPreview");
-
   const propertyMessage = getElement("propertyMessage");
 
   if (!photoInput || !previewContainer) return;
 
   photoInput.addEventListener("change", () => {
     previewContainer.innerHTML = "";
-
     hideMessage(propertyMessage);
 
     const files = Array.from(photoInput.files || []);
@@ -395,7 +510,6 @@ function setupImagePreview() {
         : "Each image must be 10 MB or smaller.";
 
       showMessage(propertyMessage, reason);
-
       photoInput.value = "";
       return;
     }
@@ -404,9 +518,7 @@ function setupImagePreview() {
       const image = document.createElement("img");
 
       image.src = URL.createObjectURL(file);
-
       image.alt = "Property image preview";
-
       image.className = "upload-preview-image";
 
       previewContainer.appendChild(image);
@@ -423,15 +535,11 @@ async function uploadPropertyImages(files) {
 
   for (const file of files) {
     if (!ALLOWED_IMAGE_TYPES.includes(file.type)) {
-      throw new Error(
-        "Only JPG, PNG, and WEBP images are allowed."
-      );
+      throw new Error("Only JPG, PNG, and WEBP images are allowed.");
     }
 
     if (file.size > MAX_IMAGE_SIZE) {
-      throw new Error(
-        "Each image must be 10 MB or smaller."
-      );
+      throw new Error("Each image must be 10 MB or smaller.");
     }
 
     const extension =
@@ -442,7 +550,7 @@ async function uploadPropertyImages(files) {
           : "webp";
 
     const fileName =
-      `${currentUser.id}/${Date.now()}-${crypto.randomUUID()}.${extension}`;
+      `${currentUser.id}/${Date.now()}-${createUniqueFileName()}.${extension}`;
 
     const { error } = await supabase.storage
       .from(STORAGE_BUCKET)
@@ -466,23 +574,19 @@ async function uploadPropertyImages(files) {
 
 /* =========================================
    PUBLISH PROPERTY
-   NOW SAVES OWNER PHONE NUMBER
+   SAVES OWNER PHONE NUMBER
 ========================================= */
 
 async function handlePropertySubmission(event) {
   event.preventDefault();
 
   const form = event.currentTarget;
-
   const message = getElement("propertyMessage");
 
   hideMessage(message);
 
   if (!currentUser) {
-    showMessage(
-      message,
-      "Please login before listing your property."
-    );
+    showMessage(message, "Please login before listing your property.");
 
     setTimeout(() => {
       window.location.href = "login.html";
@@ -494,31 +598,19 @@ async function handlePropertySubmission(event) {
   const formData = new FormData(form);
 
   const title = formData.get("title")?.toString().trim();
-
   const category = formData.get("category")?.toString().trim();
-
   const price = Number(formData.get("price"));
-
   const location = formData.get("location")?.toString().trim();
-
   const description = formData.get("description")?.toString().trim();
 
   const rawPhone = formData.get("phone")?.toString().trim();
-
   const phone = normalizePhone(rawPhone);
 
   const photoInput = getElement("propertyPhotos");
-
   const files = Array.from(photoInput?.files || []);
 
-  /* Validate required details */
-
   if (!title || !category || !location || !description) {
-    showMessage(
-      message,
-      "Please complete all required property details."
-    );
-
+    showMessage(message, "Please complete all required property details.");
     return;
   }
 
@@ -527,16 +619,9 @@ async function handlePropertySubmission(event) {
     return;
   }
 
-  /* Validate owner phone */
-
   if (!rawPhone) {
-    showMessage(
-      message,
-      "Please enter your contact phone number."
-    );
-
+    showMessage(message, "Please enter your contact phone number.");
     getElement("propertyPhone")?.focus();
-
     return;
   }
 
@@ -547,25 +632,16 @@ async function handlePropertySubmission(event) {
     );
 
     getElement("propertyPhone")?.focus();
-
     return;
   }
 
   if (!files.length) {
-    showMessage(
-      message,
-      "Please upload at least one property image."
-    );
-
+    showMessage(message, "Please upload at least one property image.");
     return;
   }
 
   if (files.length > MAX_IMAGES) {
-    showMessage(
-      message,
-      `You can upload a maximum of ${MAX_IMAGES} images.`
-    );
-
+    showMessage(message, `You can upload a maximum of ${MAX_IMAGES} images.`);
     return;
   }
 
@@ -577,11 +653,7 @@ async function handlePropertySubmission(event) {
   }
 
   try {
-    showMessage(
-      message,
-      "Uploading images. Please wait...",
-      "success"
-    );
+    showMessage(message, "Uploading images. Please wait...", "success");
 
     const photoURLs = await uploadPropertyImages(files);
 
@@ -591,9 +663,7 @@ async function handlePropertySubmission(event) {
     } = await supabase.auth.getUser();
 
     if (authError || !authData.user?.id) {
-      throw new Error(
-        "Please sign in again before publishing."
-      );
+      throw new Error("Please sign in again before publishing.");
     }
 
     const authenticatedUser = authData.user;
@@ -605,17 +675,15 @@ async function handlePropertySubmission(event) {
       normalizedCategory.includes("2") ? 2 :
       normalizedCategory.includes("1") ? 1 : 0;
 
-    /* Property information saved to Supabase */
-
     const propertyData = {
       owner_id: authenticatedUser.id,
-      title: title,
+      title,
       property_type: category,
-      bedrooms: bedrooms,
+      bedrooms,
       price_ksh: price,
-      location: location,
-      description: description,
-      phone: phone,
+      location,
+      description,
+      phone,
       photo_urls: photoURLs
     };
 
@@ -654,8 +722,7 @@ async function handlePropertySubmission(event) {
 
     showMessage(
       message,
-      error.message ||
-      "Unable to list your property. Please try again."
+      error.message || "Unable to list your property. Please try again."
     );
 
   } finally {
@@ -667,13 +734,108 @@ async function handlePropertySubmission(event) {
 }
 
 /* =========================================
+   PROPERTY OWNER CONTACT SECTION
+========================================= */
+
+function createOwnerContactSection(property) {
+  const section = document.createElement("section");
+  section.className = "keja-owner-contact";
+
+  const heading = document.createElement("h4");
+  heading.innerHTML = '<i class="fa-solid fa-user"></i> Property Owner Contact';
+
+  section.appendChild(heading);
+
+  const phone = normalizePhone(property.phone);
+
+  if (!phone || !isValidKenyanPhone(property.phone)) {
+    const note = document.createElement("p");
+    note.className = "keja-no-phone";
+    note.textContent =
+      "The owner has not added a valid contact number to this listing.";
+
+    section.appendChild(note);
+    return section;
+  }
+
+  const displayPhone = formatPhoneForDisplay(property.phone);
+  const whatsappLink = createWhatsAppLink(
+    property.phone,
+    property.title
+  );
+
+  const actions = document.createElement("div");
+  actions.className = "keja-contact-actions";
+
+  /* Message owner through WhatsApp */
+
+  const messageButton = document.createElement("a");
+  messageButton.className = "keja-contact-btn keja-message-owner";
+  messageButton.href = whatsappLink;
+  messageButton.target = "_blank";
+  messageButton.rel = "noopener noreferrer";
+  messageButton.innerHTML =
+    '<i class="fa-brands fa-whatsapp"></i> Message the Owner';
+
+  /* Call owner */
+
+  const callButton = document.createElement("a");
+  callButton.className = "keja-contact-btn keja-call-owner";
+  callButton.href = `tel:+${phone}`;
+  callButton.innerHTML =
+    '<i class="fa-solid fa-phone"></i> Call or WhatsApp';
+
+  /* Reveal phone number */
+
+  const revealButton = document.createElement("button");
+  revealButton.type = "button";
+  revealButton.className = "keja-contact-btn keja-reveal-owner";
+  revealButton.setAttribute("aria-expanded", "false");
+  revealButton.innerHTML =
+    '<i class="fa-solid fa-eye"></i> Show Phone Number';
+
+  const revealedPhone = document.createElement("div");
+  revealedPhone.className = "keja-revealed-phone";
+  revealedPhone.hidden = true;
+
+  const label = document.createElement("small");
+  label.textContent = "Owner's phone number";
+
+  const phoneLink = document.createElement("a");
+  phoneLink.href = `tel:+${phone}`;
+  phoneLink.textContent = displayPhone;
+
+  revealedPhone.appendChild(label);
+  revealedPhone.appendChild(phoneLink);
+
+  revealButton.addEventListener("click", () => {
+    const reveal = revealedPhone.hidden;
+
+    revealedPhone.hidden = !reveal;
+
+    revealButton.setAttribute("aria-expanded", String(reveal));
+
+    revealButton.innerHTML = reveal
+      ? '<i class="fa-solid fa-eye-slash"></i> Hide Phone Number'
+      : '<i class="fa-solid fa-eye"></i> Show Phone Number';
+  });
+
+  actions.appendChild(messageButton);
+  actions.appendChild(callButton);
+  actions.appendChild(revealButton);
+
+  section.appendChild(actions);
+  section.appendChild(revealedPhone);
+
+  return section;
+}
+
+/* =========================================
    PROPERTY CARDS
-   WHATSAPP + REVEAL PHONE + DETAILS
 ========================================= */
 
 function createPropertyCard(property) {
   const card = document.createElement("article");
-
   card.className = "property-card";
 
   const photos = Array.isArray(property.photo_urls)
@@ -683,32 +845,17 @@ function createPropertyCard(property) {
   const firstPhoto = photos[0] ||
     "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1200&q=85";
 
-  const price = Number(
-    property.price_ksh ?? property.price ?? 0
-  );
+  const price = Number(property.price_ksh ?? property.price ?? 0);
 
-  const formattedPrice = price.toLocaleString("en-KE");
+  const formattedPrice = Number.isFinite(price)
+    ? price.toLocaleString("en-KE")
+    : "Not specified";
 
   const detailsURL =
     `property-details.html?id=${encodeURIComponent(property.id)}`;
 
-  const phone = normalizePhone(property.phone);
-
-  const displayPhone = formatPhoneForDisplay(property.phone);
-
-  const whatsappMessage = encodeURIComponent(
-    `Hello, I am interested in your property: ${property.title || "your listing"}`
-  );
-
-  const whatsappLink = phone
-    ? `https://wa.me/${phone}?text=${whatsappMessage}`
-    : "";
-
-  const safePhone = escapeHTML(displayPhone);
-
   card.innerHTML = `
     <div class="property-image-wrapper">
-
       <img
         class="property-image"
         src="${escapeHTML(firstPhoto)}"
@@ -721,7 +868,6 @@ function createPropertyCard(property) {
           ? `<span class="image-count">📷 ${photos.length} photos</span>`
           : ""
       }
-
     </div>
 
     <div class="property-card-content">
@@ -750,7 +896,6 @@ function createPropertyCard(property) {
       </p>
 
       <div class="property-card-actions">
-
         <a
           href="${detailsURL}"
           class="view-details-btn"
@@ -759,81 +904,14 @@ function createPropertyCard(property) {
           <i class="fa-solid fa-eye"></i>
           View Details
         </a>
-
-      </div>
-
-      <div class="owner-contact-section">
-
-        <h4>
-          <i class="fa-solid fa-user"></i>
-          Property Owner Contact
-        </h4>
-
-        ${
-          phone
-            ? `
-              <a
-                href="${whatsappLink}"
-                class="contact-property-btn whatsapp-contact-btn"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <i class="fa-brands fa-whatsapp"></i>
-                Continue to WhatsApp
-              </a>
-
-              <button
-                type="button"
-                class="reveal-phone-btn"
-                aria-expanded="false"
-              >
-                <i class="fa-solid fa-phone"></i>
-                Show Phone Number
-              </button>
-
-              <div class="revealed-owner-phone" hidden>
-                <span>Owner's phone number:</span>
-
-                <a href="tel:+${phone}">
-                  ${safePhone}
-                </a>
-              </div>
-            `
-            : `
-              <p class="no-owner-phone">
-                <i class="fa-solid fa-circle-info"></i>
-                Owner contact number has not been added to this listing.
-              </p>
-            `
-        }
-
       </div>
 
     </div>
   `;
 
-  /* Show/hide the owner's phone number */
+  const content = card.querySelector(".property-card-content");
 
-  const revealButton = card.querySelector(".reveal-phone-btn");
-
-  const phoneContainer = card.querySelector(".revealed-owner-phone");
-
-  if (revealButton && phoneContainer) {
-    revealButton.addEventListener("click", () => {
-      const currentlyHidden = phoneContainer.hidden;
-
-      phoneContainer.hidden = !currentlyHidden;
-
-      revealButton.setAttribute(
-        "aria-expanded",
-        String(currentlyHidden)
-      );
-
-      revealButton.innerHTML = currentlyHidden
-        ? '<i class="fa-solid fa-eye-slash"></i> Hide Phone Number'
-        : '<i class="fa-solid fa-phone"></i> Show Phone Number';
-    });
-  }
+  content.appendChild(createOwnerContactSection(property));
 
   return card;
 }
@@ -844,9 +922,7 @@ function createPropertyCard(property) {
 
 async function loadProperties() {
   const propertyGrid = getElement("propertyGrid");
-
   const resultCount = getElement("resultCount");
-
   const emptyState = getElement("emptyState");
 
   if (!propertyGrid) return;
@@ -892,9 +968,7 @@ async function loadProperties() {
 
 function displayProperties(properties) {
   const propertyGrid = getElement("propertyGrid");
-
   const resultCount = getElement("resultCount");
-
   const emptyState = getElement("emptyState");
 
   if (!propertyGrid) return;
@@ -902,9 +976,7 @@ function displayProperties(properties) {
   propertyGrid.innerHTML = "";
 
   if (!properties || properties.length === 0) {
-    if (emptyState) {
-      emptyState.style.display = "block";
-    }
+    if (emptyState) emptyState.style.display = "block";
 
     if (resultCount) {
       resultCount.textContent = "0 properties found";
@@ -913,14 +985,10 @@ function displayProperties(properties) {
     return;
   }
 
-  if (emptyState) {
-    emptyState.style.display = "none";
-  }
+  if (emptyState) emptyState.style.display = "none";
 
   properties.forEach(property => {
-    propertyGrid.appendChild(
-      createPropertyCard(property)
-    );
+    propertyGrid.appendChild(createPropertyCard(property));
   });
 
   if (resultCount) {
@@ -944,24 +1012,25 @@ function filterProperties() {
     Number(getElement("searchPrice")?.value || 0);
 
   const filtered = allProperties.filter(property => {
+    const propertyLocation =
+      String(property.location || "").toLowerCase();
+
     const locationMatches =
       !searchLocation ||
-      property.location?.toLowerCase().includes(searchLocation);
+      propertyLocation.includes(searchLocation);
 
     const categoryMatches =
       !searchCategory ||
       searchCategory === "All" ||
       (property.property_type || property.category) === searchCategory;
 
-    const priceMatches =
-      !searchPrice ||
-      Number(property.price_ksh ?? property.price) <= searchPrice;
+    const propertyPrice =
+      Number(property.price_ksh ?? property.price ?? 0);
 
-    return (
-      locationMatches &&
-      categoryMatches &&
-      priceMatches
-    );
+    const priceMatches =
+      !searchPrice || propertyPrice <= searchPrice;
+
+    return locationMatches && categoryMatches && priceMatches;
   });
 
   displayProperties(filtered);
@@ -975,20 +1044,9 @@ function setupSearch() {
     filterProperties();
   });
 
-  getElement("searchLocation")?.addEventListener(
-    "input",
-    filterProperties
-  );
-
-  getElement("searchCategory")?.addEventListener(
-    "change",
-    filterProperties
-  );
-
-  getElement("searchPrice")?.addEventListener(
-    "input",
-    filterProperties
-  );
+  getElement("searchLocation")?.addEventListener("input", filterProperties);
+  getElement("searchCategory")?.addEventListener("change", filterProperties);
+  getElement("searchPrice")?.addEventListener("input", filterProperties);
 }
 
 /* =========================================
@@ -999,7 +1057,6 @@ function setupCategoryButtons() {
   document.querySelectorAll("[data-category]").forEach(button => {
     button.addEventListener("click", () => {
       const category = button.dataset.category;
-
       const searchCategory = getElement("searchCategory");
 
       if (searchCategory) {
@@ -1021,7 +1078,6 @@ function setupCategoryButtons() {
 
 function setupMobileNavigation() {
   const menuToggle = getElement("menuToggle");
-
   const mainNav = getElement("mainNav");
 
   if (!menuToggle || !mainNav) return;
@@ -1031,20 +1087,13 @@ function setupMobileNavigation() {
 
     const expanded = mainNav.classList.contains("active");
 
-    menuToggle.setAttribute(
-      "aria-expanded",
-      String(expanded)
-    );
+    menuToggle.setAttribute("aria-expanded", String(expanded));
   });
 
   mainNav.querySelectorAll("a").forEach(link => {
     link.addEventListener("click", () => {
       mainNav.classList.remove("active");
-
-      menuToggle.setAttribute(
-        "aria-expanded",
-        "false"
-      );
+      menuToggle.setAttribute("aria-expanded", "false");
     });
   });
 }
@@ -1072,7 +1121,6 @@ async function installKejaLiteHome() {
     showToast(
       "Open the browser menu and choose Install Keja LiteHome or Add to Home Screen."
     );
-
     return;
   }
 
@@ -1123,10 +1171,7 @@ async function registerServiceWorker() {
     console.log("Keja LiteHome service worker registered.");
 
   } catch (error) {
-    console.error(
-      "Service worker registration failed:",
-      error
-    );
+    console.error("Service worker registration failed:", error);
   }
 }
 
@@ -1148,7 +1193,6 @@ function setupFooterYear() {
 
 supabase.auth.onAuthStateChange((_event, session) => {
   currentUser = session?.user || null;
-
   updateNavigation();
 });
 
@@ -1157,18 +1201,15 @@ supabase.auth.onAuthStateChange((_event, session) => {
 ========================================= */
 
 async function initializeKejaLiteHome() {
+  installContactStyles();
+
   await checkUserSession();
 
   setupImagePreview();
-
   setupSearch();
-
   setupCategoryButtons();
-
   setupMobileNavigation();
-
   setupInstallButton();
-
   setupFooterYear();
 
   getElement("propertyForm")?.addEventListener(
@@ -1185,19 +1226,13 @@ async function initializeKejaLiteHome() {
     getElement("loginForm") ||
     document.querySelector('form[data-mode="login"]');
 
-  loginForm?.addEventListener(
-    "submit",
-    handleLogin
-  );
+  loginForm?.addEventListener("submit", handleLogin);
 
   const registerForm =
     getElement("registerForm") ||
     document.querySelector('form[data-mode="register"]');
 
-  registerForm?.addEventListener(
-    "submit",
-    handleRegistration
-  );
+  registerForm?.addEventListener("submit", handleRegistration);
 
   await loadProperties();
 
