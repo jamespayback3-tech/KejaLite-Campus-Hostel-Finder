@@ -12,9 +12,11 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
 let allProperties = [];
 let currentUser = null;
+let currentProfile = null;
 let deferredInstallPrompt = null;
 
 const PROPERTY_TABLE = "properties";
+const PROFILE_TABLE = "profiles";
 const STORAGE_BUCKET = "property-images";
 
 const MAX_IMAGES = 15;
@@ -73,11 +75,9 @@ function escapeHTML(value) {
 }
 
 function createUniqueFileName() {
-  const uniqueId = window.crypto?.randomUUID
+  return window.crypto?.randomUUID
     ? window.crypto.randomUUID()
     : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
-
-  return uniqueId;
 }
 
 /* =========================================
@@ -120,6 +120,93 @@ function createWhatsAppLink(phone, propertyTitle = "property") {
   );
 
   return `https://wa.me/${normalized}?text=${message}`;
+}
+
+/* =========================================
+   OWNER PROFILE
+   RETRIEVE PHONE FROM PROFILES TABLE
+========================================= */
+
+async function loadOwnerProfile(user = currentUser) {
+  if (!user?.id) {
+    currentProfile = null;
+    return null;
+  }
+
+  try {
+    const { data, error } = await supabase
+      .from(PROFILE_TABLE)
+      .select("id, full_name, phone, account_type")
+      .eq("id", user.id)
+      .maybeSingle();
+
+    if (error) throw error;
+
+    currentProfile = data || {
+      id: user.id,
+      full_name: user.user_metadata?.full_name || "",
+      phone: user.user_metadata?.phone || "",
+      account_type: user.user_metadata?.account_type || ""
+    };
+
+    // Use Auth metadata as a fallback if the profile phone is empty.
+    if (!currentProfile.phone && user.user_metadata?.phone) {
+      currentProfile.phone = user.user_metadata.phone;
+    }
+
+    fillRegisteredPhone();
+
+    return currentProfile;
+
+  } catch (error) {
+    console.error("Unable to retrieve owner profile:", error);
+
+    // Fallback to the registration metadata.
+    currentProfile = {
+      id: user.id,
+      full_name: user.user_metadata?.full_name || "",
+      phone: user.user_metadata?.phone || "",
+      account_type: user.user_metadata?.account_type || ""
+    };
+
+    fillRegisteredPhone();
+
+    return currentProfile;
+  }
+}
+
+/* =========================================
+   AUTOMATIC PHONE FIELD FILLING
+========================================= */
+
+function fillRegisteredPhone() {
+  const phoneInput = getElement("propertyPhone");
+
+  if (!phoneInput || !currentUser || !currentProfile) return;
+
+  const registeredPhone = currentProfile.phone || "";
+
+  if (registeredPhone) {
+    phoneInput.value = formatPhoneForDisplay(registeredPhone);
+
+    phoneInput.dataset.registeredPhone = "true";
+
+    phoneInput.setAttribute(
+      "placeholder",
+      "Your registered phone number"
+    );
+
+    phoneInput.title =
+      "This number was retrieved from your Keja LiteHome profile.";
+
+  } else {
+    phoneInput.dataset.registeredPhone = "false";
+
+    phoneInput.setAttribute(
+      "placeholder",
+      "Enter your contact number"
+    );
+  }
 }
 
 /* =========================================
@@ -268,6 +355,10 @@ async function checkUserSession() {
 
     updateNavigation();
 
+    if (currentUser) {
+      await loadOwnerProfile(currentUser);
+    }
+
   } catch (error) {
     console.error("Session error:", error);
   }
@@ -303,6 +394,8 @@ function updateNavigation() {
     if (profileAction) {
       profileAction.textContent = "Login or create an account";
     }
+
+    currentProfile = null;
   }
 }
 
@@ -313,6 +406,8 @@ async function logoutUser() {
     if (error) throw error;
 
     currentUser = null;
+    currentProfile = null;
+
     updateNavigation();
 
     showToast("You have logged out successfully.");
@@ -367,6 +462,8 @@ async function handleLogin(event) {
 
     currentUser = data.user;
 
+    await loadOwnerProfile(currentUser);
+
     showMessage(message, "Login successful. Redirecting...", "success");
 
     setTimeout(() => {
@@ -385,7 +482,8 @@ async function handleLogin(event) {
 }
 
 /* =========================================
-   REGISTRATION
+   REGISTRATION FALLBACK
+   MAIN REGISTRATION PAGE USES register.js
 ========================================= */
 
 async function handleRegistration(event) {
@@ -405,23 +503,41 @@ async function handleRegistration(event) {
     form.querySelector('[name="name"]')?.value.trim() ||
     "";
 
+  const rawPhone = form.querySelector('[name="phone"]')?.value.trim() || "";
+
+  const accountType =
+    form.querySelector('[name="accountType"]')?.value || "";
+
   const message =
     getElement("registerMessage") ||
     form.querySelector(".message");
 
   hideMessage(message);
 
-  if (!email || !password) {
-    showMessage(message, "Email and password are required.");
+  if (!email || !password || !fullName || !rawPhone || !accountType) {
+    showMessage(message, "Please complete all required fields.");
     return;
   }
 
-  if (password.length < 6) {
-    showMessage(message, "Your password must contain at least 6 characters.");
+  if (!isValidKenyanPhone(rawPhone)) {
+    showMessage(
+      message,
+      "Enter a valid Kenyan mobile number, for example 0712345678."
+    );
     return;
   }
 
-  if (confirmPassword && password !== confirmPassword) {
+  if (!["tenant", "owner"].includes(accountType)) {
+    showMessage(message, "Please select a valid account type.");
+    return;
+  }
+
+  if (password.length < 8) {
+    showMessage(message, "Your password must contain at least 8 characters.");
+    return;
+  }
+
+  if (password !== confirmPassword) {
     showMessage(message, "Passwords do not match.");
     return;
   }
@@ -439,8 +555,13 @@ async function handleRegistration(event) {
       password,
       options: {
         data: {
-          full_name: fullName
-        }
+          full_name: fullName,
+          phone: normalizePhone(rawPhone),
+          account_type: accountType
+        },
+        emailRedirectTo:
+          window.location.origin +
+          window.location.pathname.replace(/[^/]*$/, "index.html")
       }
     });
 
@@ -574,7 +695,7 @@ async function uploadPropertyImages(files) {
 
 /* =========================================
    PUBLISH PROPERTY
-   SAVES OWNER PHONE NUMBER
+   AUTOMATICALLY USES REGISTERED PHONE
 ========================================= */
 
 async function handlePropertySubmission(event) {
@@ -603,9 +724,6 @@ async function handlePropertySubmission(event) {
   const location = formData.get("location")?.toString().trim();
   const description = formData.get("description")?.toString().trim();
 
-  const rawPhone = formData.get("phone")?.toString().trim();
-  const phone = normalizePhone(rawPhone);
-
   const photoInput = getElement("propertyPhotos");
   const files = Array.from(photoInput?.files || []);
 
@@ -619,22 +737,6 @@ async function handlePropertySubmission(event) {
     return;
   }
 
-  if (!rawPhone) {
-    showMessage(message, "Please enter your contact phone number.");
-    getElement("propertyPhone")?.focus();
-    return;
-  }
-
-  if (!isValidKenyanPhone(rawPhone)) {
-    showMessage(
-      message,
-      "Enter a valid Kenyan mobile number, for example 0712345678 or +254712345678."
-    );
-
-    getElement("propertyPhone")?.focus();
-    return;
-  }
-
   if (!files.length) {
     showMessage(message, "Please upload at least one property image.");
     return;
@@ -645,18 +747,28 @@ async function handlePropertySubmission(event) {
     return;
   }
 
+  const invalidFile = files.find(file =>
+    !ALLOWED_IMAGE_TYPES.includes(file.type) ||
+    file.size > MAX_IMAGE_SIZE
+  );
+
+  if (invalidFile) {
+    showMessage(
+      message,
+      "Check your images. Only JPG, PNG and WEBP files up to 10 MB are allowed."
+    );
+    return;
+  }
+
   const button = form.querySelector('[type="submit"]');
 
   if (button) {
     button.disabled = true;
-    button.textContent = "Uploading property...";
+    button.textContent = "Publishing property...";
   }
 
   try {
-    showMessage(message, "Uploading images. Please wait...", "success");
-
-    const photoURLs = await uploadPropertyImages(files);
-
+    // Verify the current authenticated user.
     const {
       data: authData,
       error: authError
@@ -667,6 +779,37 @@ async function handlePropertySubmission(event) {
     }
 
     const authenticatedUser = authData.user;
+    currentUser = authenticatedUser;
+
+    // Retrieve the latest phone number from profiles.
+    const profile = await loadOwnerProfile(authenticatedUser);
+
+    const registeredPhone = normalizePhone(
+      profile?.phone ||
+      authenticatedUser.user_metadata?.phone ||
+      ""
+    );
+
+    // Allow manual entry only if the profile has no phone.
+    const manualPhone =
+      formData.get("phone")?.toString().trim() || "";
+
+    const phone = registeredPhone || normalizePhone(manualPhone);
+
+    if (!phone || !isValidKenyanPhone(phone)) {
+      showMessage(
+        message,
+        "Your profile does not have a valid phone number. Please update your registered phone number before publishing."
+      );
+
+      getElement("propertyPhone")?.focus();
+      return;
+    }
+
+    showMessage(message, "Uploading property images. Please wait...", "success");
+
+    // Upload images only after validating the owner's contact number.
+    const photoURLs = await uploadPropertyImages(files);
 
     const normalizedCategory = category.toLowerCase();
 
@@ -707,6 +850,9 @@ async function handlePropertySubmission(event) {
       preview.innerHTML = "";
     }
 
+    // Restore the registered phone after resetting the form.
+    fillRegisteredPhone();
+
     await loadProperties();
 
     showToast("Your property has been published.");
@@ -742,7 +888,8 @@ function createOwnerContactSection(property) {
   section.className = "keja-owner-contact";
 
   const heading = document.createElement("h4");
-  heading.innerHTML = '<i class="fa-solid fa-user"></i> Property Owner Contact';
+  heading.innerHTML =
+    '<i class="fa-solid fa-user"></i> Property Owner Contact';
 
   section.appendChild(heading);
 
@@ -759,6 +906,7 @@ function createOwnerContactSection(property) {
   }
 
   const displayPhone = formatPhoneForDisplay(property.phone);
+
   const whatsappLink = createWhatsAppLink(
     property.phone,
     property.title
@@ -766,8 +914,6 @@ function createOwnerContactSection(property) {
 
   const actions = document.createElement("div");
   actions.className = "keja-contact-actions";
-
-  /* Message owner through WhatsApp */
 
   const messageButton = document.createElement("a");
   messageButton.className = "keja-contact-btn keja-message-owner";
@@ -777,15 +923,11 @@ function createOwnerContactSection(property) {
   messageButton.innerHTML =
     '<i class="fa-brands fa-whatsapp"></i> Message the Owner';
 
-  /* Call owner */
-
   const callButton = document.createElement("a");
   callButton.className = "keja-contact-btn keja-call-owner";
   callButton.href = `tel:+${phone}`;
   callButton.innerHTML =
-    '<i class="fa-solid fa-phone"></i> Call or WhatsApp';
-
-  /* Reveal phone number */
+    '<i class="fa-solid fa-phone"></i> Call Owner';
 
   const revealButton = document.createElement("button");
   revealButton.type = "button";
@@ -1194,6 +1336,14 @@ function setupFooterYear() {
 supabase.auth.onAuthStateChange((_event, session) => {
   currentUser = session?.user || null;
   updateNavigation();
+
+  if (currentUser) {
+    // Defer profile query to avoid running another Supabase
+    // request inside the authentication callback.
+    setTimeout(() => {
+      loadOwnerProfile(currentUser);
+    }, 0);
+  }
 });
 
 /* =========================================
@@ -1234,8 +1384,10 @@ async function initializeKejaLiteHome() {
 
   registerForm?.addEventListener("submit", handleRegistration);
 
+  // Load listings.
   await loadProperties();
 
+  // Register PWA service worker.
   registerServiceWorker();
 }
 
