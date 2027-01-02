@@ -6,19 +6,191 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#078f35">
   <meta name="description" content="Find trusted homes, bedsitters and apartments around your campus with Keja LiteHome.">
+
   <title>Keja LiteHome | Find a place you'll love to live</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* =========================================
+       KEJA LITEHOME CONTACT DESIGN
+       Motifiti-inspired contact buttons
+    ========================================= */
+
+    .owner-contact-section {
+      margin-top: 18px;
+      padding-top: 17px;
+      border-top: 1px solid #e5ebe7;
+    }
+
+    .owner-contact-section h4 {
+      font-size: 15px;
+      font-weight: 800;
+      margin: 0 0 12px;
+      color: #202b25;
+    }
+
+    .property-card-actions {
+      margin-top: 15px;
+    }
+
+    .view-details-btn {
+      display: flex;
+      width: 100%;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 16px;
+      border: 1px solid #dfe7e1;
+      border-radius: 9px;
+      background: #fff;
+      color: #08752f;
+      font-weight: 700;
+      text-decoration: none;
+      transition: .2s ease;
+    }
+
+    .view-details-btn:hover {
+      background: #f0f8f2;
+      border-color: #159447;
+    }
+
+    .owner-contact-section .contact-property-btn,
+    .owner-contact-section .reveal-phone-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      width: 100%;
+      min-height: 48px;
+      padding: 13px 15px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 750;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background .2s ease, border-color .2s ease;
+    }
+
+    .owner-contact-section .whatsapp-contact-btn {
+      background: #b7ff68;
+      border: 1px solid #b7ff68;
+      color: #14220e;
+      margin-bottom: 10px;
+    }
+
+    .owner-contact-section .whatsapp-contact-btn:hover {
+      background: #a4f34f;
+      border-color: #a4f34f;
+    }
+
+    .owner-contact-section .reveal-phone-btn {
+      background: #fff;
+      border: 1px solid #dfe5e0;
+      color: #202b25;
+    }
+
+    .owner-contact-section .reveal-phone-btn:hover {
+      background: #f5f9f6;
+      border-color: #159447;
+    }
+
+    .revealed-owner-phone {
+      margin-top: 10px;
+      padding: 15px;
+      border: 1px solid #d7eadb;
+      border-radius: 9px;
+      background: #f3faf4;
+      text-align: center;
+    }
+
+    .revealed-owner-phone[hidden] {
+      display: none !important;
+    }
+
+    .revealed-owner-phone span {
+      display: block;
+      margin-bottom: 8px;
+      color: #68746d;
+      font-size: 12px;
+    }
+
+    .revealed-owner-phone > a:first-of-type {
+      display: block;
+      color: #08752f;
+      font-size: 19px;
+      font-weight: 800;
+      text-decoration: none;
+      overflow-wrap: anywhere;
+    }
+
+    .revealed-owner-phone .call-owner-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 8px;
+      background: #159447;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 750;
+      text-decoration: none;
+    }
+
+    .revealed-owner-phone .call-owner-btn:hover {
+      background: #08752f;
+    }
+
+    .no-owner-phone {
+      color: #68746d;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    /* Listing form phone field */
+
+    .phone-input-note {
+      display: block;
+      margin-top: 7px;
+      color: #68746d;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    #propertyPhone {
+      width: 100%;
+    }
+
+    /* Mobile adjustments */
+
+    @media (max-width: 600px) {
+      .owner-contact-section .contact-property-btn,
+      .owner-contact-section .reveal-phone-btn {
+        min-height: 50px;
+        font-size: 14px;
+      }
+
+      .revealed-owner-phone > a:first-of-type {
+        font-size: 18px;
+      }
+    }
+  </style>
 
   <script>
     window.va = window.va || function () {
       (window.vaq = window.vaq || []).push(arguments);
     };
   </script>
+
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
 
@@ -26,8 +198,12 @@
 
   <!-- HEADER -->
   <header class="site-header">
+
     <a class="brand" href="#home" aria-label="Keja LiteHome home">
-      <span class="brand-icon"><i class="fa-solid fa-house"></i></span>
+      <span class="brand-icon">
+        <i class="fa-solid fa-house"></i>
+      </span>
+
       <span class="brand-words">
         <strong>Keja <span>LiteHome</span></strong>
         <small>Campus Hostel Finder</small>
@@ -35,33 +211,57 @@
     </a>
 
     <nav class="main-nav" id="mainNav">
-      <a class="nav-home" href="#home"><i class="fa-solid fa-house"></i> Home</a>
-      <a href="#properties"><i class="fa-solid fa-building"></i> Listings</a>
-      <a href="#categories"><i class="fa-solid fa-grip"></i> Categories</a>
-      <a href="#about"><i class="fa-solid fa-circle-info"></i> About</a>
-      <a href="#footer"><i class="fa-solid fa-envelope"></i> Contact</a>
+      <a class="nav-home" href="#home">
+        <i class="fa-solid fa-house"></i> Home
+      </a>
+
+      <a href="#properties">
+        <i class="fa-solid fa-building"></i> Listings
+      </a>
+
+      <a href="#categories">
+        <i class="fa-solid fa-grip"></i> Categories
+      </a>
+
+      <a href="#about">
+        <i class="fa-solid fa-circle-info"></i> About
+      </a>
+
+      <a href="#footer">
+        <i class="fa-solid fa-envelope"></i> Contact
+      </a>
     </nav>
 
     <div class="header-actions">
+
       <a class="login-button" id="loginNav" href="login.html">
         <i class="fa-solid fa-user"></i> Login
       </a>
 
-      <button class="register-button" id="logoutBtn" type="button" style="display:none">
+      <button
+        class="register-button"
+        id="logoutBtn"
+        type="button"
+        style="display:none"
+      >
         <i class="fa-solid fa-right-from-bracket"></i> Logout
       </button>
 
       <a class="register-button" href="register.html">
         <i class="fa-solid fa-user-plus"></i> Register
       </a>
+
     </div>
+
   </header>
 
   <main>
 
     <!-- HERO -->
     <section class="hero" id="home">
+
       <div class="hero-copy">
+
         <div class="hero-house-mark">
           <i class="fa-solid fa-house"></i>
         </div>
@@ -76,26 +276,33 @@
         <p class="hero-subtitle">
           Discover trusted homes, bedsitters and apartments around your campus.
         </p>
+
       </div>
 
       <!-- PROPERTY SEARCH -->
       <form id="searchForm" class="search-panel">
 
         <div class="search-field location-field">
+
           <label for="searchLocation">
-            <i class="fa-solid fa-location-dot"></i> Location / Campus
+            <i class="fa-solid fa-location-dot"></i>
+            Location / Campus
           </label>
+
           <input
             id="searchLocation"
             name="searchLocation"
             type="search"
             placeholder="All Locations"
           >
+
         </div>
 
         <div class="search-field type-field">
+
           <label for="searchCategory">
-            <i class="fa-solid fa-house"></i> Property Type
+            <i class="fa-solid fa-house"></i>
+            Property Type
           </label>
 
           <select id="searchCategory" name="searchCategory">
@@ -107,9 +314,11 @@
             <option value="3 Bedroom">3 Bedroom</option>
             <option value="Apartments">Apartments</option>
           </select>
+
         </div>
 
         <div class="quick-categories">
+
           <button type="button" data-category="Bedsitter">
             <i class="fa-solid fa-bed"></i> Bedsitter
           </button>
@@ -133,10 +342,13 @@
           <button type="button" data-category="Apartments">
             <i class="fa-solid fa-building"></i> Apartments
           </button>
+
         </div>
 
         <div class="search-field rent-field">
+
           <label for="searchPrice">Maximum Rent (KES)</label>
+
           <input
             id="searchPrice"
             name="searchPrice"
@@ -144,6 +356,7 @@
             min="0"
             placeholder="Any Amount"
           >
+
         </div>
 
         <button class="search-submit" type="submit">
@@ -154,16 +367,29 @@
       </form>
 
       <div class="trust-row">
-        <span><i class="fa-solid fa-circle-check"></i> Campus-friendly homes</span>
-        <span><i class="fa-solid fa-circle-check"></i> Real property photos</span>
-        <span><i class="fa-solid fa-circle-check"></i> Direct contact</span>
+        <span>
+          <i class="fa-solid fa-circle-check"></i>
+          Campus-friendly homes
+        </span>
+
+        <span>
+          <i class="fa-solid fa-circle-check"></i>
+          Real property photos
+        </span>
+
+        <span>
+          <i class="fa-solid fa-circle-check"></i>
+          Direct contact
+        </span>
       </div>
+
     </section>
 
     <!-- CATEGORIES -->
     <section class="categories-section" id="categories">
 
       <div class="section-intro">
+
         <span class="section-kicker">EXPLORE CATEGORIES</span>
 
         <h2>
@@ -171,7 +397,10 @@
           <span>your lifestyle.</span>
         </h2>
 
-        <p>Choose your preferred space and explore available homes.</p>
+        <p>
+          Choose your preferred space and explore available homes.
+        </p>
+
       </div>
 
       <div class="category-grid">
@@ -261,12 +490,14 @@
         </button>
 
       </div>
+
     </section>
 
     <!-- AVAILABLE PROPERTIES -->
     <section class="properties-section" id="properties">
 
       <div class="section-heading">
+
         <div>
           <span class="section-kicker">AVAILABLE PROPERTIES</span>
           <h2>Places worth calling home.</h2>
@@ -276,6 +507,7 @@
         <span class="result-count" id="resultCount">
           Loading houses...
         </span>
+
       </div>
 
       <div class="property-grid" id="propertyGrid">
@@ -283,10 +515,19 @@
       </div>
 
       <div class="empty-state" id="emptyState" style="display:none">
+
         <i class="fa-solid fa-house-circle-check"></i>
+
         <h3>No properties found yet</h3>
-        <p>Be the first to publish a home on Keja LiteHome.</p>
-        <a class="green-button" href="#list-property">List your property</a>
+
+        <p>
+          Be the first to publish a home on Keja LiteHome.
+        </p>
+
+        <a class="green-button" href="#list-property">
+          List your property
+        </a>
+
       </div>
 
     </section>
@@ -295,6 +536,7 @@
     <section class="owner-section" id="list-property">
 
       <div class="owner-intro">
+
         <span class="section-kicker">PROPERTY OWNERS</span>
 
         <h2>
@@ -302,7 +544,9 @@
           <span>with Keja LiteHome.</span>
         </h2>
 
-        <p>Reach students and people looking for a place to stay.</p>
+        <p>
+          Reach students and people looking for a place to stay.
+        </p>
 
         <div class="owner-benefits">
           <span>✓ Upload up to 15 photos</span>
@@ -310,23 +554,35 @@
           <span>✓ Connect directly with tenants</span>
           <span>✓ Receive direct WhatsApp enquiries</span>
         </div>
+
       </div>
 
       <form id="propertyForm" class="property-form">
 
         <div class="form-heading">
+
           <h3>Property Details</h3>
+
           <p id="profileMessage">
             Sign in to publish a listing. Add at least one photo.
           </p>
+
         </div>
 
-        <div id="propertyMessage" class="message" style="display:none"></div>
+        <div
+          id="propertyMessage"
+          class="message"
+          style="display:none"
+          role="status"
+          aria-live="polite"
+        ></div>
 
         <div class="form-grid">
 
           <div class="form-control">
+
             <label for="propertyTitle">Property Title</label>
+
             <input
               id="propertyTitle"
               name="title"
@@ -334,10 +590,13 @@
               maxlength="100"
               placeholder="e.g. Modern sunny bedsitter"
             >
+
           </div>
 
           <div class="form-control">
+
             <label for="propertyCategory">Property Type</label>
+
             <select id="propertyCategory" name="category" required>
               <option value="">Select type</option>
               <option>Bedsitter</option>
@@ -347,10 +606,13 @@
               <option>3 Bedroom</option>
               <option>Apartments</option>
             </select>
+
           </div>
 
           <div class="form-control">
+
             <label for="propertyPrice">Monthly Rent (KES)</label>
+
             <input
               id="propertyPrice"
               name="price"
@@ -359,20 +621,25 @@
               required
               placeholder="e.g. 15000"
             >
+
           </div>
 
           <div class="form-control">
+
             <label for="propertyLocation">Location / Campus</label>
+
             <input
               id="propertyLocation"
               name="location"
               required
               placeholder="Estate, campus, town"
             >
+
           </div>
 
           <!-- OWNER PHONE NUMBER -->
           <div class="form-control full-width">
+
             <label for="propertyPhone">
               <i class="fa-solid fa-phone"></i>
               Owner Phone Number / WhatsApp
@@ -385,28 +652,36 @@
               inputmode="tel"
               autocomplete="tel"
               required
-              placeholder="+254 7XX XXX XXX"
-              pattern="(\+254|254|0)?[17][0-9]{8}"
+              maxlength="20"
+              placeholder="0712 345 678 or +254 712 345 678"
+              pattern="(\+?254|0)?[17][0-9\s-]{8,12}"
               title="Enter a valid Kenyan mobile number, for example 0712345678 or +254712345678."
             >
 
-            <small>
+            <small class="phone-input-note">
               Enter the number tenants should use to contact you.
-              Visitors will be able to continue to WhatsApp or reveal your phone number.
+              Your listing will display a WhatsApp contact option and a button
+              to reveal your phone number.
             </small>
+
           </div>
 
           <div class="form-control">
+
             <label for="availableFrom">Available From</label>
+
             <input
               id="availableFrom"
               name="available_from"
               type="date"
             >
+
           </div>
 
           <div class="form-control full-width">
+
             <label for="propertyDescription">Description</label>
+
             <textarea
               id="propertyDescription"
               name="description"
@@ -415,9 +690,11 @@
               rows="4"
               placeholder="Describe the house, facilities and nearby amenities..."
             ></textarea>
+
           </div>
 
           <div class="form-control full-width">
+
             <label for="propertyPhotos">Upload Property Photos</label>
 
             <input
@@ -429,22 +706,26 @@
               required
             >
 
-            <small>
+            <small class="phone-input-note">
               Select 1–15 images. JPG, PNG or WEBP; maximum 10 MB each.
             </small>
 
             <div id="uploadPreview" class="upload-preview"></div>
+
           </div>
 
         </div>
 
         <div class="form-actions">
+
           <button class="green-button" type="submit">
             Publish Property →
           </button>
+
         </div>
 
       </form>
+
     </section>
 
     <!-- ACCOUNT -->
@@ -454,29 +735,38 @@
 
       <h2>Manage your Keja profile.</h2>
 
-      <p>Login to manage your account and listings.</p>
+      <p>
+        Login to manage your account and listings.
+      </p>
 
       <div class="account-actions">
+
         <a class="outline-button" id="profileAction" href="login.html">
           Login / Create account →
         </a>
 
-        <a class="outline-button" href="login.html">Login</a>
+        <a class="outline-button" href="login.html">
+          Login
+        </a>
 
         <a class="green-button" href="register.html">
           Create account
         </a>
+
       </div>
 
     </section>
 
     <!-- ABOUT -->
     <section class="about-section" id="about">
+
       <h2>Find your next home with confidence.</h2>
+
       <p>
         Keja LiteHome connects tenants with campus-friendly homes
         and property owners across Kenya.
       </p>
+
     </section>
 
   </main>
@@ -501,7 +791,7 @@
 
   </footer>
 
-  <div id="toast" class="toast"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <!-- APPLICATION JAVASCRIPT -->
   <script type="module" src="app.js"></script>
