@@ -19,21 +19,7 @@
   <style>
     /* =========================================
        KEJA LITEHOME CONTACT DESIGN
-       Motifiti-inspired contact buttons
     ========================================= */
-
-    .owner-contact-section {
-      margin-top: 18px;
-      padding-top: 17px;
-      border-top: 1px solid #e5ebe7;
-    }
-
-    .owner-contact-section h4 {
-      font-size: 15px;
-      font-weight: 800;
-      margin: 0 0 12px;
-      color: #202b25;
-    }
 
     .property-card-actions {
       margin-top: 15px;
@@ -60,103 +46,11 @@
       border-color: #159447;
     }
 
-    .owner-contact-section .contact-property-btn,
-    .owner-contact-section .reveal-phone-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 9px;
+    /* Registered owner phone field */
+
+    #propertyPhone {
       width: 100%;
-      min-height: 48px;
-      padding: 13px 15px;
-      border-radius: 9px;
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 750;
-      text-decoration: none;
-      cursor: pointer;
-      transition: background .2s ease, border-color .2s ease;
     }
-
-    .owner-contact-section .whatsapp-contact-btn {
-      background: #b7ff68;
-      border: 1px solid #b7ff68;
-      color: #14220e;
-      margin-bottom: 10px;
-    }
-
-    .owner-contact-section .whatsapp-contact-btn:hover {
-      background: #a4f34f;
-      border-color: #a4f34f;
-    }
-
-    .owner-contact-section .reveal-phone-btn {
-      background: #fff;
-      border: 1px solid #dfe5e0;
-      color: #202b25;
-    }
-
-    .owner-contact-section .reveal-phone-btn:hover {
-      background: #f5f9f6;
-      border-color: #159447;
-    }
-
-    .revealed-owner-phone {
-      margin-top: 10px;
-      padding: 15px;
-      border: 1px solid #d7eadb;
-      border-radius: 9px;
-      background: #f3faf4;
-      text-align: center;
-    }
-
-    .revealed-owner-phone[hidden] {
-      display: none !important;
-    }
-
-    .revealed-owner-phone span {
-      display: block;
-      margin-bottom: 8px;
-      color: #68746d;
-      font-size: 12px;
-    }
-
-    .revealed-owner-phone > a:first-of-type {
-      display: block;
-      color: #08752f;
-      font-size: 19px;
-      font-weight: 800;
-      text-decoration: none;
-      overflow-wrap: anywhere;
-    }
-
-    .revealed-owner-phone .call-owner-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      width: 100%;
-      margin-top: 12px;
-      padding: 12px;
-      border-radius: 8px;
-      background: #159447;
-      color: #fff;
-      font-size: 14px;
-      font-weight: 750;
-      text-decoration: none;
-    }
-
-    .revealed-owner-phone .call-owner-btn:hover {
-      background: #08752f;
-    }
-
-    .no-owner-phone {
-      color: #68746d;
-      font-size: 13px;
-      line-height: 1.6;
-    }
-
-    /* Listing form phone field */
 
     .phone-input-note {
       display: block;
@@ -166,21 +60,98 @@
       line-height: 1.6;
     }
 
-    #propertyPhone {
-      width: 100%;
+    #propertyPhone[data-registered-phone="true"] {
+      background: #f0f8f2;
+      border-color: #159447;
     }
 
-    /* Mobile adjustments */
+    /* Mobile menu button */
 
-    @media (max-width: 600px) {
-      .owner-contact-section .contact-property-btn,
-      .owner-contact-section .reveal-phone-btn {
-        min-height: 50px;
-        font-size: 14px;
+    .mobile-menu-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 43px;
+      height: 43px;
+      border: 1px solid #dfe7e1;
+      border-radius: 9px;
+      background: #fff;
+      color: #08752f;
+      font-size: 19px;
+      cursor: pointer;
+    }
+
+    /* Install button */
+
+    .install-button {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 15px;
+      border: 1px solid #159447;
+      border-radius: 9px;
+      background: #159447;
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .install-button:hover {
+      background: #08752f;
+    }
+
+    .account-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (max-width: 850px) {
+      .mobile-menu-toggle {
+        display: inline-flex;
       }
 
-      .revealed-owner-phone > a:first-of-type {
-        font-size: 18px;
+      .site-header {
+        position: relative;
+      }
+
+      .main-nav {
+        display: none;
+      }
+
+      .main-nav.active {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        z-index: 1000;
+        top: 100%;
+        left: 0;
+        right: 0;
+        padding: 18px;
+        gap: 15px;
+        background: #fff;
+        box-shadow: 0 12px 25px rgba(0,0,0,.1);
+      }
+
+      .header-actions {
+        gap: 7px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .account-actions {
+        flex-direction: column;
+      }
+
+      .account-actions a {
+        width: 100%;
+        text-align: center;
+      }
+
+      .install-button {
+        padding: 10px;
+        font-size: 12px;
       }
     }
   </style>
@@ -210,7 +181,20 @@
       </span>
     </a>
 
+    <!-- MOBILE MENU BUTTON -->
+    <button
+      class="mobile-menu-toggle"
+      id="menuToggle"
+      type="button"
+      aria-label="Open navigation menu"
+      aria-expanded="false"
+      aria-controls="mainNav"
+    >
+      <i class="fa-solid fa-bars"></i>
+    </button>
+
     <nav class="main-nav" id="mainNav">
+
       <a class="nav-home" href="#home">
         <i class="fa-solid fa-house"></i> Home
       </a>
@@ -223,6 +207,10 @@
         <i class="fa-solid fa-grip"></i> Categories
       </a>
 
+      <a href="#list-property">
+        <i class="fa-solid fa-plus-circle"></i> List Property
+      </a>
+
       <a href="#about">
         <i class="fa-solid fa-circle-info"></i> About
       </a>
@@ -230,9 +218,19 @@
       <a href="#footer">
         <i class="fa-solid fa-envelope"></i> Contact
       </a>
+
     </nav>
 
     <div class="header-actions">
+
+      <button
+        class="install-button"
+        id="installBtn"
+        type="button"
+      >
+        <i class="fa-solid fa-download"></i>
+        Install
+      </button>
 
       <a class="login-button" id="loginNav" href="login.html">
         <i class="fa-solid fa-user"></i> Login
@@ -367,6 +365,7 @@
       </form>
 
       <div class="trust-row">
+
         <span>
           <i class="fa-solid fa-circle-check"></i>
           Campus-friendly homes
@@ -381,6 +380,7 @@
           <i class="fa-solid fa-circle-check"></i>
           Direct contact
         </span>
+
       </div>
 
     </section>
@@ -564,7 +564,7 @@
           <h3>Property Details</h3>
 
           <p id="profileMessage">
-            Sign in to publish a listing. Add at least one photo.
+            Sign in to publish a listing. Your registered contact number will be used automatically.
           </p>
 
         </div>
@@ -637,7 +637,7 @@
 
           </div>
 
-          <!-- OWNER PHONE NUMBER -->
+          <!-- REGISTERED OWNER PHONE -->
           <div class="form-control full-width">
 
             <label for="propertyPhone">
@@ -653,15 +653,16 @@
               autocomplete="tel"
               required
               maxlength="20"
-              placeholder="0712 345 678 or +254 712 345 678"
+              placeholder="Your registered phone number will appear here"
               pattern="(\+?254|0)?[17][0-9\s-]{8,12}"
               title="Enter a valid Kenyan mobile number, for example 0712345678 or +254712345678."
             >
 
             <small class="phone-input-note">
-              Enter the number tenants should use to contact you.
-              Your listing will display a WhatsApp contact option and a button
-              to reveal your phone number.
+              Your phone number is retrieved from your Keja LiteHome profile
+              automatically after signing in. If you have not saved a phone
+              number in your profile, enter it here.
+              This number will be visible to people viewing your property.
             </small>
 
           </div>
