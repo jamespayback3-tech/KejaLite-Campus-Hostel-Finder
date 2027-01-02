@@ -2,22 +2,13 @@
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 
 /* =========================================
-   KEJA LITEHOME - SUPABASE CONFIGURATION
+   KEJA LITEHOME — SUPABASE CONFIGURATION
 ========================================= */
 
 const SUPABASE_URL = "https://hnziakrklhqargzcrvuy.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_3AGatf3ldXM54WBaQAHVRw_x40nyNoQ";
 
-const SUPABASE_PUBLISHABLE_KEY =
-  "sb_publishable_3AGatf3ldXM54WBaQAHVRw_x40nyNoQ";
-
-const supabase = createClient(
-  SUPABASE_URL,
-  SUPABASE_PUBLISHABLE_KEY
-);
-
-/* =========================================
-   GLOBAL VARIABLES
-========================================= */
+const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
 let allProperties = [];
 let currentUser = null;
@@ -25,35 +16,27 @@ let deferredInstallPrompt = null;
 
 const PROPERTY_TABLE = "properties";
 const STORAGE_BUCKET = "property-images";
-
 const MAX_IMAGES = 15;
 const MAX_IMAGE_SIZE = 10 * 1024 * 1024;
 const ALLOWED_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"];
 
-/* =========================================
-   DOM HELPERS
-========================================= */
+const getElement = id => document.getElementById(id);
 
-const getElement = (id) => document.getElementById(id);
-
-const showMessage = (element, message, type = "error") => {
+function showMessage(element, message, type = "error") {
   if (!element) return;
-
   element.textContent = message;
   element.className = `message ${type}`;
   element.style.display = "block";
-};
+}
 
-const hideMessage = (element) => {
+function hideMessage(element) {
   if (!element) return;
-
   element.textContent = "";
   element.style.display = "none";
-};
+}
 
-const showToast = (message) => {
+function showToast(message) {
   const toast = getElement("toast");
-
   if (!toast) {
     console.log(message);
     return;
@@ -61,11 +44,29 @@ const showToast = (message) => {
 
   toast.textContent = message;
   toast.classList.add("show");
+  setTimeout(() => toast.classList.remove("show"), 3000);
+}
 
-  setTimeout(() => {
-    toast.classList.remove("show");
-  }, 3000);
-};
+function escapeHTML(value) {
+  return String(value ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#039;");
+}
+
+function normalizePhone(phone) {
+  if (!phone) return "";
+
+  let number = String(phone).replace(/\D/g, "");
+
+  if (number.startsWith("0")) number = "254" + number.substring(1);
+  if (number.startsWith("254")) return number;
+  if (number.startsWith("7") || number.startsWith("1")) return "254" + number;
+
+  return number;
+}
 
 /* =========================================
    AUTHENTICATION
@@ -73,15 +74,10 @@ const showToast = (message) => {
 
 async function checkUserSession() {
   try {
-    const {
-      data: { session },
-      error
-    } = await supabase.auth.getSession();
-
+    const { data: { session }, error } = await supabase.auth.getSession();
     if (error) throw error;
 
     currentUser = session?.user || null;
-
     updateNavigation();
   } catch (error) {
     console.error("Session error:", error);
@@ -97,39 +93,23 @@ function updateNavigation() {
   if (currentUser) {
     if (loginNav) loginNav.style.display = "none";
     if (logoutBtn) logoutBtn.style.display = "inline-flex";
-
-    if (profileMessage) {
-      profileMessage.textContent =
-        `Signed in as ${currentUser.email}`;
-    }
-
-    if (profileAction) {
-      profileAction.textContent = "Your account is active";
-    }
+    if (profileMessage) profileMessage.textContent = `Signed in as ${currentUser.email}`;
+    if (profileAction) profileAction.textContent = "Your account is active";
   } else {
     if (loginNav) loginNav.style.display = "inline-flex";
     if (logoutBtn) logoutBtn.style.display = "none";
-
-    if (profileMessage) {
-      profileMessage.textContent =
-        "Sign in to manage your property listings.";
-    }
-
-    if (profileAction) {
-      profileAction.textContent = "Login or create an account";
-    }
+    if (profileMessage) profileMessage.textContent = "Sign in to manage your property listings.";
+    if (profileAction) profileAction.textContent = "Login or create an account";
   }
 }
 
 async function logoutUser() {
   try {
     const { error } = await supabase.auth.signOut();
-
     if (error) throw error;
 
     currentUser = null;
     updateNavigation();
-
     showToast("You have logged out successfully.");
 
     setTimeout(() => {
@@ -142,23 +122,16 @@ async function logoutUser() {
 }
 
 /* =========================================
-   LOGIN FORM
+   LOGIN
 ========================================= */
 
 async function handleLogin(event) {
   event.preventDefault();
 
   const form = event.currentTarget;
-
-  const email =
-    form.querySelector('[name="email"]')?.value.trim();
-
-  const password =
-    form.querySelector('[name="password"]')?.value;
-
-  const message =
-    getElement("loginMessage") ||
-    form.querySelector(".message");
+  const email = form.querySelector('[name="email"]')?.value.trim();
+  const password = form.querySelector('[name="password"]')?.value;
+  const message = getElement("loginMessage") || form.querySelector(".message");
 
   hideMessage(message);
 
@@ -167,74 +140,51 @@ async function handleLogin(event) {
     return;
   }
 
-  const submitButton = form.querySelector('[type="submit"]');
-
-  if (submitButton) {
-    submitButton.disabled = true;
-    submitButton.textContent = "Signing in...";
+  const button = form.querySelector('[type="submit"]');
+  if (button) {
+    button.disabled = true;
+    button.textContent = "Signing in...";
   }
 
   try {
-    const { data, error } =
-      await supabase.auth.signInWithPassword({
-        email,
-        password
-      });
-
+    const { data, error } = await supabase.auth.signInWithPassword({ email, password });
     if (error) throw error;
 
     currentUser = data.user;
-
-    showMessage(
-      message,
-      "Login successful. Redirecting...",
-      "success"
-    );
+    showMessage(message, "Login successful. Redirecting...", "success");
 
     setTimeout(() => {
       window.location.href = "index.html";
     }, 1000);
   } catch (error) {
-    showMessage(
-      message,
-      error.message || "Login failed. Please try again."
-    );
+    showMessage(message, error.message || "Login failed. Please try again.");
   } finally {
-    if (submitButton) {
-      submitButton.disabled = false;
-      submitButton.textContent = "Login";
+    if (button) {
+      button.disabled = false;
+      button.textContent = "Login";
     }
   }
 }
 
 /* =========================================
-   REGISTRATION FORM
+   REGISTRATION
 ========================================= */
 
 async function handleRegistration(event) {
   event.preventDefault();
 
   const form = event.currentTarget;
-
-  const email =
-    form.querySelector('[name="email"]')?.value.trim();
-
-  const password =
-    form.querySelector('[name="password"]')?.value;
-
+  const email = form.querySelector('[name="email"]')?.value.trim();
+  const password = form.querySelector('[name="password"]')?.value;
   const confirmPassword =
     form.querySelector('[name="confirmPassword"]')?.value ||
     form.querySelector('[name="confirm_password"]')?.value;
 
   const fullName =
     form.querySelector('[name="fullName"]')?.value.trim() ||
-    form.querySelector('[name="name"]')?.value.trim() ||
-    "";
+    form.querySelector('[name="name"]')?.value.trim() || "";
 
-  const message =
-    getElement("registerMessage") ||
-    form.querySelector(".message");
-
+  const message = getElement("registerMessage") || form.querySelector(".message");
   hideMessage(message);
 
   if (!email || !password) {
@@ -243,10 +193,7 @@ async function handleRegistration(event) {
   }
 
   if (password.length < 6) {
-    showMessage(
-      message,
-      "Your password must contain at least 6 characters."
-    );
+    showMessage(message, "Your password must contain at least 6 characters.");
     return;
   }
 
@@ -255,36 +202,24 @@ async function handleRegistration(event) {
     return;
   }
 
-  const submitButton = form.querySelector('[type="submit"]');
-
-  if (submitButton) {
-    submitButton.disabled = true;
-    submitButton.textContent = "Creating account...";
+  const button = form.querySelector('[type="submit"]');
+  if (button) {
+    button.disabled = true;
+    button.textContent = "Creating account...";
   }
 
   try {
     const { data, error } = await supabase.auth.signUp({
       email,
       password,
-      options: {
-        data: {
-          full_name: fullName
-        }
-      }
+      options: { data: { full_name: fullName } }
     });
 
     if (error) throw error;
 
     if (data.session) {
-      showMessage(
-        message,
-        "Account created successfully. Redirecting...",
-        "success"
-      );
-
-      setTimeout(() => {
-        window.location.href = "index.html";
-      }, 1200);
+      showMessage(message, "Account created successfully. Redirecting...", "success");
+      setTimeout(() => window.location.href = "index.html", 1200);
     } else {
       showMessage(
         message,
@@ -293,14 +228,11 @@ async function handleRegistration(event) {
       );
     }
   } catch (error) {
-    showMessage(
-      message,
-      error.message || "Registration failed."
-    );
+    showMessage(message, error.message || "Registration failed.");
   } finally {
-    if (submitButton) {
-      submitButton.disabled = false;
-      submitButton.textContent = "Create Account";
+    if (button) {
+      button.disabled = false;
+      button.textContent = "Create Account";
     }
   }
 }
@@ -323,21 +255,14 @@ function setupImagePreview() {
     const files = Array.from(photoInput.files || []);
 
     if (files.length > MAX_IMAGES) {
-      showMessage(
-        propertyMessage,
-        `You can upload a maximum of ${MAX_IMAGES} images.`
-      );
-
+      showMessage(propertyMessage, `You can upload a maximum of ${MAX_IMAGES} images.`);
       photoInput.value = "";
       return;
     }
 
-    const invalidFile = files.find((file) => {
-      return (
-        !ALLOWED_IMAGE_TYPES.includes(file.type) ||
-        file.size > MAX_IMAGE_SIZE
-      );
-    });
+    const invalidFile = files.find(file =>
+      !ALLOWED_IMAGE_TYPES.includes(file.type) || file.size > MAX_IMAGE_SIZE
+    );
 
     if (invalidFile) {
       const reason = !ALLOWED_IMAGE_TYPES.includes(invalidFile.type)
@@ -346,26 +271,21 @@ function setupImagePreview() {
 
       showMessage(propertyMessage, reason);
       photoInput.value = "";
-      previewContainer.innerHTML = "";
       return;
     }
 
-    files.forEach((file) => {
-      const imageURL = URL.createObjectURL(file);
-
+    files.forEach(file => {
       const image = document.createElement("img");
-      image.src = imageURL;
+      image.src = URL.createObjectURL(file);
       image.alt = "Property image preview";
       image.className = "upload-preview-image";
-
       previewContainer.appendChild(image);
     });
   });
 }
 
-
 /* =========================================
-   UPLOAD PROPERTY IMAGES TO SUPABASE
+   UPLOAD PROPERTY IMAGES
 ========================================= */
 
 async function uploadPropertyImages(files) {
@@ -380,17 +300,14 @@ async function uploadPropertyImages(files) {
       throw new Error("Each image must be 10 MB or smaller.");
     }
 
-    const fileExtension =
-      file.type === "image/jpeg"
-        ? "jpg"
-        : file.type === "image/png"
-          ? "png"
-          : "webp";
+    const extension = file.type === "image/jpeg"
+      ? "jpg"
+      : file.type === "image/png" ? "png" : "webp";
 
     const fileName =
-      `${currentUser.id}/${Date.now()}-${crypto.randomUUID()}.${fileExtension}`;
+      `${currentUser.id}/${Date.now()}-${crypto.randomUUID()}.${extension}`;
 
-    const { error: uploadError } = await supabase.storage
+    const { error } = await supabase.storage
       .from(STORAGE_BUCKET)
       .upload(fileName, file, {
         cacheControl: "3600",
@@ -398,9 +315,7 @@ async function uploadPropertyImages(files) {
         contentType: file.type
       });
 
-    if (uploadError) {
-      throw uploadError;
-    }
+    if (error) throw error;
 
     const { data } = supabase.storage
       .from(STORAGE_BUCKET)
@@ -413,27 +328,19 @@ async function uploadPropertyImages(files) {
 }
 
 /* =========================================
-   LIST PROPERTY
+   PUBLISH PROPERTY
 ========================================= */
 
 async function handlePropertySubmission(event) {
   event.preventDefault();
 
   const form = event.currentTarget;
-  const propertyMessage = getElement("propertyMessage");
-
-  hideMessage(propertyMessage);
+  const message = getElement("propertyMessage");
+  hideMessage(message);
 
   if (!currentUser) {
-    showMessage(
-      propertyMessage,
-      "Please login before listing your property."
-    );
-
-    setTimeout(() => {
-      window.location.href = "login.html";
-    }, 1500);
-
+    showMessage(message, "Please login before listing your property.");
+    setTimeout(() => window.location.href = "login.html", 1500);
     return;
   }
 
@@ -443,73 +350,48 @@ async function handlePropertySubmission(event) {
   const category = formData.get("category")?.toString().trim();
   const price = Number(formData.get("price"));
   const location = formData.get("location")?.toString().trim();
-
-  // Phone/availability are not included in the known properties table schema.
-  const description =
-    formData.get("description")?.toString().trim();
+  const description = formData.get("description")?.toString().trim();
 
   const photoInput = getElement("propertyPhotos");
   const files = Array.from(photoInput?.files || []);
 
   if (!title || !category || !location || !description) {
-    showMessage(
-      propertyMessage,
-      "Please complete all required property details."
-    );
+    showMessage(message, "Please complete all required property details.");
     return;
   }
 
   if (!Number.isFinite(price) || price <= 0) {
-    showMessage(
-      propertyMessage,
-      "Enter a valid property price."
-    );
+    showMessage(message, "Enter a valid property price.");
     return;
   }
 
-  if (files.length === 0) {
-    showMessage(
-      propertyMessage,
-      "Please upload at least one property image."
-    );
+  if (!files.length) {
+    showMessage(message, "Please upload at least one property image.");
     return;
   }
 
   if (files.length > MAX_IMAGES) {
-    showMessage(
-      propertyMessage,
-      `You can upload a maximum of ${MAX_IMAGES} images.`
-    );
+    showMessage(message, `You can upload a maximum of ${MAX_IMAGES} images.`);
     return;
   }
 
-  const submitButton = form.querySelector('[type="submit"]');
-
-  if (submitButton) {
-    submitButton.disabled = true;
-    submitButton.textContent = "Uploading property...";
+  const button = form.querySelector('[type="submit"]');
+  if (button) {
+    button.disabled = true;
+    button.textContent = "Uploading property...";
   }
 
   try {
-    showMessage(
-      propertyMessage,
-      "Uploading images. Please wait...",
-      "success"
-    );
+    showMessage(message, "Uploading images. Please wait...", "success");
 
     const photoURLs = await uploadPropertyImages(files);
 
-    // Fetch the authenticated Supabase user directly before publishing.
-    const { data: authData, error: authError } =
-      await supabase.auth.getUser();
-
+    const { data: authData, error: authError } = await supabase.auth.getUser();
     if (authError || !authData.user?.id) {
       throw new Error("Please sign in again before publishing.");
     }
 
     const authenticatedUser = authData.user;
-
-    // Convert category to the property_type / bedrooms columns in this table.
     const normalizedCategory = category.toLowerCase();
 
     const bedrooms =
@@ -534,67 +416,59 @@ async function handlePropertySubmission(event) {
 
     if (error) throw error;
 
-    showMessage(
-      propertyMessage,
-      "Property listed successfully!",
-      "success"
-    );
+    showMessage(message, "Property listed successfully!", "success");
 
     form.reset();
 
-    const previewContainer = getElement("uploadPreview");
-
-    if (previewContainer) {
-      previewContainer.innerHTML = "";
-    }
+    const preview = getElement("uploadPreview");
+    if (preview) preview.innerHTML = "";
 
     await loadProperties();
-
     showToast("Your property has been published.");
 
     setTimeout(() => {
-      document
-        .getElementById("properties")
-        ?.scrollIntoView({ behavior: "smooth" });
+      getElement("properties")?.scrollIntoView({ behavior: "smooth" });
     }, 1000);
   } catch (error) {
     console.error("Property upload error:", error);
-
-    showMessage(
-      propertyMessage,
-      error.message ||
-        "Unable to list your property. Please try again."
-    );
+    showMessage(message, error.message || "Unable to list your property. Please try again.");
   } finally {
-    if (submitButton) {
-      submitButton.disabled = false;
-      submitButton.textContent = "List Property";
+    if (button) {
+      button.disabled = false;
+      button.textContent = "List Property";
     }
   }
 }
 
 /* =========================================
-   DISPLAY PROPERTY CARDS
+   PROPERTY CARDS — WITH VIEW DETAILS
 ========================================= */
 
 function createPropertyCard(property) {
   const card = document.createElement("article");
-
   card.className = "property-card";
 
-  const photos = Array.isArray(property.photo_urls)
-    ? property.photo_urls
-    : [];
+  const photos = Array.isArray(property.photo_urls) ? property.photo_urls : [];
 
-  const firstPhoto =
-    photos[0] ||
-    "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=3840&q=100";
+  const firstPhoto = photos[0] ||
+    "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1200&q=85";
 
   const price = Number(property.price_ksh ?? property.price ?? 0);
-
   const formattedPrice = price.toLocaleString("en-KE");
 
-  const imageHTML = `
+  const detailsURL =
+    `property-details.html?id=${encodeURIComponent(property.id)}`;
+
+  const phone = normalizePhone(property.phone);
+  const whatsappMessage = encodeURIComponent(
+    `Hello, I am interested in your property: ${property.title || "your listing"}`
+  );
+
+  const whatsappLink = phone
+    ? `https://wa.me/${phone}?text=${whatsappMessage}`
+    : "";
+
+  card.innerHTML = `
     <div class="property-image-wrapper">
       <img
         class="property-image"
@@ -602,25 +476,10 @@ function createPropertyCard(property) {
         alt="${escapeHTML(property.title || "Property")}"
         loading="lazy"
       />
-
       ${photos.length > 1
         ? `<span class="image-count">📷 ${photos.length} photos</span>`
         : ""}
     </div>
-  `;
-
-  const whatsappPhone = normalizePhone(property.phone);
-
-  const whatsappMessage = encodeURIComponent(
-    `Hello, I am interested in your property: ${property.title}`
-  );
-
-  const whatsappLink = whatsappPhone
-    ? `https://wa.me/${whatsappPhone}?text=${whatsappMessage}`
-    : "#";
-
-  card.innerHTML = `
-    ${imageHTML}
 
     <div class="property-card-content">
       <span class="property-category">
@@ -640,26 +499,30 @@ function createPropertyCard(property) {
         <span>/ month</span>
       </div>
 
-      <p class="property-description">
-        ${escapeHTML(property.description || "")}
+      <p class="property-description-preview">
+        ${escapeHTML((property.description || "").slice(0, 110))}
+        ${(property.description || "").length > 110 ? "..." : ""}
       </p>
-
-      ${property.available_from
-        ? `<p class="property-availability">
-             Available from: ${escapeHTML(property.available_from)}
-           </p>`
-        : ""}
 
       <div class="property-card-actions">
         <a
-          href="${whatsappLink}"
-          class="contact-property-btn"
-          target="_blank"
-          rel="noopener noreferrer"
-          ${whatsappPhone ? "" : 'aria-disabled="true"'}
+          href="${detailsURL}"
+          class="view-details-btn"
+          aria-label="View full details for ${escapeHTML(property.title || "property")}"
         >
-          Contact Owner
+          View Details
         </a>
+
+        ${phone ? `
+          <a
+            href="${whatsappLink}"
+            class="contact-property-btn"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Contact Owner
+          </a>
+        ` : ""}
       </div>
     </div>
   `;
@@ -668,45 +531,7 @@ function createPropertyCard(property) {
 }
 
 /* =========================================
-   HTML ESCAPING
-========================================= */
-
-function escapeHTML(value) {
-  return String(value ?? "")
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#039;");
-}
-
-/* =========================================
-   KENYAN PHONE NUMBER NORMALIZATION
-========================================= */
-
-function normalizePhone(phone) {
-  if (!phone) return "";
-
-  let number = String(phone).replace(/\D/g, "");
-
-  if (number.startsWith("0")) {
-    number = "254" + number.substring(1);
-  }
-
-  if (number.startsWith("254")) {
-    return number;
-  }
-
-  if (number.startsWith("7") || number.startsWith("1")) {
-    return "254" + number;
-  }
-
-  return number;
-}
-
-
-/* =========================================
-   LOAD PROPERTIES FROM SUPABASE
+   LOAD PROPERTIES
 ========================================= */
 
 async function loadProperties() {
@@ -716,11 +541,7 @@ async function loadProperties() {
 
   if (!propertyGrid) return;
 
-  propertyGrid.innerHTML = `
-    <div class="loading-message">
-      Loading available houses...
-    </div>
-  `;
+  propertyGrid.innerHTML = `<div class="loading-message">Loading available houses...</div>`;
 
   try {
     const { data, error } = await supabase
@@ -731,21 +552,12 @@ async function loadProperties() {
     if (error) throw error;
 
     allProperties = data || [];
-
     displayProperties(allProperties);
 
-    if (resultCount) {
-      resultCount.textContent =
-        `${allProperties.length} properties found`;
-    }
-
-    if (emptyState) {
-      emptyState.style.display =
-        allProperties.length === 0 ? "block" : "none";
-    }
+    if (resultCount) resultCount.textContent = `${allProperties.length} properties found`;
+    if (emptyState) emptyState.style.display = allProperties.length ? "none" : "block";
   } catch (error) {
     console.error("Loading properties failed:", error);
-
     propertyGrid.innerHTML = `
       <div class="loading-message">
         Unable to load properties. Please refresh the page.
@@ -765,42 +577,31 @@ function displayProperties(properties) {
 
   if (!properties || properties.length === 0) {
     if (emptyState) emptyState.style.display = "block";
-
-    if (resultCount) {
-      resultCount.textContent = "0 properties found";
-    }
-
+    if (resultCount) resultCount.textContent = "0 properties found";
     return;
   }
 
   if (emptyState) emptyState.style.display = "none";
 
-  properties.forEach((property) => {
-    const card = createPropertyCard(property);
-    propertyGrid.appendChild(card);
+  properties.forEach(property => {
+    propertyGrid.appendChild(createPropertyCard(property));
   });
 
-  if (resultCount) {
-    resultCount.textContent =
-      `${properties.length} properties found`;
-  }
+  if (resultCount) resultCount.textContent = `${properties.length} properties found`;
 }
 
 /* =========================================
-   PROPERTY SEARCH AND FILTERS
+   SEARCH AND FILTERS
 ========================================= */
 
 function filterProperties() {
   const searchLocation =
     getElement("searchLocation")?.value.trim().toLowerCase() || "";
 
-  const searchCategory =
-    getElement("searchCategory")?.value || "";
+  const searchCategory = getElement("searchCategory")?.value || "";
+  const searchPrice = Number(getElement("searchPrice")?.value || 0);
 
-  const searchPrice =
-    Number(getElement("searchPrice")?.value || 0);
-
-  const filteredProperties = allProperties.filter((property) => {
+  const filtered = allProperties.filter(property => {
     const locationMatches =
       !searchLocation ||
       property.location?.toLowerCase().includes(searchLocation);
@@ -817,26 +618,20 @@ function filterProperties() {
     return locationMatches && categoryMatches && priceMatches;
   });
 
-  displayProperties(filteredProperties);
+  displayProperties(filtered);
 }
 
 function setupSearch() {
   const searchForm = getElement("searchForm");
 
-  if (searchForm) {
-    searchForm.addEventListener("submit", (event) => {
-      event.preventDefault();
-      filterProperties();
-    });
-  }
+  searchForm?.addEventListener("submit", event => {
+    event.preventDefault();
+    filterProperties();
+  });
 
-  const searchLocation = getElement("searchLocation");
-  const searchCategory = getElement("searchCategory");
-  const searchPrice = getElement("searchPrice");
-
-  searchLocation?.addEventListener("input", filterProperties);
-  searchCategory?.addEventListener("change", filterProperties);
-  searchPrice?.addEventListener("change", filterProperties);
+  getElement("searchLocation")?.addEventListener("input", filterProperties);
+  getElement("searchCategory")?.addEventListener("change", filterProperties);
+  getElement("searchPrice")?.addEventListener("change", filterProperties);
 }
 
 /* =========================================
@@ -844,24 +639,15 @@ function setupSearch() {
 ========================================= */
 
 function setupCategoryButtons() {
-  const categoryButtons =
-    document.querySelectorAll("[data-category]");
-
-  categoryButtons.forEach((button) => {
+  document.querySelectorAll("[data-category]").forEach(button => {
     button.addEventListener("click", () => {
       const category = button.dataset.category;
-
       const searchCategory = getElement("searchCategory");
 
-      if (searchCategory) {
-        searchCategory.value = category;
-      }
+      if (searchCategory) searchCategory.value = category;
 
       filterProperties();
-
-      document
-        .getElementById("properties")
-        ?.scrollIntoView({ behavior: "smooth" });
+      getElement("properties")?.scrollIntoView({ behavior: "smooth" });
     });
   });
 }
@@ -878,17 +664,11 @@ function setupMobileNavigation() {
 
   menuToggle.addEventListener("click", () => {
     mainNav.classList.toggle("active");
-
-    const expanded =
-      mainNav.classList.contains("active");
-
-    menuToggle.setAttribute(
-      "aria-expanded",
-      String(expanded)
-    );
+    const expanded = mainNav.classList.contains("active");
+    menuToggle.setAttribute("aria-expanded", String(expanded));
   });
 
-  mainNav.querySelectorAll("a").forEach((link) => {
+  mainNav.querySelectorAll("a").forEach(link => {
     link.addEventListener("click", () => {
       mainNav.classList.remove("active");
       menuToggle.setAttribute("aria-expanded", "false");
@@ -897,68 +677,47 @@ function setupMobileNavigation() {
 }
 
 /* =========================================
-   PWA INSTALL BUTTON
+   PWA INSTALLATION
 ========================================= */
 
-window.addEventListener("beforeinstallprompt", (event) => {
+window.addEventListener("beforeinstallprompt", event => {
   event.preventDefault();
-
   deferredInstallPrompt = event;
 
   const installBtn = getElement("installBtn");
-
-  if (installBtn) {
-    installBtn.style.display = "inline-flex";
-  }
+  if (installBtn) installBtn.style.display = "inline-flex";
 });
 
 async function installKejaLiteHome() {
   const installBtn = getElement("installBtn");
 
   if (!deferredInstallPrompt) {
-    showToast(
-      "To install, open the browser menu and choose Install Keja LiteHome or Add to Home Screen."
-    );
-
+    showToast("Open the browser menu and choose Install Keja LiteHome or Add to Home Screen.");
     return;
   }
 
   deferredInstallPrompt.prompt();
+  const result = await deferredInstallPrompt.userChoice;
 
-  const choiceResult =
-    await deferredInstallPrompt.userChoice;
-
-  if (choiceResult.outcome === "accepted") {
-    showToast("Keja LiteHome installation started.");
-  } else {
-    showToast("Installation cancelled.");
-  }
+  showToast(
+    result.outcome === "accepted"
+      ? "Keja LiteHome installation started."
+      : "Installation cancelled."
+  );
 
   deferredInstallPrompt = null;
-
-  if (installBtn) {
-    installBtn.style.display = "none";
-  }
+  if (installBtn) installBtn.style.display = "none";
 }
 
 function setupInstallButton() {
-  const installBtn = getElement("installBtn");
-
-  if (!installBtn) return;
-
-  installBtn.addEventListener("click", installKejaLiteHome);
+  getElement("installBtn")?.addEventListener("click", installKejaLiteHome);
 }
 
 window.addEventListener("appinstalled", () => {
   showToast("Keja LiteHome has been installed!");
-
   const installBtn = getElement("installBtn");
-
-  if (installBtn) {
-    installBtn.style.display = "none";
-  }
+  if (installBtn) installBtn.style.display = "none";
 });
-
 
 /* =========================================
    SERVICE WORKER
@@ -969,13 +728,9 @@ async function registerServiceWorker() {
 
   try {
     await navigator.serviceWorker.register("./service-worker.js");
-
     console.log("Keja LiteHome service worker registered.");
   } catch (error) {
-    console.error(
-      "Service worker registration failed:",
-      error
-    );
+    console.error("Service worker registration failed:", error);
   }
 }
 
@@ -985,10 +740,7 @@ async function registerServiceWorker() {
 
 function setupFooterYear() {
   const yearElement = getElement("year");
-
-  if (yearElement) {
-    yearElement.textContent = new Date().getFullYear();
-  }
+  if (yearElement) yearElement.textContent = new Date().getFullYear();
 }
 
 /* =========================================
@@ -997,7 +749,6 @@ function setupFooterYear() {
 
 supabase.auth.onAuthStateChange((_event, session) => {
   currentUser = session?.user || null;
-
   updateNavigation();
 });
 
@@ -1015,46 +766,23 @@ async function initializeKejaLiteHome() {
   setupInstallButton();
   setupFooterYear();
 
-  const propertyForm = getElement("propertyForm");
-
-  if (propertyForm) {
-    propertyForm.addEventListener(
-      "submit",
-      handlePropertySubmission
-    );
-  }
-
-  const logoutBtn = getElement("logoutBtn");
-
-  if (logoutBtn) {
-    logoutBtn.addEventListener("click", logoutUser);
-  }
+  getElement("propertyForm")?.addEventListener("submit", handlePropertySubmission);
+  getElement("logoutBtn")?.addEventListener("click", logoutUser);
 
   const loginForm =
     getElement("loginForm") ||
     document.querySelector('form[data-mode="login"]');
 
-  if (loginForm) {
-    loginForm.addEventListener("submit", handleLogin);
-  }
+  loginForm?.addEventListener("submit", handleLogin);
 
   const registerForm =
     getElement("registerForm") ||
     document.querySelector('form[data-mode="register"]');
 
-  if (registerForm) {
-    registerForm.addEventListener(
-      "submit",
-      handleRegistration
-    );
-  }
+  registerForm?.addEventListener("submit", handleRegistration);
 
   await loadProperties();
-
   registerServiceWorker();
 }
 
-document.addEventListener(
-  "DOMContentLoaded",
-  initializeKejaLiteHome
-);
+document.addEventListener("DOMContentLoaded", initializeKejaLiteHome);
