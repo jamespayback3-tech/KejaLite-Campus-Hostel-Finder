@@ -23,9 +23,7 @@
             --border: #e5ebe7;
         }
 
-        * {
-            box-sizing: border-box;
-        }
+        * { box-sizing: border-box; }
 
         body {
             margin: 0;
@@ -34,13 +32,8 @@
             font-family: Arial, Helvetica, sans-serif;
         }
 
-        a {
-            text-decoration: none;
-        }
-
-        button {
-            font-family: inherit;
-        }
+        a { text-decoration: none; }
+        button { font-family: inherit; }
 
         .details-header {
             background: white;
@@ -84,9 +77,7 @@
             margin-top: 40px;
         }
 
-        .error-box h2 {
-            margin-top: 0;
-        }
+        .error-box h2 { margin-top: 0; }
 
         .primary-button {
             display: inline-block;
@@ -99,9 +90,7 @@
             cursor: pointer;
         }
 
-        .primary-button:hover {
-            background: var(--primary-dark);
-        }
+        .primary-button:hover { background: var(--primary-dark); }
 
         .property-title {
             margin-bottom: 8px;
@@ -133,13 +122,8 @@
             background: #e8eee9;
         }
 
-        .gallery img:first-child {
-            grid-row: span 2;
-        }
-
-        .gallery img:hover {
-            opacity: 0.92;
-        }
+        .gallery img:first-child { grid-row: span 2; }
+        .gallery img:hover { opacity: 0.92; }
 
         .details-layout {
             display: grid;
@@ -189,9 +173,7 @@
             margin-bottom: 6px;
         }
 
-        .feature strong {
-            font-size: 15px;
-        }
+        .feature strong { font-size: 15px; }
 
         .price {
             color: var(--primary-dark);
@@ -220,7 +202,7 @@
             margin-top: 12px;
         }
 
-        /* OWNER CONTACT */
+        /* MOTIFITI-STYLE OWNER CONTACT */
 
         .owner-contact {
             margin-top: 22px;
@@ -240,45 +222,54 @@
             margin-bottom: 15px;
         }
 
-        .whatsapp-button {
+        .contact-actions {
             display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .contact-action {
+            min-height: 50px;
+            display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: 9px;
-            width: 100%;
-            padding: 14px;
-            border-radius: 10px;
-            background: #20b85a;
-            color: white;
+            padding: 13px 18px;
+            border-radius: 8px;
             font-size: 14px;
-            font-weight: 800;
-            transition: 0.2s;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s, border-color 0.2s;
+            border: 1px solid var(--border);
+        }
+
+        .contact-action svg {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+        }
+
+        .whatsapp-button {
+            background: #b7ff69;
+            color: #14230e;
+            border-color: #b7ff69;
         }
 
         .whatsapp-button:hover {
-            background: #128c43;
+            background: #a3ed51;
+            border-color: #a3ed51;
         }
 
         .phone-reveal-button {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 9px;
-            width: 100%;
-            margin-top: 11px;
-            padding: 14px;
-            border: 1px solid var(--primary);
-            border-radius: 10px;
-            background: white;
-            color: var(--primary-dark);
-            font-size: 14px;
-            font-weight: 800;
-            cursor: pointer;
-            transition: 0.2s;
+            background: #ffffff;
+            color: #202b25;
+            border-color: #dededc;
         }
 
         .phone-reveal-button:hover {
-            background: #eaf7ee;
+            background: #f5f8f6;
+            border-color: #b8c7bc;
         }
 
         .owner-phone-display {
@@ -286,8 +277,12 @@
             border: 1px solid #cdebd5;
             border-radius: 10px;
             padding: 15px;
-            margin-top: 12px;
-            text-align: center;
+            margin-top: 13px;
+            max-width: 340px;
+        }
+
+        .owner-phone-display[hidden] {
+            display: none;
         }
 
         .owner-phone-display small {
@@ -296,7 +291,7 @@
             margin-bottom: 8px;
         }
 
-        .owner-phone-display a {
+        .owner-phone-display > a.phone-number {
             color: var(--primary-dark);
             font-size: 20px;
             font-weight: 800;
@@ -304,7 +299,7 @@
         }
 
         .call-owner-button {
-            display: flex;
+            display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: 8px;
@@ -312,7 +307,7 @@
             background: var(--primary);
             color: white;
             border-radius: 8px;
-            padding: 12px;
+            padding: 11px 16px;
             font-weight: 700;
             font-size: 14px;
         }
@@ -345,9 +340,7 @@
             padding: 20px;
         }
 
-        .image-modal.active {
-            display: flex;
-        }
+        .image-modal.active { display: flex; }
 
         .image-modal img {
             max-width: 95%;
@@ -367,9 +360,7 @@
         }
 
         @media (max-width: 750px) {
-            .details-layout {
-                grid-template-columns: 1fr;
-            }
+            .details-layout { grid-template-columns: 1fr; }
 
             .gallery {
                 grid-template-columns: 1fr 1fr;
@@ -381,32 +372,39 @@
                 grid-row: auto;
             }
 
-            .gallery img:nth-child(n+4) {
-                display: none;
-            }
+            .gallery img:nth-child(n+4) { display: none; }
 
             .details-card,
-            .price-card {
-                padding: 19px;
+            .price-card { padding: 19px; }
+        }
+
+        @media (max-width: 480px) {
+            .contact-actions {
+                display: flex;
+                flex-direction: row;
+                align-items: stretch;
+                flex-wrap: wrap;
             }
+
+            .contact-action {
+                flex: 1 1 145px;
+                padding: 13px 10px;
+                font-size: 13px;
+            }
+
+            .owner-phone-display { max-width: 100%; }
         }
 
         @media (max-width: 420px) {
-            .property-features {
-                grid-template-columns: 1fr 1fr;
-            }
+            .property-features { grid-template-columns: 1fr 1fr; }
+            .brand { font-size: 19px; }
+            .details-header { padding: 14px; }
+            .back-link { font-size: 13px; }
+        }
 
-            .brand {
-                font-size: 19px;
-            }
-
-            .details-header {
-                padding: 14px;
-            }
-
-            .back-link {
-                font-size: 13px;
-            }
+        @media (max-width: 340px) {
+            .contact-actions { flex-direction: column; }
+            .contact-action { width: 100%; }
         }
     </style>
 </head>
@@ -436,7 +434,6 @@
     <div id="property-content" hidden>
 
         <h1 class="property-title" id="property-title"></h1>
-
         <p class="property-location" id="property-location"></p>
 
         <div class="gallery" id="property-gallery"></div>
@@ -490,7 +487,6 @@
                 <section class="price-card">
 
                     <h2>Rental price</h2>
-
                     <div class="price" id="property-price"></div>
 
                     <p class="contact-note">
@@ -509,7 +505,6 @@
             </aside>
 
         </div>
-
     </div>
 
 </main>
@@ -527,9 +522,7 @@
 import { createClient } from
 "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 
-/* =========================================
-   SUPABASE CONFIGURATION
-========================================= */
+/* SUPABASE CONFIGURATION */
 
 const SUPABASE_URL = "https://hnziakrklhqargzcrvuy.supabase.co";
 
@@ -541,9 +534,7 @@ const supabase = createClient(
     SUPABASE_PUBLISHABLE_KEY
 );
 
-/* =========================================
-   PAGE ELEMENTS
-========================================= */
+/* PAGE ELEMENTS */
 
 const loading = document.getElementById("loading");
 const errorBox = document.getElementById("error");
@@ -553,9 +544,7 @@ const propertyContent = document.getElementById("property-content");
 document.getElementById("current-year").textContent =
     new Date().getFullYear();
 
-/* =========================================
-   HELPERS
-========================================= */
+/* HELPERS */
 
 function setText(id, value) {
     document.getElementById(id).textContent =
@@ -594,20 +583,15 @@ function isValidKenyanPhone(phone) {
 
 function displayPhone(phone) {
     const normalized = normalizePhone(phone);
-
     return normalized ? "+" + normalized : "";
 }
 
-/* =========================================
-   PROPERTY ID FROM URL
-========================================= */
+/* PROPERTY ID */
 
 const params = new URLSearchParams(window.location.search);
 const propertyId = params.get("id");
 
-/* =========================================
-   IMAGE GALLERY
-========================================= */
+/* IMAGE GALLERY */
 
 function createGallery(photoUrls) {
     const gallery = document.getElementById("property-gallery");
@@ -657,9 +641,7 @@ function createGallery(photoUrls) {
     });
 }
 
-/* =========================================
-   OWNER CONTACT OPTIONS
-========================================= */
+/* OWNER CONTACT OPTIONS */
 
 function displayOwnerContact(property) {
     const contactContainer =
@@ -673,12 +655,10 @@ function displayOwnerContact(property) {
         const note = document.createElement("p");
 
         note.className = "not-available";
-
         note.textContent =
             "The owner has not provided a valid contact number for this listing.";
 
         contactContainer.appendChild(note);
-
         return;
     }
 
@@ -691,83 +671,113 @@ function displayOwnerContact(property) {
     const whatsappLink =
         `https://wa.me/${normalizedPhone}?text=${whatsappMessage}`;
 
-    /* Contact section */
-
     const section = document.createElement("div");
-
     section.className = "owner-contact";
 
     const heading = document.createElement("h3");
-
-    heading.textContent = "Property Owner Contact";
+    heading.textContent = "Contact the Property Owner";
 
     const description = document.createElement("p");
-
     description.className = "owner-contact-description";
-
     description.textContent =
         "Choose how you would like to contact the property owner.";
 
-    /* WhatsApp button */
+    /* WHATSAPP BUTTON */
 
     const whatsappButton = document.createElement("a");
 
     whatsappButton.href = whatsappLink;
-
     whatsappButton.target = "_blank";
-
     whatsappButton.rel = "noopener noreferrer";
+    whatsappButton.className =
+        "contact-action whatsapp-button";
 
-    whatsappButton.className = "whatsapp-button";
+    whatsappButton.innerHTML = `
+        <svg viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round"
+             aria-hidden="true">
+            <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8
+                     8.5 8.5 0 0 1-7.6 4.7
+                     8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7
+                     a8.4 8.4 0 0 1-.9-3.8
+                     8.5 8.5 0 0 1 4.7-7.6
+                     8.4 8.4 0 0 1 3.8-.9h.5
+                     a8.5 8.5 0 0 1 8 8v.5z"/>
+        </svg>
+        Message the Owner
+    `;
 
-    whatsappButton.innerHTML =
-        '<i class="fa-brands fa-whatsapp"></i> Continue to WhatsApp';
-
-    /* Show number button */
+    /* SHOW PHONE BUTTON */
 
     const revealButton = document.createElement("button");
 
     revealButton.type = "button";
-
-    revealButton.className = "phone-reveal-button";
+    revealButton.className =
+        "contact-action phone-reveal-button";
 
     revealButton.setAttribute("aria-expanded", "false");
 
-    revealButton.innerHTML =
-        '<i class="fa-solid fa-phone"></i> Show Phone Number';
+    revealButton.innerHTML = `
+        <svg viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round"
+             aria-hidden="true">
+            <path d="M22 16.9v3a2 2 0 0 1-2.2 2
+                     19.8 19.8 0 0 1-8.6-3.1
+                     19.4 19.4 0 0 1-6-6
+                     19.8 19.8 0 0 1-3.1-8.6
+                     A2 2 0 0 1 4.1 2h3
+                     a2 2 0 0 1 2 1.7
+                     c.1 1 .4 2 .7 2.9
+                     a2 2 0 0 1-.5 2.1L8 10
+                     a16 16 0 0 0 6 6l1.3-1.3
+                     a2 2 0 0 1 2.1-.5
+                     c.9.3 1.9.6 2.9.7
+                     a2 2 0 0 1 1.7 2z"/>
+        </svg>
+        Show Phone Number
+    `;
 
-    /* Hidden phone display */
+    /* PHONE DISPLAY */
 
     const phoneDisplay = document.createElement("div");
-
     phoneDisplay.className = "owner-phone-display";
-
     phoneDisplay.hidden = true;
 
     const phoneLabel = document.createElement("small");
-
     phoneLabel.textContent = "Owner's phone number";
 
     const phoneLink = document.createElement("a");
-
+    phoneLink.className = "phone-number";
     phoneLink.href = "tel:+" + normalizedPhone;
-
     phoneLink.textContent = phoneForDisplay;
 
     const callButton = document.createElement("a");
-
     callButton.href = "tel:+" + normalizedPhone;
-
     callButton.className = "call-owner-button";
 
-    callButton.innerHTML =
-        '<i class="fa-solid fa-phone"></i> Call Owner';
+    callButton.innerHTML = `
+        <svg viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round"
+             width="17" height="17" aria-hidden="true">
+            <path d="M22 16.9v3a2 2 0 0 1-2.2 2
+                     19.8 19.8 0 0 1-8.6-3.1
+                     19.4 19.4 0 0 1-6-6
+                     19.8 19.8 0 0 1-3.1-8.6
+                     A2 2 0 0 1 4.1 2h3
+                     a2 2 0 0 1 2 1.7"/>
+        </svg>
+        Call Owner
+    `;
 
     phoneDisplay.appendChild(phoneLabel);
     phoneDisplay.appendChild(phoneLink);
+    phoneDisplay.appendChild(document.createElement("br"));
     phoneDisplay.appendChild(callButton);
 
-    /* Reveal/hide functionality */
+    /* REVEAL/HIDE PHONE NUMBER */
 
     revealButton.addEventListener("click", () => {
         const shouldReveal = phoneDisplay.hidden;
@@ -780,22 +790,51 @@ function displayOwnerContact(property) {
         );
 
         revealButton.innerHTML = shouldReveal
-            ? '<i class="fa-solid fa-eye-slash"></i> Hide Phone Number'
-            : '<i class="fa-solid fa-phone"></i> Show Phone Number';
+            ? `
+                <svg viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2"
+                     stroke-linecap="round" stroke-linejoin="round"
+                     width="18" height="18" aria-hidden="true">
+                    <path d="M17.9 17.9A10.9 10.9 0 0 1 12 20
+                             c-5 0-9-4-10-8
+                             a10.9 10.9 0 0 1 4.1-5.9"/>
+                    <path d="M9.9 4.2A10.9 10.9 0 0 1 12 4
+                             c5 0 9 4 10 8
+                             a10.9 10.9 0 0 1-2.1 3.4"/>
+                    <path d="M3 3l18 18"/>
+                </svg>
+                Hide Phone Number
+            `
+            : `
+                <svg viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2"
+                     stroke-linecap="round" stroke-linejoin="round"
+                     width="18" height="18" aria-hidden="true">
+                    <path d="M22 16.9v3a2 2 0 0 1-2.2 2
+                             19.8 19.8 0 0 1-8.6-3.1
+                             19.4 19.4 0 0 1-6-6
+                             19.8 19.8 0 0 1-3.1-8.6
+                             A2 2 0 0 1 4.1 2h3"/>
+                </svg>
+                Show Phone Number
+            `;
     });
+
+    const actions = document.createElement("div");
+    actions.className = "contact-actions";
+
+    actions.appendChild(whatsappButton);
+    actions.appendChild(revealButton);
 
     section.appendChild(heading);
     section.appendChild(description);
-    section.appendChild(whatsappButton);
-    section.appendChild(revealButton);
+    section.appendChild(actions);
     section.appendChild(phoneDisplay);
 
     contactContainer.appendChild(section);
 }
 
-/* =========================================
-   LOAD PROPERTY DETAILS
-========================================= */
+/* LOAD PROPERTY DETAILS */
 
 async function loadPropertyDetails() {
 
@@ -803,7 +842,6 @@ async function loadPropertyDetails() {
         showError(
             "No property ID was provided. Please return to the property listings and select a property."
         );
-
         return;
     }
 
@@ -821,7 +859,6 @@ async function loadPropertyDetails() {
             showError(
                 "We could not retrieve this property. Please check your internet connection or try again later."
             );
-
             return;
         }
 
@@ -829,34 +866,27 @@ async function loadPropertyDetails() {
             showError(
                 "This property does not exist or is not available to view."
             );
-
             return;
         }
 
-        /* Basic information */
+        /* BASIC INFORMATION */
 
         setText("property-title", property.title);
-
         setText("property-location", property.location);
-
         setText("property-type", property.property_type);
 
         setText(
             "property-bedrooms",
             property.bedrooms === null ||
-            property.bedrooms === undefined
+            property.bedrooms === undefined ||
+            property.bedrooms === 0
                 ? "Not specified"
-                : property.bedrooms === 0
-                    ? "Not specified"
-                    : property.bedrooms
+                : property.bedrooms
         );
 
-        setText(
-            "property-location-feature",
-            property.location
-        );
+        setText("property-location-feature", property.location);
 
-        /* Full description */
+        /* DESCRIPTION */
 
         document.getElementById("property-description").textContent =
             property.description &&
@@ -864,7 +894,7 @@ async function loadPropertyDetails() {
                 ? property.description
                 : "The owner has not provided a description for this property.";
 
-        /* Price */
+        /* PRICE */
 
         const price = Number(property.price_ksh);
 
@@ -883,11 +913,11 @@ async function loadPropertyDetails() {
         document.getElementById("property-rent-feature").textContent =
             formattedPrice;
 
-        /* Images */
+        /* IMAGES */
 
         createGallery(property.photo_urls);
 
-        /* Listing date */
+        /* LISTING DATE */
 
         if (property.created_at) {
             const date = new Date(property.created_at);
@@ -903,30 +933,23 @@ async function loadPropertyDetails() {
                 "Listing date unavailable.";
         }
 
-        /* Owner contact */
+        /* OWNER CONTACT */
 
         displayOwnerContact(property);
 
-        /* Page title */
+        /* PAGE TITLE */
 
         document.title =
             (property.title || "Property Details") +
             " | Keja LiteHome";
 
-        /* Show content */
-
         loading.hidden = true;
-
         errorBox.hidden = true;
-
         propertyContent.hidden = false;
 
     } catch (err) {
 
-        console.error(
-            "Unexpected property details error:",
-            err
-        );
+        console.error("Unexpected property details error:", err);
 
         showError(
             "Something went wrong while loading this property. Please try again."
@@ -934,9 +957,7 @@ async function loadPropertyDetails() {
     }
 }
 
-/* =========================================
-   IMAGE MODAL
-========================================= */
+/* IMAGE MODAL */
 
 const imageModal = document.getElementById("image-modal");
 
@@ -956,9 +977,7 @@ document.addEventListener("keydown", event => {
     }
 });
 
-/* =========================================
-   START
-========================================= */
+/* START */
 
 loadPropertyDetails();
 
