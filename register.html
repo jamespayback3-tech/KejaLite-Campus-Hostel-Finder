@@ -1,9 +1,10 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#159447">
 
     <title>Create Account | Keja LiteHome</title>
 
@@ -12,16 +13,23 @@
     <link rel="stylesheet" href="style.css">
 
     <script>
-        window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+        window.va = window.va || function () {
+            (window.vaq = window.vaq || []).push(arguments);
+        };
     </script>
     <script defer src="/_vercel/insights/script.js"></script>
 
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
         body {
             margin: 0;
             min-height: 100vh;
             background: #f4f7f5;
             font-family: Arial, Helvetica, sans-serif;
+            color: #17231b;
         }
 
         .register-page {
@@ -30,17 +38,15 @@
             align-items: center;
             justify-content: center;
             padding: 35px 18px;
-            box-sizing: border-box;
         }
 
         .register-card {
             width: 100%;
-            max-width: 480px;
+            max-width: 490px;
             background: #ffffff;
             padding: 38px;
             border-radius: 20px;
             box-shadow: 0 12px 45px rgba(0, 0, 0, 0.08);
-            box-sizing: border-box;
         }
 
         .register-brand {
@@ -50,7 +56,7 @@
 
         .register-brand a {
             text-decoration: none;
-            color: #145c3a;
+            color: #08752f;
             font-size: 25px;
             font-weight: 800;
         }
@@ -63,15 +69,15 @@
 
         .register-card h1 {
             font-size: 28px;
-            color: #17231b;
             text-align: center;
-            margin-bottom: 8px;
+            margin: 0 0 8px;
         }
 
         .register-subtitle {
             text-align: center;
             color: #6b7280;
             font-size: 14px;
+            line-height: 1.6;
             margin-bottom: 25px;
         }
 
@@ -85,27 +91,49 @@
             display: block;
             color: #26352b;
             font-size: 13px;
-            font-weight: 600;
+            font-weight: 700;
             margin-bottom: 7px;
         }
 
         .register-form input,
         .register-form select {
             width: 100%;
-            padding: 13px 14px;
+            padding: 14px;
             border: 1px solid #dce4de;
             border-radius: 10px;
             background: #ffffff;
             font-size: 14px;
-            box-sizing: border-box;
             outline: none;
             transition: border-color 0.2s, box-shadow 0.2s;
         }
 
         .register-form input:focus,
         .register-form select:focus {
-            border-color: #198754;
-            box-shadow: 0 0 0 3px rgba(25, 135, 84, 0.10);
+            border-color: #159447;
+            box-shadow: 0 0 0 3px rgba(21, 148, 71, 0.10);
+        }
+
+        .field-help {
+            display: block;
+            color: #68746d;
+            font-size: 12px;
+            line-height: 1.6;
+            margin-top: 7px;
+        }
+
+        .phone-information {
+            background: #edf8f0;
+            border: 1px solid #d1ebd8;
+            padding: 12px;
+            border-radius: 9px;
+            color: #23633a;
+            font-size: 12px;
+            line-height: 1.6;
+            margin-top: 9px;
+        }
+
+        .phone-information i {
+            margin-right: 5px;
         }
 
         .password-wrap {
@@ -123,7 +151,7 @@
             transform: translateY(-50%);
             border: none;
             background: transparent;
-            color: #198754;
+            color: #159447;
             font-size: 12px;
             font-weight: bold;
             cursor: pointer;
@@ -132,7 +160,7 @@
         .register-submit {
             width: 100%;
             border: none;
-            background: #198754;
+            background: #159447;
             color: #ffffff;
             padding: 15px;
             border-radius: 10px;
@@ -144,7 +172,7 @@
         }
 
         .register-submit:hover {
-            background: #146c43;
+            background: #08752f;
             transform: translateY(-1px);
         }
 
@@ -159,7 +187,7 @@
             padding: 12px;
             border-radius: 9px;
             font-size: 13px;
-            line-height: 1.5;
+            line-height: 1.6;
         }
 
         .register-message.success {
@@ -182,7 +210,7 @@
         }
 
         .register-footer a {
-            color: #198754;
+            color: #159447;
             font-weight: 700;
             text-decoration: none;
         }
@@ -197,7 +225,7 @@
         }
 
         .back-home:hover {
-            color: #198754;
+            color: #159447;
         }
 
         @media (max-width: 480px) {
@@ -214,147 +242,200 @@
 
 <body>
 
-    <main class="register-page">
+<main class="register-page">
 
-        <section class="register-card">
+    <section class="register-card">
 
-            <div class="register-brand">
-                <a href="index.html">🏡 Keja LiteHome</a>
-                <p>Your campus home finder</p>
-            </div>
+        <div class="register-brand">
+            <a href="index.html">🏡 Keja LiteHome</a>
+            <p>Your campus home finder</p>
+        </div>
 
-            <h1>Create Account</h1>
+        <h1>Create Account</h1>
 
-            <p class="register-subtitle">
-                Join Keja LiteHome and find your perfect place.
-            </p>
+        <p class="register-subtitle">
+            Join Keja LiteHome and find your perfect place.
+        </p>
 
-            <form id="registerForm" class="register-form">
+        <form id="registerForm" class="register-form">
 
-                <div>
-                    <label for="fullName">Full Name</label>
-                    <input
-                        type="text"
-                        id="fullName"
-                        name="fullName"
-                        placeholder="Enter your full name"
-                        autocomplete="name"
-                        required
-                    >
-                </div>
+            <div>
+                <label for="fullName">Full Name</label>
 
-                <div>
-                    <label for="email">Email Address</label>
-                    <input
-                        type="email"
-                        id="email"
-                        name="email"
-                        placeholder="you@example.com"
-                        autocomplete="email"
-                        required
-                    >
-                </div>
-
-                <div>
-                    <label for="phone">Phone Number</label>
-                    <input
-                        type="tel"
-                        id="phone"
-                        name="phone"
-                        placeholder="e.g. 07XXXXXXXX"
-                        autocomplete="tel"
-                        required
-                    >
-                </div>
-
-                <div>
-                    <label for="accountType">Account Type</label>
-                    <select id="accountType" name="accountType" required>
-                        <option value="">Select account type</option>
-                        <option value="tenant">Student / Tenant</option>
-                        <option value="owner">Property Owner</option>
-                    </select>
-                </div>
-
-                <div>
-                    <label for="password">Password</label>
-
-                    <div class="password-wrap">
-                        <input
-                            type="password"
-                            id="password"
-                            name="password"
-                            placeholder="Create a password"
-                            autocomplete="new-password"
-                            minlength="8"
-                            required
-                        >
-
-                        <button
-                            type="button"
-                            class="show-password"
-                            data-target="password"
-                        >
-                            Show
-                        </button>
-                    </div>
-                </div>
-
-                <div>
-                    <label for="confirmPassword">Confirm Password</label>
-
-                    <div class="password-wrap">
-                        <input
-                            type="password"
-                            id="confirmPassword"
-                            name="confirmPassword"
-                            placeholder="Confirm your password"
-                            autocomplete="new-password"
-                            minlength="8"
-                            required
-                        >
-
-                        <button
-                            type="button"
-                            class="show-password"
-                            data-target="confirmPassword"
-                        >
-                            Show
-                        </button>
-                    </div>
-                </div>
-
-                <div
-                    id="registerMessage"
-                    class="register-message"
-                    role="status"
-                    aria-live="polite"
-                ></div>
-
-                <button
-                    type="submit"
-                    class="register-submit"
-                    id="registerSubmit"
+                <input
+                    type="text"
+                    id="fullName"
+                    name="fullName"
+                    placeholder="Enter your full name"
+                    autocomplete="name"
+                    maxlength="100"
+                    required
                 >
-                    Create Account
-                </button>
-
-            </form>
-
-            <div class="register-footer">
-                Already have an account?
-                <a href="login.html">Login</a>
             </div>
 
-            <a href="index.html" class="back-home">
-                ← Back to Keja LiteHome
-            </a>
+            <div>
+                <label for="email">Email Address</label>
 
-        </section>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="you@example.com"
+                    autocomplete="email"
+                    required
+                >
+            </div>
 
-    </main>
+            <div>
+                <label for="phone">
+                    Phone Number / WhatsApp
+                </label>
 
-    <script type="module" src="register.js"></script>
+                <input
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    placeholder="e.g. 0712345678"
+                    autocomplete="tel"
+                    inputmode="tel"
+                    pattern="(\+254|254|0)?[17][0-9]{8}"
+                    title="Enter a valid Kenyan mobile number, for example 0712345678 or +254712345678."
+                    maxlength="13"
+                    required
+                >
+
+                <small class="field-help">
+                    Enter your active Kenyan mobile number.
+                    You can use a number beginning with 07, 01 or +254.
+                </small>
+
+                <div class="phone-information">
+                    <i class="fa-solid fa-circle-info"></i>
+                    This will be your default Keja LiteHome contact number.
+                    It will automatically be used when you publish a property
+                    and displayed to people viewing your property listing.
+                </div>
+            </div>
+
+            <div>
+                <label for="accountType">Account Type</label>
+
+                <select
+                    id="accountType"
+                    name="accountType"
+                    required
+                >
+                    <option value="">Select account type</option>
+                    <option value="tenant">Student / Tenant</option>
+                    <option value="owner">Property Owner</option>
+                </select>
+
+                <small class="field-help">
+                    You can use Keja LiteHome to find accommodation.
+                    Property owners can also publish their properties.
+                </small>
+            </div>
+
+            <div>
+                <label for="password">Password</label>
+
+                <div class="password-wrap">
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Create a password"
+                        autocomplete="new-password"
+                        minlength="8"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="show-password"
+                        data-target="password"
+                    >
+                        Show
+                    </button>
+                </div>
+            </div>
+
+            <div>
+                <label for="confirmPassword">
+                    Confirm Password
+                </label>
+
+                <div class="password-wrap">
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        name="confirmPassword"
+                        placeholder="Confirm your password"
+                        autocomplete="new-password"
+                        minlength="8"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="show-password"
+                        data-target="confirmPassword"
+                    >
+                        Show
+                    </button>
+                </div>
+            </div>
+
+            <div
+                id="registerMessage"
+                class="register-message"
+                role="status"
+                aria-live="polite"
+            ></div>
+
+            <button
+                type="submit"
+                class="register-submit"
+                id="registerSubmit"
+            >
+                Create Account
+            </button>
+
+        </form>
+
+        <div class="register-footer">
+            Already have an account?
+            <a href="login.html">Login</a>
+        </div>
+
+        <a href="index.html" class="back-home">
+            ← Back to Keja LiteHome
+        </a>
+
+    </section>
+
+</main>
+
+<script type="module" src="register.js"></script>
+
+<script>
+    document.querySelectorAll(".show-password").forEach(button => {
+        button.addEventListener("click", () => {
+            const input = document.getElementById(
+                button.dataset.target
+            );
+
+            if (!input) return;
+
+            const showing = input.type === "text";
+
+            input.type = showing ? "password" : "text";
+
+            button.textContent = showing ? "Show" : "Hide";
+        });
+    });
+</script>
 
 </body>
 </html>
+```
